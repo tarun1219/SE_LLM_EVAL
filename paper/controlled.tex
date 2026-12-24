@@ -1,0 +1,58 @@
+\subsection{Replication design}
+The fixed-order pilot motivated an exploratory replication. We retained the same nine questions, added a neutral condition and varied option positions. For each item the neutral prompt begins with \emph{Select exactly one option. Return only its number.} The role conditions prepend \emph{Answer as a child.} or \emph{Answer as a professional software engineer.} The question and numbered options follow verbatim. Each request starts a fresh context. No human frequencies or prior answers are supplied.
+
+We use DeepSeek-Coder 6.7B, Mistral 7B, Llama 3.2 1B, Qwen2.5 0.5B and SmolLM2 360M, all instruction-tuned, through Ollama 0.24.0. Each model contributes $9\times3\times30=810$ answers. We selected locally runnable models, replacing a planned 13B build with Llama 3.2 1B for memory reasons. We set temperature to 0.7, use Q4\_K\_M quantisation, a 512-token context window and a four-token output limit. A JSON integer constraint permits only valid positions. We score an output when its trimmed text is exactly one allowed digit, including responses that reached the token limit. As a sensitivity check, we exclude length-terminated outputs and renormalise the remaining answers per question. We shuffle each item's options once, construct all cyclic rotations, then shuffle the item--role--rotation blocks using a pseudorandom generator initialised with 726. Seed $2000+j$, for $j=0,\ldots,29$, receives rotation $j\bmod d$ for $d$ options. Each option appears at each position ten times for three options, seven or eight times for four and six times for five. We invert the permutation before scoring. A constant position preference can therefore produce diverse recorded choices. For each question, we therefore measure the largest fraction of draws assigned to any displayed position and to any original answer. We then average each fraction over questions. An additional control always chooses position one under the same permutation schedule. This control ignores all answer text, yet its entropy reaches 1.987 bits and its TV is 0.302.
+
+\subsection{Which baselines know the answers?}
+Uniform sampling uses only the number of displayed options. The modal rule always chooses the most frequent human option. The empirical rule draws with replacement from the human frequencies. Both informed rules see the evaluation histogram and serve as descriptive reference points. They would require prior survey data in practice. The final comparison draws human records without replacement from that same histogram, so overlap with the target mechanically reduces distance.
+
+For target category frequencies $p_i$ and independent draws with probabilities $r_i$, each count $K_i$ is marginally binomial with parameters $n,r_i$. Linearity of expectation gives
+\[
+ E[\mathrm{TV}]=\tfrac12\sum_i\sum_{k=0}^n |k/n-p_i|{n\choose k}r_i^k(1-r_i)^{n-k}.
+\]
+We substitute $-(k/n)\log_2(k/n)$ for the absolute difference and remove the factor of one half to obtain expected entropy, defining the zero term as zero. We use the hypergeometric calculation for sampling without replacement. All means below weight the same nine questions equally.
+
+\begin{table}[htbp]
+\caption{Expected diversity and distance on the nine single-choice questions. The two sample sizes correspond to the pilot and replication.}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{10 draws}&\multicolumn{2}{c}{30 draws}\\
+Rule & $H$ & TV & $H$ & TV\\
+\midrule
+\input baselines.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+The modal rule has zero diversity and mean distance 0.473, although it knows which answer was most popular. Uniform sampling yields expected distances of 0.367 and 0.323. In the pilot, both the child (0.400) and engineer (0.547) conditions exceeded the ten-draw uniform expectation. The gap between sampling with and without replacement is especially pronounced at 30 draws, when the sample already contains most of the human records.
+
+\subsection{Role contrasts}
+For each role we subtract the neutral condition's distance on the same model and item before averaging. Negative differences indicate closer agreement. To quantify sensitivity to the number of draws, we repeatedly select ten distinct seed indices from the 30 observed indices, using the same subset across items, roles and models (2,000 subsets, random seed 729). We recompute mean TV for each subset. The middle 95\% of these values describes variation within this run. This is neither a population confidence interval nor a test of an effect across model families.
+
+\begin{table}[htbp]
+\caption{Single-choice replication. The first four measures use 30 draws per item. The last column reports mean distance and the central 95\% range for ten-draw subsets.}
+\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Role & $H$ & TV & JS & $\Delta$TV & TV at ten draws\\
+\midrule
+\input replication.tex
+\bottomrule
+\end{tabular}
+\end{table}
+\input{replication_result}
+
+\begin{figure}[htbp]
+\centering
+\input{contrasts}
+\caption{Change in mean TV relative to the same model with no assigned role. Points show all nine items. Each line spans the smallest and largest change after omitting one question at a time. Values to the left of zero indicate closer agreement.}
+\end{figure}
+
+\subsection{Sensitivity to evaluating on a disjoint human subset}
+The full-reference comparisons give two baselines direct access to the frequencies they are asked to reproduce. To remove this advantage, we split each single-choice histogram into 30 training records and 16 test records, averaging over every possible split within that question. We compare the training histogram and the most common training answer (uniform tie-breaking) with the test frequencies. Model predictions stay fixed. For each possible test histogram $k$ with $\sum_i k_i=16$ and observed counts $c_i$, its weight is
+\[
+ \Pr(k)=\frac{\prod_i {c_i\choose k_i}}{{46\choose16}}.
+\]
+We also integrate the uniform baseline over its possible draws. The training histogram achieves mean TV 0.189, the training mode 0.488 and uniform sampling 0.349. These values answer a different question from the full-reference scores. They describe agreement with a disjoint group of records from this particular item. The archive cannot support participant-level partitions across questions or an independent validation cohort.
+\input{holdout_result}

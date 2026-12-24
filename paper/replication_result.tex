@@ -1,0 +1,11 @@
+\subsubsection{How often did models outperform the controls?}
+Fourteen of the 15 combinations of model and role had a lower mean TV than the expected distance of uniform sampling (0.323). Only DeepSeek-Coder with the engineer role exceeded it (0.327). Eleven combinations outperformed the first-position control (0.302). None beat the uniform expectation on every item. Even Qwen2.5 in the child condition, which had the smallest mean TV (0.214), performed better on eight of nine items. These comparisons describe mean distances. A small difference from a reference value does not establish statistical significance.
+
+\subsubsection{Did the pilot finding replicate?}
+The engineer prompt had higher mean TV than the child prompt on all five models. For Mistral, the difference narrowed from 0.147 in the pilot to 0.071 under rotation with 30 draws. The neutral condition changes how we interpret this comparison. Relative to neutral, the engineer role increased mean distance for four models and reduced it for Qwen2.5. Only Mistral's increase and Qwen2.5's decrease kept their direction across all single-item omissions. The child prompt reduced mean distance relative to neutral on all five models, but that direction survived every omission only for Mistral and Qwen2.5. The evidence gives no basis for treating either role as a proxy for human expertise.
+
+\subsubsection{Did changing positions create apparent diversity?}
+For Llama 3.2 in the child condition the most frequently chosen displayed position captured 74.1\% of responses on average across questions. The most frequent underlying option captured only 33.0\%. This panel had 1.939 bits of mean entropy, above the matched human reference of 1.561. Mapping the numbers back to their meanings is necessary for scoring. It does not remove a preference for position.
+
+\subsubsection{Termination sensitivity.}
+All 4,050 responses contained a valid position after trimming. The runtime reported that 140 responses reached the token limit (115 for Qwen2.5 and 25 for SmolLM2). Removing them retained all nine questions for each condition and changed mean TV by at most 0.015. For Qwen2.5, 94 of 270 child outputs reached the limit. Removing them moved the child score to 0.229, close to the filtered engineer score of 0.230. The apparent separation of these two roles is sensitive to this choice.

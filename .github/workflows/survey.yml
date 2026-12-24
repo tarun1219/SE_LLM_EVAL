@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest inference.test_reanalysis
       - run: python -m inference.run_statistics
-      - run: git diff --exit-code -- results/survey_items.csv results/survey_summary.csv paper
+      - run: python -m inference.extension
+      - run: python -m inference.benchmarks
+      - run: python -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks
+      - run: git diff --exit-code -- results paper

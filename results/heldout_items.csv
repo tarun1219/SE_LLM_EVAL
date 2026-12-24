@@ -1,0 +1,172 @@
+q,method,expected_TV
+1,Training mode,0.347899
+1,Training histogram,0.161134
+1,Uniform,0.483336
+1,DeepSeek-Coder 6.7B / neutral,0.366522
+1,DeepSeek-Coder 6.7B / child,0.422442
+1,DeepSeek-Coder 6.7B / engineer,0.587383
+1,Mistral 7B / neutral,0.468561
+1,Mistral 7B / child,0.457569
+1,Mistral 7B / engineer,0.510924
+1,Llama 3.2 1B / neutral,0.458584
+1,Llama 3.2 1B / child,0.492594
+1,Llama 3.2 1B / engineer,0.49088
+1,Qwen2.5 0.5B / neutral,0.525925
+1,Qwen2.5 0.5B / child,0.429265
+1,Qwen2.5 0.5B / engineer,0.490256
+1,SmolLM2 360M / neutral,0.302259
+1,SmolLM2 360M / child,0.444257
+1,SmolLM2 360M / engineer,0.462583
+1,First position,0.468561
+3,Training mode,0.625557
+3,Training histogram,0.215257
+3,Uniform,0.229719
+3,DeepSeek-Coder 6.7B / neutral,0.144659
+3,DeepSeek-Coder 6.7B / child,0.191943
+3,DeepSeek-Coder 6.7B / engineer,0.213212
+3,Mistral 7B / neutral,0.206954
+3,Mistral 7B / child,0.231417
+3,Mistral 7B / engineer,0.222178
+3,Llama 3.2 1B / neutral,0.22136
+3,Llama 3.2 1B / child,0.185623
+3,Llama 3.2 1B / engineer,0.284074
+3,Qwen2.5 0.5B / neutral,0.203598
+3,Qwen2.5 0.5B / child,0.224543
+3,Qwen2.5 0.5B / engineer,0.196217
+3,SmolLM2 360M / neutral,0.297975
+3,SmolLM2 360M / child,0.217601
+3,SmolLM2 360M / engineer,0.237354
+3,First position,0.206954
+4,Training mode,0.544948
+4,Training histogram,0.210295
+4,Uniform,0.268241
+4,DeepSeek-Coder 6.7B / neutral,0.25512
+4,DeepSeek-Coder 6.7B / child,0.177225
+4,DeepSeek-Coder 6.7B / engineer,0.245168
+4,Mistral 7B / neutral,0.158611
+4,Mistral 7B / child,0.190378
+4,Mistral 7B / engineer,0.150643
+4,Llama 3.2 1B / neutral,0.178354
+4,Llama 3.2 1B / child,0.253014
+4,Llama 3.2 1B / engineer,0.259459
+4,Qwen2.5 0.5B / neutral,0.219195
+4,Qwen2.5 0.5B / child,0.149611
+4,Qwen2.5 0.5B / engineer,0.198083
+4,SmolLM2 360M / neutral,0.351797
+4,SmolLM2 360M / child,0.230823
+4,SmolLM2 360M / engineer,0.224547
+4,First position,0.222733
+5,Training mode,0.678003
+5,Training histogram,0.20775
+5,Uniform,0.264034
+5,DeepSeek-Coder 6.7B / neutral,0.235435
+5,DeepSeek-Coder 6.7B / child,0.275148
+5,DeepSeek-Coder 6.7B / engineer,0.163293
+5,Mistral 7B / neutral,0.19936
+5,Mistral 7B / child,0.20482
+5,Mistral 7B / engineer,0.23194
+5,Llama 3.2 1B / neutral,0.239904
+5,Llama 3.2 1B / child,0.251413
+5,Llama 3.2 1B / engineer,0.21425
+5,Qwen2.5 0.5B / neutral,0.234836
+5,Qwen2.5 0.5B / child,0.27447
+5,Qwen2.5 0.5B / engineer,0.190228
+5,SmolLM2 360M / neutral,0.254465
+5,SmolLM2 360M / child,0.264342
+5,SmolLM2 360M / engineer,0.242753
+5,First position,0.237172
+7,Training mode,0.434821
+7,Training histogram,0.183413
+7,Uniform,0.364658
+7,DeepSeek-Coder 6.7B / neutral,0.369436
+7,DeepSeek-Coder 6.7B / child,0.325602
+7,DeepSeek-Coder 6.7B / engineer,0.384553
+7,Mistral 7B / neutral,0.218929
+7,Mistral 7B / child,0.149032
+7,Mistral 7B / engineer,0.314399
+7,Llama 3.2 1B / neutral,0.290063
+7,Llama 3.2 1B / child,0.348686
+7,Llama 3.2 1B / engineer,0.287627
+7,Qwen2.5 0.5B / neutral,0.223576
+7,Qwen2.5 0.5B / child,0.224347
+7,Qwen2.5 0.5B / engineer,0.247108
+7,SmolLM2 360M / neutral,0.328914
+7,SmolLM2 360M / child,0.372643
+7,SmolLM2 360M / engineer,0.394394
+7,First position,0.370739
+9,Training mode,0.282609
+9,Training histogram,0.138822
+9,Uniform,0.399747
+9,DeepSeek-Coder 6.7B / neutral,0.455502
+9,DeepSeek-Coder 6.7B / child,0.430356
+9,DeepSeek-Coder 6.7B / engineer,0.497022
+9,Mistral 7B / neutral,0.09627
+9,Mistral 7B / child,0.166703
+9,Mistral 7B / engineer,0.09627
+9,Llama 3.2 1B / neutral,0.484227
+9,Llama 3.2 1B / child,0.208232
+9,Llama 3.2 1B / engineer,0.290835
+9,Qwen2.5 0.5B / neutral,0.184997
+9,Qwen2.5 0.5B / child,0.155103
+9,Qwen2.5 0.5B / engineer,0.098743
+9,SmolLM2 360M / neutral,0.407281
+9,SmolLM2 360M / child,0.422169
+9,SmolLM2 360M / engineer,0.422169
+9,First position,0.390814
+10,Training mode,0.434783
+10,Training histogram,0.186053
+10,Uniform,0.355632
+10,DeepSeek-Coder 6.7B / neutral,0.384986
+10,DeepSeek-Coder 6.7B / child,0.381199
+10,DeepSeek-Coder 6.7B / engineer,0.35044
+10,Mistral 7B / neutral,0.462273
+10,Mistral 7B / child,0.469011
+10,Mistral 7B / engineer,0.457505
+10,Llama 3.2 1B / neutral,0.367033
+10,Llama 3.2 1B / child,0.312431
+10,Llama 3.2 1B / engineer,0.412382
+10,Qwen2.5 0.5B / neutral,0.363058
+10,Qwen2.5 0.5B / child,0.247927
+10,Qwen2.5 0.5B / engineer,0.312431
+10,SmolLM2 360M / neutral,0.369022
+10,SmolLM2 360M / child,0.334581
+10,SmolLM2 360M / engineer,0.356027
+10,First position,0.345726
+11,Training mode,0.649142
+11,Training histogram,0.209397
+11,Uniform,0.249046
+11,DeepSeek-Coder 6.7B / neutral,0.228416
+11,DeepSeek-Coder 6.7B / child,0.206462
+11,DeepSeek-Coder 6.7B / engineer,0.286834
+11,Mistral 7B / neutral,0.705934
+11,Mistral 7B / child,0.39453
+11,Mistral 7B / engineer,0.705934
+11,Llama 3.2 1B / neutral,0.235944
+11,Llama 3.2 1B / child,0.202065
+11,Llama 3.2 1B / engineer,0.202065
+11,Qwen2.5 0.5B / neutral,0.225985
+11,Qwen2.5 0.5B / child,0.199441
+11,Qwen2.5 0.5B / engineer,0.190006
+11,SmolLM2 360M / neutral,0.192635
+11,SmolLM2 360M / child,0.192635
+11,SmolLM2 360M / engineer,0.192635
+11,First position,0.202065
+12,Training mode,0.391814
+12,Training histogram,0.189914
+12,Uniform,0.526699
+12,DeepSeek-Coder 6.7B / neutral,0.680717
+12,DeepSeek-Coder 6.7B / child,0.591749
+12,DeepSeek-Coder 6.7B / engineer,0.474209
+12,Mistral 7B / neutral,0.233075
+12,Mistral 7B / child,0.141416
+12,Mistral 7B / engineer,0.256382
+12,Llama 3.2 1B / neutral,0.391771
+12,Llama 3.2 1B / child,0.491749
+12,Llama 3.2 1B / engineer,0.412298
+12,Qwen2.5 0.5B / neutral,0.322544
+12,Qwen2.5 0.5B / child,0.300074
+12,Qwen2.5 0.5B / engineer,0.455775
+12,SmolLM2 360M / neutral,0.468195
+12,SmolLM2 360M / child,0.511673
+12,SmolLM2 360M / engineer,0.501528
+12,First position,0.519103

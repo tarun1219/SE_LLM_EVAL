@@ -1,0 +1,89 @@
+"""Build a minimal anonymous review ZIP without git metadata or survey demographics."""
+
+import csv
+import io
+import sys
+from collections import Counter
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from .reanalyse import PRIMARY, ROOT
+
+GUIDE = """# Reproducing the survey comparisons
+
+Use Python 3.10 or later in the unpacked root. No inference or network calls are required.
+
+    python3 -m inference.run_statistics
+    python3 -m inference.extension
+    python3 -m inference.benchmarks
+    python3 -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks
+
+The survey input groups identical answers to each question and removes demographic fields.
+The count includes the empty response on item 6. The released file cannot establish participant
+linkage. The profile files contain synthetic profiles only. For the controlled runs, persona.jsonl
+contains pilot requests, while replication.jsonl stores seeds, permutations, model digests and
+raw position codes. The request builder in replicate.py reconstructs each prompt. Regeneration
+of the measures reads the recorded answers and does not require access to any provider.
+
+To build the PDF, place the official LIPIcs author files v2021.1.3 in paper/ and run
+tectonic paper_esem.tex in that directory. The first build may download packages.
+The supplied tables and plots are reproducible from the commands above. Interpret the
+quantile columns as finite-sample sensitivity summaries conditional on the observed counts.
+"""
+
+
+def aggregate():
+    with (ROOT / "Datasets/survey_responses.csv").open() as f:
+        counts = Counter()
+        for row in csv.DictReader(f):
+            counts[row["Question"], row["Option"]] += int(row["Count"])
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(["Question", "Option", "Count"])
+    writer.writerows((q, a, n) for (q, a), n in counts.items())
+    return out.getvalue()
+
+
+def build(filename):
+    modules = "__init__ astra reanalyse run_questionnaire run_statistics tables test_reanalysis persona extension test_extension replicate benchmarks holdout test_benchmarks"
+    files = ["inference/" + n + ".py" for n in modules.split()]
+    files += ["LLM_Responses/" + slug + "_responses.csv" for slug in PRIMARY.values()]
+    files += [
+        "LLM_Responses/" + slug + "_metadata.json"
+        for slug in list(PRIMARY.values())[2:]
+    ]
+    files += [
+        "results/" + n + ".csv"
+        for n in [
+            "survey_items",
+            "survey_summary",
+            "effects",
+            "reference_ranges",
+            "pilot_summary",
+            "baselines",
+            "heldout_items",
+            "heldout_summary",
+            "replication_items",
+            "replication_summary",
+        ]
+    ]
+    files += ["results/persona.jsonl", "results/replication.jsonl", "paper/esem.bib"]
+    sources = "paper_esem compliance items primary prompt sensitivity ranges heat pilot pilot_rows controlled baselines contrasts replication replication_result holdout_result abstract_result closing_result"
+    files += ["paper/" + n + ".tex" for n in sources.split()]
+    with ZipFile(filename, "w") as z:
+
+        def put(name, data):
+            info = ZipInfo(name)
+            z.writestr(info, data, compress_type=ZIP_DEFLATED)
+
+        put("README.md", GUIDE)
+        put("Datasets/survey_responses.csv", aggregate())
+        for name in files:
+            data = (ROOT / name).read_bytes()
+            if name == "inference/run_questionnaire.py":
+                data = data.replace(b"/path/to/SE_LLM_EVAL", b"/path/to/review")
+            put(name, data)
+
+
+if __name__ == "__main__":
+    build(Path(sys.argv[1]))

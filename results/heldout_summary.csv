@@ -1,0 +1,20 @@
+method,expected_TV
+DeepSeek-Coder 6.7B / child,0.33357
+DeepSeek-Coder 6.7B / engineer,0.35579
+DeepSeek-Coder 6.7B / neutral,0.346755
+First position,0.329319
+Llama 3.2 1B / child,0.30509
+Llama 3.2 1B / engineer,0.317097
+Llama 3.2 1B / neutral,0.318582
+Mistral 7B / child,0.267208
+Mistral 7B / engineer,0.327353
+Mistral 7B / neutral,0.305552
+Qwen2.5 0.5B / child,0.244976
+Qwen2.5 0.5B / engineer,0.264316
+Qwen2.5 0.5B / neutral,0.278191
+SmolLM2 360M / child,0.332303
+SmolLM2 360M / engineer,0.33711
+SmolLM2 360M / neutral,0.330283
+Training histogram,0.189115
+Training mode,0.487731
+Uniform,0.349012
