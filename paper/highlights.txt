@@ -1,0 +1,4 @@
+Five synthetic panels retained 29–58% of matched human response entropy.
+Valid-only filtering left one panel with answers on just five of twelve items.
+Multi-select option frequencies differed by 41–48 percentage points on average.
+Higher entropy did not consistently improve agreement with human frequencies.

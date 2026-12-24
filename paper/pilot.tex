@@ -1,0 +1,17 @@
+To isolate role wording, we made 180 local requests to Mistral 7B Instruct (Q4\_K\_M, Ollama 0.24.0). For each of the nine single-choice items we used the same ten seeds (101 through 110) for two roles, a child and a professional software engineer. Each prompt began with the instruction to answer as the assigned role, followed by \emph{Select exactly one option. Return only its number.} We fixed temperature at 0.7, retained the original option order and constrained the output to an integer in the permitted set. We shuffled request order with seed 42. No profile attributes, worked example or previous turns were included.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{3}{c}{Entropy (bits)} & \multicolumn{2}{c}{TV to humans} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Item & Human & Child & Engineer & Child & Engineer \\
+\midrule
+\input pilot_rows.tex
+\bottomrule
+\end{tabular}
+\caption{Local pilot by role. Human entropy is matched to ten draws. Each model cell summarizes ten seed settings for a single role.}
+\end{table}
+
+All 180 outputs satisfied the numeric constraint. The engineer role had greater TV on all nine items (mean 0.547 versus 0.400). Its responses were unanimous on six items, including both bug scenarios (Q11 and Q12). On Q1 the engineer role produced higher entropy yet greater distance from the human frequencies. Across items, mean entropy was 0.372 bits for the engineer role and 0.874 for the child role, compared with 1.399 for matched human samples. Thus assigning a professional role did not improve fit in this run. This result concerns one quantized model, two phrasings and a constrained output interface. The comparison cannot be used to rank these roles for other models or to infer how children answer surveys.

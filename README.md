@@ -1,34 +1,25 @@
 # Do Language Models Preserve Response Diversity in Software Engineering Surveys?
 
-[Revised paper](paper/paper_jss.pdf) · [Summary](results/survey_summary.csv) · [Item counts](results/survey_items.csv)
+Local research revision based on tarun1219/SE_LLM_EVAL at 57ae6c20c2d077e58ce0c99b26fbb79b3faa10ab. The companion package contains the analysis subset, source counts, model records, pilot, manuscript and generated outputs. Historical workflows are excluded from the package.
 
-The primary comparison uses five model panels. Three more recent models also appear under two zero-shot prompts. The 11 panels contain 1,320 answers. The human file has 314 aggregate rows and 551 nonblank answer counts. The unique participant count is unverified. The experience column duplicates question text.
+## Reproduce offline
 
-## Offline reproduction
+From the package root with Python 3.10+ run
 
-Use Python 3.10 or newer from this directory. The following commands require no packages, network access or credentials.
+    python3 -m inference.run_statistics
+    python3 -m inference.extension
+    python3 -m unittest inference.test_reanalysis inference.test_extension
 
-```sh
-python3 -m unittest inference.test_reanalysis
-python3 -m inference.run_statistics
-python3 -m inference.astra
-```
+The first command regenerates five LaTeX tables and survey_items.csv and survey_summary.csv from the archives. The second regenerates effects.csv, reference_ranges.csv, pilot_summary.csv and two TikZ figures. Python standard library only. Build the manuscript with Tectonic from the paper directory using `tectonic paper_jss.tex`. First use may download class and font files.
 
-The first command checks the metrics, subsample calculations, panels and dry-run plan. The second regenerates the two CSVs and five LaTeX tables. The last prints the prospective Astra request count without calling an API. Build the PDF with Tectonic using `cd paper && tectonic paper_jss.tex`. A first build may fetch TeX packages.
+## Interpretation
 
-## Reading the files
+The authors report 48 participants in an anonymous form. The source contains 46 entries per item with a single blank on Q6. No responses are imputed. The experience field is unusable. Entropy uses observed sets and TV and JS pool invalid single-choice sets. A blank valid_tv indicates no valid records. The denominator for invalid_rate is 90. full_items requires all ten answers to pass. retained divides mean entropy by the matched human mean. excess_vs_split subtracts a descriptive human benchmark with different comparison sizes. Reference bounds are empirical order statistics 125 and 4875 of 5000 item draws. They do not quantify participant sampling uncertainty.
 
-* Historical models use the ten-profile files in LLM_Responses. P4 denotes the later child-persona prompt with a worked example, P4Z removes the example and P5 requests an explanation without an example.
-* The counts column uses option numbers joined by + within sets. Each set is followed by its frequency. Multiple selections on single-choice questions count as invalid for TV and JS. Entropy and agreement use observed sets. The optional valid_tv column excludes invalid answers and stays blank when none remain.
-* Human matched entropy and sampling_tv are exact finite-sample expectations. Human self-distance is zero by construction. The leave-one-out range varies the included questions. It is not a confidence interval.
-* The archived experience test, label-encoded t-tests, column-based kappa and comparisons against GPT-3.5 are retired. Historical reports, notebooks, old scripts, Qasper experiments and other manuscripts in the full repository are outside this workflow. Earlier results files have been retained for provenance.
+## Local pilot
 
-## Prospective Astra extension
+The original results/persona.jsonl contains requests, model digest, Ollama version and outputs. The summary lists option counts in original order. The offline commands read this file without starting a model. For an independent run, use a fresh copy without the JSONL, start local Ollama with the specified Mistral build and run python3 -m inference.persona --run. Existing results are protected by exclusive creation. Seeds may behave differently across hardware and runtime versions. No human records enter prompts. The separate historical astra module is included as a dependency of the archived tests only.
 
-No Astra outputs are included. Only a deliberate `python3 -m inference.astra --execute` with OPENAI_API_KEY set in the environment sends billable requests. It uses the OpenAI Responses endpoint, provider defaults and the original P4 prompt schedule. The live path is untested. It writes a resumable CSV under LLM_Responses. Keep response IDs private. Do not commit the checkpoint. A complete panel adds a separate summary and item rows on rerun. The fixed five-model manuscript tables intentionally exclude prospective results. A partial checkpoint blocks analysis until completed or moved aside.
+## Before submission
 
-Before submission, verify recruitment, ethics and reuse permissions, the original questionnaire and the historical prompt records. Complete author declarations. This is an archival research draft.
-
-## Sensitivity checks
-
-Table 5 reports both valid-only distance and retained item count. The option gap gives partial credit for overlaps by comparing selection frequencies one option at a time. The nine later panels include metadata. Tests check each panel against its configuration and compare identifiers with final answers. The GitHub workflow reruns the offline tests and checks for changes in generated tables.
+Confirm recruitment and the reason for 24 absent entries if recoverable. Review the original notice for consent to research and data sharing, identifier collection, and institutional review or exemption. Check the historical study's publication status and overlap. Confirm the corresponding author, funding, competing interests, contributions, AI assistance disclosure and current journal instructions. Do not publish a new copy of source data without confirming reuse permissions.

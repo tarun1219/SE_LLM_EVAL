@@ -1,15 +1,20 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=25mm]{geometry}
-\usepackage{booktabs,amsmath,graphicx}
-\usepackage[colorlinks=true,urlcolor=blue,citecolor=black]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\renewcommand{\arraystretch}{1.08}
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{booktabs,amsmath,graphicx,tikz}
+\usepackage[hidelinks]{hyperref}
+\journal{Journal of Systems and Software}\makeatletter\def\ps@pprintTitle{\let\@oddhead\@empty\def\@oddfoot{\small Research draft\hfill Journal of Systems and Software}}\makeatother
+\setlength{\emergencystretch}{2em}
 \begin{document}
-\title{\textbf{Do Language Models Preserve Response Diversity in Software Engineering Surveys?}\\[5pt]
-\large An archival comparison of five models across twelve questions}
-\input{byline}
-\maketitle
+\begin{frontmatter}
+\title{Do Language Models Preserve Response Diversity in Software Engineering Surveys?}
+\author[a]{Tarun Tiwari}
+\ead{tarun.tiwari@paloaltonetworks.com}
+\author[b]{Radhika Gupta}
+\ead{radhgupta@microsoft.com}
+\author[c]{Aryaman Bahukhandi}
+\ead{aryman\_bahukhandi@intuit.com}
+\affiliation[a]{organization={Palo Alto Networks},city={Santa Clara},state={CA},country={USA}}
+\affiliation[b]{organization={Microsoft Corporation},city={Redmond},state={WA},country={USA}}
+\affiliation[c]{organization={Intuit},city={Mountain View},state={CA},country={USA}}
 \begin{abstract}
 Survey researchers considering synthetic respondents need to know whether a model
 reproduces both the range of answers and the frequencies with which people give them.
@@ -18,17 +23,13 @@ software engineering questions. Each panel contained ten profiles. After matchin
 the reference sample size to ten answers per question, expected human entropy was
 1.574 bits. Model entropy ranged from 0.450 to 0.915 bits in the primary comparison.
 Mean total variation distance to human responses ranged from 0.610 to 0.837.
-Both newer models with a historical counterpart had lower diversity and greater
-distance from the human reference. Outputs that selected multiple answers on
-single-choice questions contributed to this discrepancy. A second zero-shot
-prompt increased diversity for all three recent models, but improved distributional
-fit for only two. These results concern the archived prompts and profiles.
-They offer no basis for estimating demographic effects or attributing differences
-to a particular training method.
+Enforcing single-choice rules left one panel with usable answers on only five of twelve questions. Across three multi-select questions, the mean absolute gap in individual option prevalence was 41--48 percentage points. In 180 constrained Mistral generations, the professional engineer role was farther from human frequencies than the child role on all nine single-choice items.
+These results support reporting how many questions remain answerable alongside any estimate of agreement with people.
 \end{abstract}
-\textbf{Keywords}\quad software engineering surveys, synthetic respondents,
-language models, response diversity, total variation
-
+\begin{keyword}
+software engineering surveys \sep synthetic respondents \sep response diversity \sep total variation
+\end{keyword}
+\end{frontmatter}
 \section{Introduction}
 Consider a survey about coordinating software work under deadline pressure.
 Fifteen of 46 human answers selected project management tools, 18 selected
@@ -44,7 +45,7 @@ answers can still have little overlap with the choices people made.
 We evaluate both properties directly and retain the question as the unit of
 comparison. The analysis uses existing outputs so that subsequent changes
 to hosted models cannot change the observations.
-\newpage
+
 \section{Related work and contribution}
 \subsection{What counts as a faithful survey response?}
 Software engineering surveys connect an instrument, a sampling strategy and
@@ -88,9 +89,15 @@ with two complementary checks. First, we measure how much of the instrument
 remains usable after enforcing single-choice constraints. Second, we compare
 the prevalence of individual options on multi-select questions to determine
 whether disagreements persist when answers receive credit for partial overlap.
-The public analysis reports each category count so that readers can inspect
+The accompanying analysis reports each category count so that readers can inspect
 which engineering decisions underlie an aggregate score.
-\newpage
+
+\subsection{What this comparison adds}
+Meister et al. distinguish asking a model to describe a distribution from constructing one through repeated answers \cite{meister}. We study the latter task. A further distinction matters for software engineering. A list of sensible responses to a release incident might help design a questionnaire, yet it cannot indicate which action an engineer would take first. We therefore report the number of questions that survive filtering alongside distributional fit.
+
+Survey experiments have documented answer-order effects \cite{questioning} and examined systematic changes to wording and option structure \cite{perturb}. Survey-derived persona collections offer a way to preserve observed combinations of participant characteristics \cite{ggss}. Our archive lacks the joint records needed for that approach. We separately vary a single role description to examine sensitivity without assuming demographic representativeness.
+Research on AI-generated answers in live software engineering surveys concerns the authenticity of submissions \cite{santos}. Here the origin of each panel is known. The question is whether a researcher who deliberately uses synthetic answers would recover the distribution of choices.
+
 \section{Research questions and evidence}
 Prior work has examined language models as simulated samples
 \cite{argyle} and the extent to which their answers reflect different groups'
@@ -101,18 +108,15 @@ study even when its prevalence in a simulation would mislead a researcher.
 
 We ask three questions.
 \begin{enumerate}
-\item How diverse are the recorded answer sets compared with equally sized
-samples from the human reference?
-\item How closely do model frequencies track human frequencies on each item?
-\item How sensitive are these comparisons to the prompt and the included items?
+\item How much of the human response entropy remains in each ten-profile panel after matching sample size?
+\item How far are the recorded frequencies from human frequencies, and how much question coverage survives enforcement of selection rules?
+\item How do these comparisons change with item selection, prompt wording and, in a separate controlled pilot, the assigned role?
 \end{enumerate}
 
 \subsection{Human reference}
-The survey file contains 314 aggregated rows. Summing the count field yields
-46 records for each of twelve items. One blank answer on staying current
-(Q6) leaves 45 usable answers there and 551 across all questions. The archive
-does not identify unique individuals across questions. We therefore report
-item denominators and leave the participant count unresolved.
+The study team reports that 48 people participated through an anonymous survey form and that responses were recorded. The available file contains 314 aggregate rows. Summing frequencies gives 46 recorded answers per question, including one blank on Q6. Of $48\times12=576$ possible participant--item entries, 552 appear in the archive and 551 are usable. We cannot assign the 24 unrepresented entries to individuals or establish their cause. All analyses use the observed denominators of 45 (Q6) or 46 (other items).
+
+\textit{Research ethics.} The analysis uses aggregate counts. The available records do not establish the wording of any research consent, whether technical identifiers were collected, or the status of institutional review or exemption. Anonymous administration alone cannot resolve these questions.
 
 The experience field repeats the question text throughout the human file.
 It cannot support an experience comparison. Age and gender appear in the
@@ -122,7 +126,7 @@ It does not test equivalence between demographic groups.
 
 \subsection{Synthetic panels}
 The historical comparison uses the GPT-3.5 Turbo and LLaMA-2 7B profile
-files from the earlier study instead of expanding their separate aggregate files.
+files identified in the historical project notes \cite{archive}. We reuse these records and the survey counts. The present work adds the coverage analysis, finite-sample comparisons and a new local pilot.
 The later comparison uses GPT-4o, Claude Sonnet 4.6 and LLaMA-3.3 70B.
 For each configuration we require ten distinct profiles and one record for each
 profile and question. Five primary panels supply 600 answers. Six additional
@@ -142,7 +146,7 @@ question. This repeats Q1 and may influence it directly. P4Z removes the
 example. P5 asks a simulated respondent for an explanation and a final answer
 without an example. The historical files establish the recorded selections,
 but do not independently establish equivalent prompting or decoding conditions.
-\newpage
+
 \section{Measurement}
 \subsection{Response coding}
 We map the wording of each question to the archived instrument and map
@@ -195,8 +199,18 @@ We average each metric equally across items. To gauge sensitivity we omit
 each question in turn. These ranges describe this instrument only.
 Repeated answers from the same profiles are never treated as independent
 replicates for a significance test.
-\newpage
+
+\subsection{Finite-sample variation}
+For each item we randomly permuted 20 records drawn without replacement from its human counts, taking the first and second groups of ten as disjoint samples. We repeated this procedure 5,000 times per item (seed 2026). We report empirical 2.5th and 97.5th percentiles for the first group's entropy and the distance between groups. These ranges describe variation within the observed archive. They cannot quantify population uncertainty or recover correlations across items.
+
 \section{Results}
+\subsection{How much do small human samples vary?}
+Across questions, the mean distance between disjoint groups was 0.305. For the coordination question (Q5), the middle 95\% of simulated distances ranged from 0.10 to 0.60. On Q6 the range was 0.20 to 0.70. Two small groups can disagree even when both come from the same survey. Model comparisons use the larger parent histogram, so the split-sample result provides context rather than a cutoff for model adequacy. Mean simulated entropies were within 0.010 bits of the exact expectations on all items.
+
+\begin{figure}[htbp]
+\centering\input{ranges}
+\caption{Distance between two disjoint human samples of ten answers per item. Dots mark mean total variation and lines span the central 95\% of resampled values. The three multi-select questions (Q2, Q6 and Q8) have the highest means.}
+\end{figure}
 \subsection{Diversity and fit in the primary panels}
 Human entropy averaged 1.857 bits across complete item histograms and
 1.574 bits after matching sample size. Average human pair agreement was
@@ -205,7 +219,7 @@ entropy. The reduction in the human benchmark from matching sample size
 was 0.283 bits, smaller than the remaining gap of 0.659 bits even for the
 most diverse primary panel.
 
-\begin{center}
+\begin{table}[htbp]\centering
 \small
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -214,10 +228,10 @@ Panel & Flags & $H$ & $A$ & TV & JS & Lower $H$\\
 \input primary.tex
 \bottomrule
 \end{tabular}
-\end{center}
-\textbf{Table 1.} Primary results. Flags count multiple selections on
-single-choice items out of 120 responses per panel. The final column counts
-items with lower entropy than the matched human expectation out of twelve.
+\caption{Primary results. Flags count multiple selections on
+the 90 single-choice responses per panel. The final column counts
+items with lower entropy than the matched human expectation out of twelve.}
+\end{table}
 
 Claude had the smallest mean distance to humans by both measures.
 Within the OpenAI comparison, TV rose from 0.663 to 0.715.
@@ -229,8 +243,14 @@ frequency deviations under the same sampling law used for entropy.
 The reference includes the subsample itself, so this is a descriptive
 benchmark rather than independent validation.
 
+Dividing each panel's mean entropy by the matched human mean gives 58.2\% for GPT-3.5 Turbo, 52.7\% for LLaMA-2, 28.6\% for GPT-4o, 32.0\% for Claude and 30.1\% for LLaMA-3.3. These ratios summarize diversity across the instrument. They do not measure the percentage of human answers reproduced.
+
+\begin{figure}[htbp]
+\centering\input{heat}
+\caption{Total variation by question (columns 1--12) and primary panel. Values are multiplied by 100 and rounded. Darker cells indicate less overlap. A score of 100 can reflect a failure to select one answer.}
+\end{figure}
 \subsection{Where the panels agree}
-\begin{center}
+\begin{table}[htbp]\centering
 \small
 \begin{tabular}{rlrrrrrr}
 \toprule
@@ -239,29 +259,29 @@ Q & Topic & Human & GPT-3.5 & L2 & GPT-4o & Claude & L3.3\\
 \input items.tex
 \bottomrule
 \end{tabular}
-\end{center}
-\textbf{Table 2.} Entropy in bits. Human values use matched subsamples.
-L2 and L3.3 denote the two Meta models. Asterisks mark multi-select items.
+\caption{Entropy in bits. Human values use matched subsamples.
+L2 and L3.3 denote the two Meta models. Asterisks mark multi-select items.}
+\end{table}
 
 All five panels were unanimous within each panel on Q7, where humans
 used all four options. On Q4, three panels exceeded the matched human
 entropy. Multiple selections can inflate entropy when the
 instrument asks for a single choice.
-\newpage
+
 \section{Sensitivity and interpretation}
 \subsection{Question selection}
-\begin{center}
+\begin{table}[htbp]\centering
 \small
 \begin{tabular}{lrrrr}
 \toprule
-Panel & Without Q1 & Multi-select only & Minimum & Maximum\\
+Panel & Without Q1 & Multi-select & Minimum & Maximum\\
 \midrule
 \input sensitivity.tex
 \bottomrule
 \end{tabular}
-\end{center}
-\textbf{Table 3.} Mean TV after excluding the example item, restricting to
-Q2, Q6 and Q8, or dropping each item in turn (minimum and maximum).
+\caption{Mean TV after excluding the example item, restricting to
+Q2, Q6 and Q8, or dropping each item in turn (minimum and maximum).}
+\end{table}
 
 Removing Q1 leaves Claude and LLaMA-2 tied to three decimal places.
 The small difference between their full-panel distances depends on item
@@ -271,7 +291,7 @@ mismatch. Exact sets also make this comparison demanding. A set missing
 one option and a completely disjoint set both count as different answers.
 
 \subsection{Two zero-shot conditions}
-\begin{center}
+\begin{table}[htbp]\centering
 \small
 \begin{tabular}{lrrrrr}
 \toprule
@@ -280,9 +300,9 @@ Panel & Flags & $H$ & $A$ & TV & JS\\
 \input prompt.tex
 \bottomrule
 \end{tabular}
-\end{center}
-\textbf{Table 4.} P4Z uses the child persona without the example. P5
-uses a respondent persona and requests an explanation. Columns follow Table 1.
+\caption{P4Z uses the child persona without the example. P5
+uses a respondent persona and requests an explanation. Columns follow Table 1.}
+\end{table}
 
 Moving from P4Z to P5 increased GPT-4o entropy by 0.302 bits and
 reduced TV by 0.063. For LLaMA-3.3, flagged responses fell from
@@ -301,7 +321,7 @@ A follow-up should enforce the instrument's selection rules, log rejected
 outputs and report the resulting changes in choice frequencies. For piloting,
 these failure cases identify questions whose instructions deserve attention.
 They do not justify replacing human respondents.
-\newpage
+
 \section{How answer format changes the comparison}
 \subsection{Restricting the analysis to usable answers}
 For each single-choice item we removed responses containing more than
@@ -312,7 +332,7 @@ This analysis asks about the choices recorded when a model complied with
 the format. It changes both the profiles and the items contributing to
 the comparison.
 
-\begin{center}
+\begin{table}[htbp]\centering
 \small
 \begin{tabular}{lrrrr}
 \toprule
@@ -321,10 +341,10 @@ Panel & Items retained & Valid TV & Set TV & Option gap\\
 \input compliance.tex
 \bottomrule
 \end{tabular}
-\end{center}
-\textbf{Table 5.} The first two measures use all items with any valid
+\caption{The first two measures use all items with any valid
 responses. The last two use only the three multi-select items. Set TV
-repeats the corresponding column of Table 3 to facilitate comparison.
+repeats the corresponding column of Table 3 to facilitate comparison.}
+\end{table}
 
 The LLaMA-3.3 panel illustrates why coverage matters. Its mean TV
 falls from 0.837 to 0.609 after filtering, but the latter number describes
@@ -353,38 +373,24 @@ rankings differ, so researchers should choose the estimand according
 to whether their question concerns individual tools or combinations
 of practices. These are empirical discrepancies for the recorded panels,
 without a population-level claim about model performance.
-\newpage
-\section{Limitations and next experiment}
-\textbf{Scope.} Twelve questions and ten fixed profiles per panel support
-a descriptive comparison of these files. One answer per profile and item
-cannot separate variation due to sampling from variation due to the profile.
-The aggregate human file does not permit pairing across questions or
-verification of the original recruitment frame. The reported item counts
-cannot establish the number of participants, consent terms or the scope
-of any ethics approval. These require confirmation from the original study
-records before submission.
 
-\textbf{Measurement.} Recorded option identifiers depend on the original
-parser. A mention of an alternative may have been counted as a selection.
-Flags therefore refer to stored answers. The archive cannot establish that
-every flagged record reflects deliberate noncompliance. The item-level
-artifact supplies both counts and valid-only TV when valid answers exist.
-Discarding invalid records can change the composition of a panel and leaves
-some items with no usable responses.
+\section{Controlled persona pilot}
+\input{pilot}
+\section{Discussion}
+For a researcher planning a developer survey, an actionable first check is to record the number of allowed selections for each question. The nine single-choice questions provide 90 opportunities per panel for a format failure. LLaMA-3.3 failed on 70 of these (77.8\%), compared with 7 (7.8\%) for Claude. Even requiring just one valid answer per item can conceal sparse evidence. Requiring all ten answers to be valid leaves 7, 10, 6, 11 and 5 items respectively in Table~1 order, including the three multi-select items.
 
-\textbf{Comparability.} Model size, provider, prompt, and training history
-vary together. The historical and later panels cannot identify a training
-effect. The child persona also conflicts with the qualifications of some
-profiles. A prospective experiment should hold the persona and answer
-format fixed, vary one attribute at a time, and sample repeatedly within
-each profile. A separate held-out human reference would permit evaluation
-against an independent benchmark.
+A second check is to compare frequencies for the actual decision of interest. For training budgets, a respondent who uses online courses alongside other resources still contributes to demand for courses. For a study of exclusive reliance on courses, the same response belongs in another category. Reporting both option and set comparisons shows why a researcher should specify the intended decision before comparing models.
 
-\textbf{Planned extension.} The artifact includes a dry-run generator for
-GPT-6.3 Astra using the later P4 example and profile schedule. No Astra
-responses entered this analysis. A future comparison should record the
-resolved model identifier and decoding settings, verify the complete panel,
-and report the additional model separately from the archive.
+For prompt selection, higher diversity alone is a poor criterion. Claude's P5 responses spread probability across more alternatives in aggregate while moving farther from the observed frequencies than P4Z. A pilot should reserve separate items for evaluation after prompt selection and retain all failed responses in the coverage report.
+
+\section{Threats to validity}
+\textbf{Construct validity.} A parser can confuse mentioning an option with selecting it. Agreement with the archived final answer text checks extraction for the later records, but cannot establish intent. Entropy measures variation even among invalid sets. The single-choice rule is inferred from the questionnaire instructions.
+
+\textbf{Internal validity.} Historical decoding settings and prompt equivalence cannot be verified. Model size, provider and prompt vary together. The archived child role conflicts with some stated qualifications. The separate pilot isolates one wording change on a different model with fixed option order. It cannot identify why an archived panel behaved as it did.
+
+\textbf{External validity.} Recruitment and the distribution of professional experience remain uncertain. The gap between reported participation and recorded counts could affect the reference. We restrict conclusions to the observed questions and avoid extrapolating to a developer population.
+
+\textbf{Conclusion validity.} One archived response per profile and question confounds profile and sampling variation. The same profiles answer multiple questions. Item deletion assesses dependence on this instrument, and human resampling assesses sensitivity to sample size. Neither supports a population significance test. The pilot seeds are repeated draws from one installation, not respondents.
 
 \section{Conclusion}
 The five primary panels produced less varied answers than equally sized
@@ -395,18 +401,17 @@ For this instrument, matching a common answer is insufficient evidence
 that a model can recover the distribution of developer opinions.
 
 \textbf{Artifact.} The companion package contains the source panels, analysis
-scripts, tests and generated tables. The project repository is
+scripts, tests and generated tables. The underlying archive is at
 \url{https://github.com/tarun1219/SE_LLM_EVAL}. Reproduction uses the
-offline workflow in the revised README.
+offline workflow in the accompanying revision package.
 
-\newpage
+
 \section*{Reproduction notes}
 The nine later configuration files have companion metadata dated
 29 May 2026. They record a target temperature of 0.7, seed 42 and
 token limit of 512. These are recorded configuration values. The
 files cannot establish which controls each provider honored. In particular,
-timestamps alone do not demonstrate independent generation. The analysis
-uses the archived answers without further API requests.
+timestamps alone do not demonstrate independent generation. The archival analysis runs offline. The pilot is stored separately and can be reanalysed without generating responses.
 
 The offline tests compare the recorded option identifiers with the final
 answer text in all 1,080 later records. This distinction matters for
@@ -415,7 +420,7 @@ schema and lack equivalent metadata. The tests also enumerate all
 size-three subsamples of a six-record example to check the analytic
 expectations used for sample-size adjustment.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{argyle} L.~P. Argyle et al. Out of One, Many: Using Language Models
 to Simulate Human Samples. \emph{Political Analysis} 31(3), 337--351, 2023.
 \bibitem{santurkar} S. Santurkar et al. Whose Opinions Do Language Models
@@ -429,5 +434,11 @@ The Perils of Large Language Models. \emph{Political Analysis}, 2024.
 \bibitem{order} P. Pezeshkpour and E. Hruschka. Large Language Models Sensitivity
 to The Order of Options in Multiple-Choice Questions. \emph{Findings of NAACL},
 2024. \url{https://aclanthology.org/2024.findings-naacl.130/}.
+\bibitem{meister} N. Meister, C. Guestrin, T. Hashimoto. Benchmarking Distributional Alignment of Large Language Models. NAACL, 2025. \url{https://aclanthology.org/2025.naacl-long.2/}.
+\bibitem{questioning} R. Dom\'inguez-Olmedo, M. Hardt, C. Mendler-D\"unner. Questioning the Survey Responses of Large Language Models. NeurIPS, 2024.
+\bibitem{perturb} J. Rupprecht, G. Ahnert, M. Strohmaier. Prompt Perturbations Reveal Human-Like Biases in Large Language Model Survey Responses. NLP+CSS, 2026. \url{https://aclanthology.org/2026.nlpcss-1.1/}.
+\bibitem{ggss} J. Rupprecht et al. German General Social Survey Personas: A Survey-Derived Persona Prompt Collection for Population-Aligned LLM Studies. LREC, 2026. \url{https://aclanthology.org/2026.lrec-1.139/}.
+\bibitem{santos} R. de Souza Santos et al. An Investigation on How AI-Generated Responses Affect Software Engineering Surveys. Preprint, 2025. \url{https://arxiv.org/abs/2512.17455}.
+\bibitem{archive} T. Tiwari et al. SE\_LLM\_EVAL, historical project notes for Assessing the Effectiveness of Large Language Models as Polling Participants in Qualitative Research. \url{https://github.com/tarun1219/SE_LLM_EVAL/blob/57ae6c20c2d077e58ce0c99b26fbb79b3faa10ab/README_2026.md}.
 \end{thebibliography}
 \end{document}

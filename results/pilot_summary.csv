@@ -1,0 +1,19 @@
+persona,q,counts,H,TV,human_H
+child,1,9 0 1 0,0.468996,0.326087,1.003964
+child,3,9 0 1 0,0.468996,0.508696,1.725597
+child,4,3 0 0 7,0.881291,0.391304,1.644037
+child,5,9 1 0 0,0.468996,0.573913,1.650909
+child,7,1 0 9 0,0.468996,0.369565,1.394745
+child,9,0 1 9,0.468996,0.182609,0.905997
+child,10,5 1 2 2,1.760964,0.465217,1.417552
+child,11,2 7 1 0,1.15678,0.530435,1.676394
+child,12,1 4 1 0 4,1.721928,0.252174,1.170815
+professional software engineer,1,4 1 5 0,1.360964,0.478261,1.003964
+professional software engineer,3,10 0 0 0,0.0,0.608696,1.725597
+professional software engineer,4,1 0 0 9,0.468996,0.443478,1.644037
+professional software engineer,5,10 0 0 0,0.0,0.673913,1.650909
+professional software engineer,7,0 0 10 0,0.0,0.434783,1.394745
+professional software engineer,9,0 0 10,0.0,0.282609,0.905997
+professional software engineer,10,4 0 2 4,1.521928,0.565217,1.417552
+professional software engineer,11,0 10 0 0,0.0,0.73913,1.676394
+professional software engineer,12,0 0 0 0 10,0.0,0.695652,1.170815
