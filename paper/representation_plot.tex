@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=.9cm,y=.58cm,font=\scriptsize]
+\draw[black!15] (0,0.5)--(0,6.5); \node at (0,0) {0};
+\draw[black!15] (1,0.5)--(1,6.5); \node at (1,0) {1};
+\draw[black!15] (2,0.5)--(2,6.5); \node at (2,0) {2};
+\draw[black!15] (3,0.5)--(3,6.5); \node at (3,0) {3};
+\draw[black!15] (4,0.5)--(4,6.5); \node at (4,0) {4};
+\draw[black!15] (5,0.5)--(5,6.5); \node at (5,0) {5};
+\draw[black!15] (6,0.5)--(6,6.5); \node at (6,0) {6};
+\draw[black!15] (7,0.5)--(7,6.5); \node at (7,0) {7};
+\draw[black!15] (8,0.5)--(8,6.5); \node at (8,0) {8};
+\node[anchor=east] at (-.18,1) {SmolLM2 360M};
+\fill[blue!70!black] (0.0000,1.13) circle (2pt);
+\fill[orange!80!black] (0.0000,0.87) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[anchor=east] at (-.18,2) {Qwen2.5 0.5B};
+\fill[blue!70!black] (4.1063,2.13) circle (2pt);
+\fill[orange!80!black] (2.2822,1.87) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[anchor=east] at (-.18,3) {Llama 3.2 1B};
+\fill[blue!70!black] (0.2415,3.13) circle (2pt);
+\fill[orange!80!black] (6.3565,2.87) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[anchor=east] at (-.18,4) {Mistral 7B};
+\fill[blue!70!black] (7.7295,4.13) circle (2pt);
+\fill[orange!80!black] (7.1085,3.87) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[anchor=east] at (-.18,5) {DeepSeek-Coder 6.7B};
+\fill[blue!70!black] (0.0000,5.13) circle (2pt);
+\fill[orange!80!black] (6.2935,4.87) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node[anchor=east] at (-.18,6) {All};
+\fill[blue!70!black] (2.4155,6.13) circle (2pt);
+\fill[orange!80!black] (4.4081,5.87) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+\node at (4,-.75) {Mean omitted share (\%)};
+\end{tikzpicture}

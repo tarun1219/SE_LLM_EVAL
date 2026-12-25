@@ -1,0 +1,40 @@
+\section{RQ7. When is synthetic participation defensible?}
+\subsection{A rule for the use of survey evidence}
+We propose two requirements. First, the evidence must support the claim made in the report. A repeated draw records what a specified model produced under a prompt. Calling those draws developer opinions introduces an inference that needs validation in the population and context of use. Second, a process that promises people influence must give them an opportunity to exercise it. No predictive accuracy can satisfy that procedural commitment. The requirements can come apart. A poorly sampled consultation may allow real objections yet support a weak estimate of prevalence. A model could predict the distribution perfectly while nobody affected can object.
+
+These requirements suggest an asymmetric practice for pilots. A simulated answer can justify \emph{adding} a candidate probe if a researcher checks it for relevance and harm. Its absence gives weak grounds for \emph{removing} one. Deletion closes off evidence that could correct the procedure itself. When time is limited, researchers can retain an open question and invite participants to nominate an omitted priority before showing generated alternatives. This also limits the possibility that an initial synthetic ranking anchors their judgement. Research on automation misuse motivates this precaution \cite{eth5}. We did not measure anchoring.
+
+\subsection{Three decisions under the same rule}
+\paragraph{Planning release interviews.}
+On Q11, 18 of 46 recorded answers favoured a limited beta, 12 a delay, 11 consultation and five release followed by a patch. In its first fifteen neutral draws Mistral chose delay fourteen times and consultation once. Applying the proposed deletion rule would remove both beta and patch, accounting for 23 of 46 responses. In the full thirty draws the model chose delay 29 times. The example survives increasing the panel size within this run.
+
+A release manager could reasonably delay a product on safety grounds. The evidential error would be to attribute that judgement to a consensus of developers. A researcher could instead use the divergence to commission a follow-up on the feasibility of a limited beta. The release owner would remain responsible for weighing the defect risk. The research report should separately identify the observed plurality, dissenting options and the basis for any safety decision.
+
+\paragraph{Describing perceived job threats.}
+On AIThreat, 68.1\% of the recorded answers denied a threat to the respondent's current job. Each model allocated only one third of its draws to that answer. A workforce report built from the simulations could overstate anxiety and direct attention away from other concerns. The reverse error could also matter if it discouraged support for workers who anticipate displacement. Neither the public sample nor a simulation establishes what employees in a particular organisation believe. Before describing employee sentiment, an employer should offer a confidential channel for workers to express concerns in their own terms and explain who will see the results. A research team should disclose nonresponse and the risks of small-cell reporting. A public benchmark cannot substitute for that relationship.
+
+\paragraph{Choosing a procurement policy.}
+Every model recovered the most common BuildvsBuy answer and included all three alternatives. This is a useful counterexample to a blanket claim that models always discard dissent. The observed leader held 59.9\% of responses. DeepSeek-Coder still put it first with only six of fifteen draws, a plurality of 40\%. A procurement team using a majority requirement would reach a different conclusion from a team using a ranking. Even a model that recovers both the rank and the margin cannot authorise a purchase on behalf of those implementing it. Procurement staff can use suggested objections to broaden a checklist, then invite maintainers and users to amend it before committing resources.
+
+\subsection{Proportionate safeguards and their limits}
+The strongest case for simulation is a constrained research budget. Running a model over many draft variants could spare people repetitive formatting checks and leave more time for interviews. A blanket prohibition would sacrifice that benefit. The relevant comparison is between feasible procedures, including a smaller human pilot, consultation on selected decisions, reuse of appropriately licensed observations and deferral of a claim when its evidential basis is weak. The matched human results show that a small human pilot can also miss alternatives. Keeping an open response channel therefore matters for both procedures.
+
+\begin{table}[htbp]
+\caption{Proposed checks before a simulated response informs a decision. These are normative recommendations for evaluation in practice.}
+\begin{tabular}{@{}p{.20\linewidth}p{.36\linewidth}p{.37\linewidth}@{}}
+\toprule
+Intended use & Evidence to retain & When to stop or change course\\\midrule
+Pilot a form & Record invalid selections, order effects and suggested probes. & Retain unselected options until people can propose changes.\\
+Estimate frequencies & Validate on separate human items from the target context. Report error by item and a simple baseline. & Withhold a human prevalence claim if the target is unverified or plausible errors change the decision.\\
+Set priorities & Compare the decision under alternative thresholds and keep a dissent record. & Reopen the choice if a supported alternative disappears or the majority changes.\\
+Consult affected people & Record who could influence the agenda, challenge the report and obtain a response. & Never count model draws towards participation, assent or a consultation quorum.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For estimation, the analyst should state the intended decision, its sensitivity to error and the cost of a wrong conclusion before choosing a prompt. A majority vote, for instance, calls for checking whether plausible errors cross one half. Estimates close to that boundary require particular care. A low mean TV across unrelated questions cannot certify the decision. If validation would cost as much as asking the question directly, use the human answers. If direct collection would put people at risk, narrow or defer the claim. Simulated testimony cannot resolve the absence of safe participation.
+
+\paragraph{Documentation and redress.}
+Dataset and model documentation offer useful precedents for recording intended uses and limitations \cite{eth7,eth8}. Community deliberation over model documentation and internal auditing extend this concern to who can question assumptions and which decisions remain traceable \cite{Shen_2022,Raji_2020}. For a survey, publish the target population, recruitment route, human denominator and missingness alongside a separate record of model versions, instructions, position schedule, failed draws and comparison results. Identify synthetic material in every figure that might circulate independently. Combining generated and recorded responses into a single respondent count would obscure their different origins.
+
+The research lead should retain a dated explanation for each decision to remove an option. Before release, an affected group should be able to challenge the interpretation through a channel independent of the model. The decision owner should record changes made or explain why an objection was declined. Publish a corrected summary when a material error is found, with safeguards against revealing individual answers. Future work should evaluate how often reviewers reinstate omitted options, how participation burdens change and whether affected people judge this process meaningful. Our experiments supply no evidence that this proposed procedure is sufficient on its own.

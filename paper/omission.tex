@@ -1,0 +1,43 @@
+\section{RQ6. Which responses disappear?}
+\subsection{A comparison at equal panel size}
+An interviewer might retain only those options that a pilot panel selects at least once. Under that rule, how much of the recorded distribution would the interviewer lose? We reuse the fifteen neutral draws per question and model from the sensitivity analysis. These yield 45 local and 60 public panels. Each comparison uses the same options in their original semantic order. The five models share a reference on each question.
+
+Let $h_i$ be the count for option $i$ among $N$ recorded answers, $p_i=h_i/N$ and $s_i$ the fraction of fifteen draws choosing it. The omitted share $M$ and its expectation for a simple random subset of the recorded answers are
+\[
+ M=\sum_{i:s_i=0}p_i,\qquad
+ E_H[M]=\sum_i p_i\frac{\binom{N-h_i}{15}}{\binom{N}{15}} .
+\]
+The ratio is the probability that all fifteen records come from other options. For example, an option selected once among 46 is absent from $31/46$ of such subsets. Omission alone is weak evidence of systematic exclusion. The reference includes the subset, so this is a finite-record comparison, not an estimate for a new population sample.
+
+Coverage is the fraction of supported options ($p_i>0$) selected at least once. We also compute recall for the subset with $0<p_i<\max_j p_j$. These are less popular answers, with no implication about the demographic identities of their supporters. We measure amplification and suppression by the largest positive and negative departures in each panel, $\max_i(s_i-p_i)$ and $\max_i(p_i-s_i)$. Unlike sums of positive and negative departures, which both equal TV, these maxima can differ. We average across models within each question and weight questions equally.
+
+\begin{table}[htbp]
+\caption{Matched neutral panels. All values are percentages. Human columns give exact expectations under sampling without replacement.}
+\centering
+\begin{tabular}{lrrrr}\toprule
+&\multicolumn{2}{c}{Local}&\multicolumn{2}{c}{Public}\\
+Measure & Model & Human & Model & Human\\\midrule
+Omitted share & 2.42 & 2.42 & 4.41 & 3.06\\
+Option coverage & 93.07 & 87.43 & 94.33 & 91.44\\
+Nonmodal recall & 91.48 & 83.29 & 92.50 & 88.69\\
+Any omission given unique hit & 35.71 & 41.97 & 25.00 & 30.31\\
+\bottomrule\end{tabular}
+\end{table}
+
+\subsection{How coverage and distortion coexist}
+Models covered more options on average than human subsets. Yet a model can achieve complete coverage simply by always selecting the first position under our rotations. On public questions a single such panel assigns equal shares to all options. Coverage therefore addresses whether a view reaches the agenda, while frequency errors address how much weight it receives.
+
+The mean model minus human difference in omitted share was $-0.01$ percentage points locally and $+1.35$ on public items. Resampling complete questions with replacement 10,000 times within each instrument, keeping all models together, gave central 95\% percentile ranges of $[-1.76,2.41]$ and $[-0.25,3.22]$ points respectively. These describe sensitivity to question mix conditional on the observed records and draws. Neither establishes a systematic excess. Removing one question at a time gave ranges of $[-1.06,0.36]$ and $[0.73,1.61]$. Removing Q11 produced the lowest local estimate. Repeated draws of influential questions in the bootstrap can produce a wider range than single deletions.
+
+\begin{figure}[htbp]
+\centering
+\input{representation_plot}
+\caption{Share of observed answers assigned to options absent from each model's fifteen draws. Circles show local questions and squares show public questions. Zero indicates complete option coverage, which a fixed position rule can also achieve.}
+\end{figure}
+
+The largest upward and downward shifts per panel averaged 23.35 and 24.39 percentage points locally, and 20.74 and 19.11 points publicly. The largest omission occurred on AIComplex. Mistral missed both the 11,583 responses rating tools bad at complex tasks and the 12,102 rating them good but imperfect. Together they account for 64.0\% of 37,021 answers. Nine of its fifteen draws gave the most favourable assessment, chosen by only 1,215 people (3.28\%). The other four models covered every option on this question. A summary across models would obscure this failure.
+
+\subsection{Does a correct winner preserve alternatives?}
+Among unique matches to the human mode, 5 of 14 local and 4 of 16 public panels missed a supported option. For the human comparison we enumerate feasible fifteen-record histograms using the same multiplicities as in the split analysis. We divide the sum across questions of the joint probabilities of a unique match and an omission by the sum of the unique-match probabilities. The resulting conditional omission rates exceed the model rates on both instruments. Conditioning selects different mixes of questions for models and human subsets. These comparisons establish that even a successful prediction can omit an alternative, without establishing that simulation causes more such omissions.
+
+A conflicting strict majority occurred in 2 of 25 local and 3 of 20 public panels with a strict human majority. Exact subset enumeration yields expected counts of 0.26 and 0.14 across the same comparisons. We also screened for apparent consensus when no human answer exceeded half. We varied the required synthetic share across 70\%, 80\% and 90\% (at least 11, 12 or 14 draws). The same one of 20 eligible local panels qualified at each threshold. None of 40 eligible public panels did. At 80\% the corresponding expected human counts were 0.009 and 0.110, obtained by summing the disjoint upper tails of the option counts. These exploratory cutoffs illustrate sensitivity. They confer no ethical permission to substitute a panel. The comparisons share items and cannot be treated as independent trials.

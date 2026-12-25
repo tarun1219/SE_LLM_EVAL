@@ -1,4 +1,24 @@
-# Do Synthetic Survey Panels Recover Developers' Preferred Answers?
+# Can large language models replace survey respondents?
+
+[AI and Ethics manuscript](paper/paper_ethics.pdf) · [Springer source](paper/paper_ethics.tex) · [Representation results](results/representation_summary.csv) · [Ethical analysis](paper/legitimacy.tex)
+
+The journal draft extends the same underlying ESEM study. These are overlapping manuscripts. RQ6 and RQ7 are exploratory extensions. No new human participants or model runs were added for them.
+
+## Reproducing the AI and Ethics extension
+
+Run the offline analyses below and then run these commands in the repository root with Python 3.10 or later.
+
+    python3 -m inference.representation
+    python3 -m unittest discover -s inference -t .
+    python3 -m inference.review_package journal.zip --journal
+
+The named journal ZIP contains aggregate local answers, public item counts, model records, source, tests and tables. Extract it separately. For the journal PDF place sn-jnl.cls and sn-mathphys-num.bst from the [Springer Nature template](https://www.springernature.com/gp/authors/campaigns/latex-author-support) in paper/ and run `tectonic --reruns 3 paper_ethics.tex` there. The checked build used [this template mirror](https://github.com/DanySK/template-latex-springer-nature-sn-jnl). The ZIP without --journal remains for ESEM.
+
+- [Options](results/representation_options.csv) use original one-based indices. Change is synthetic minus human share. Missing weights each absent option by its human share.
+- [Cells](results/representation_cells.csv) contain the first 15 neutral draws per model and item summarised as proportions or indicators. Recall excludes the human winner. A reversal requires two conflicting strict majorities. The fc70, fc80 and fc90 flags require no human majority and at least the indicated synthetic percentage. Human columns are exact expectations under sampling without replacement.
+- [Summary](results/representation_summary.csv) reports equal-item means, event counts, conditional omissions, extremes after dropping one item and bootstrap bounds for excess omitted share. Each resample keeps all models on each question together. Rates are fractions in the file. The figure is generated from these data. The RQ7 safeguards are proposals, not tested intervention outcomes.
+
+## Earlier versions
 
 [Anonymous ESEM draft](paper/paper_esem.pdf) · [Study design](paper/controlled.tex) · [Replication results](results/replication_summary.csv) · [Held-out comparison](results/heldout_summary.csv)
 
@@ -65,4 +85,4 @@ The original results/persona.jsonl contains requests, model digest, Ollama versi
 
 ## Before submission
 
-Confirm recruitment and the reason for 24 absent entries if recoverable. Review the original notice for consent to research and data sharing, identifier collection, and institutional review or exemption. Check the historical study's publication status and overlap. Confirm the corresponding author, funding, competing interests, contributions, AI assistance disclosure and current journal instructions. Do not publish a new copy of source data without confirming reuse permissions.
+Verify recruitment and the difference between the early estimate of 48 and the 46 recorded answers per item if recoverable. The organiser reports consent recorded through the anonymous form. Review the original notice for consent to research and data sharing, identifier collection, and institutional review or exemption. Check the historical study's publication status and overlap. Confirm the corresponding author, funding, competing interests, contributions, AI assistance disclosure and current journal instructions. Do not publish a new copy of source data without confirming reuse permissions.

@@ -56,7 +56,7 @@ def aggregate():
     return out.getvalue()
 
 
-def build(filename):
+def build(filename, journal=False):
     modules = "__init__ astra reanalyse run_questionnaire run_statistics tables test_reanalysis persona extension test_extension replicate benchmarks holdout test_benchmarks followup public_survey fidelity test_fidelity robustness test_robustness"
     files = ["inference/" + n + ".py" for n in modules.split()]
     files += ["LLM_Responses/" + slug + "_responses.csv" for slug in PRIMARY.values()]
@@ -98,13 +98,48 @@ def build(filename):
     ]
     sources = "paper_esem compliance items primary prompt sensitivity ranges heat pilot pilot_rows controlled baselines contrasts replication replication_result holdout_result abstract_result closing_result decision fidelity public_items external_result rotation_result wording wording_result robustness deletion strata"
     files += ["paper/" + n + ".tex" for n in sources.split()]
+    guide = GUIDE
+    if journal:
+        guide = (
+            GUIDE.split("To build the PDF")[0]
+            + """
+For the AI and Ethics manuscript, also run
+    python3 -m inference.representation
+    python3 -m unittest inference.test_representation
+Build paper/paper_ethics.tex with Springer Nature sn-jnl.cls and
+sn-mathphys-num.bst in the paper directory. Run tectonic paper_ethics.tex there.
+This is a named manuscript. Human research permissions need author confirmation.
+"""
+        )
+        files.remove("paper/paper_esem.tex")
+        files.extend(
+            [
+                "inference/representation.py",
+                "inference/test_representation.py",
+                "paper/ethics.bib",
+            ]
+        )
+        files.extend(
+            "paper/" + n + ".tex"
+            for n in (
+                "paper_ethics",
+                "legitimacy",
+                "omission",
+                "ethics_foundations",
+                "representation_plot",
+            )
+        )
+        files.extend(
+            "results/representation_" + n + ".csv"
+            for n in ("cells", "summary", "options")
+        )
     with ZipFile(filename, "w") as z:
 
         def put(name, data):
             info = ZipInfo(name)
             z.writestr(info, data, compress_type=ZIP_DEFLATED)
 
-        put("README.md", GUIDE)
+        put("README.md", guide)
         put("Datasets/survey_responses.csv", aggregate())
         for name in files:
             data = (ROOT / name).read_bytes()
@@ -114,4 +149,4 @@ def build(filename):
 
 
 if __name__ == "__main__":
-    build(Path(sys.argv[1]))
+    build(Path(sys.argv[1]), journal="--journal" in sys.argv[2:])
