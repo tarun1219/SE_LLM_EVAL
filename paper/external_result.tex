@@ -1,0 +1,16 @@
+Across 60 public comparisons, the human favourite was uniquely first 16 times, tied for first 13 times and absent from first place 31 times. Top-one credit was 0.353 against 0.278 for random rankings. Mean $\tau_b$ was 0.121 over 54 nonconstant rankings. Six flat rankings had no defined correlation. Of 20 comparisons with a strict human majority, three produced a conflicting model majority.
+
+At the same fifteen neutral draws, local top-one credit was 0.356 across 45 comparisons. Similar averages conceal variation by model. Qwen2.5 fell from 0.648 locally to 0.375 on the public items, while Llama 3.2 rose from 0.167 to 0.417. The range of possible choices, populations and item topics differ, so a difference in these scores cannot be attributed to domain alone.
+
+Every model had lower public mean TV than the uniform sampling expectation (0.2934). DeepSeek-Coder was close to that expectation (0.2919). Because the public schedule is exactly balanced, always choosing the first position produces the exact uniform distribution with TV 0.2500. Only Mistral (0.2381) beat that deterministic control. Thus beating a stochastic baseline provides limited evidence that an answer depends on the meaning of a question.
+
+\begin{table}[htbp]
+\caption{Independent validation by public field. $n$ counts human answers, $d$ counts options and Hits counts models with a unique match out of five. TV averages model distances. Random gives expected TV from fifteen uniform draws.}
+\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Field & $n$ & $d$ & Hits & TV & Random\\\midrule
+\input public_items.tex
+\bottomrule\end{tabular}
+\end{table}
+
+For example, all five models uniquely recovered the leading answer on software acquisition (BuildvsBuy). On AIThreat, 30,423 of 44,689 people said AI did not threaten their current job. Each model chose that response exactly five times out of fifteen. Two models instead selected the opposite answer ten times. The outcome most common among people was lost despite a much larger reference sample than in the original survey.

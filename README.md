@@ -1,6 +1,8 @@
-# Can Synthetic Survey Panels Recover Disagreement About Software Engineering Decisions?
+# Do Synthetic Survey Panels Recover Developers' Preferred Answers?
 
 [Anonymous ESEM draft](paper/paper_esem.pdf) · [Study design](paper/controlled.tex) · [Replication results](results/replication_summary.csv) · [Held-out comparison](results/heldout_summary.csv)
+
+[RQ5 decision scores](results/decision_summary.csv) · [Public item counts](results/stackoverflow_2024.json) · [Wording checks](results/wording_summary.csv)
 
 The ESEM version extends the [previous journal draft](paper/paper_jss.pdf) with a separate five-model replication, rotated answer positions and exact reference distributions. The two manuscripts describe overlapping work. The older draft remains for provenance.
 
@@ -11,9 +13,10 @@ From the package root with Python 3.10+ run
     python3 -m inference.run_statistics
     python3 -m inference.extension
     python3 -m inference.benchmarks
-    python3 -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks
+    python3 -m inference.fidelity
+    python3 -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks inference.test_fidelity
 
-The first command regenerates five LaTeX tables and survey_items.csv and survey_summary.csv from the archives. The second regenerates effects.csv, reference_ranges.csv, pilot_summary.csv and two TikZ figures. The third command validates the complete replication, then produces the baselines, model summaries, held-out comparisons and role contrast plot. Analysis uses the Python standard library.
+The first command regenerates five LaTeX tables and survey_items.csv and survey_summary.csv from the archives. The second regenerates effects.csv, reference_ranges.csv, pilot_summary.csv and two TikZ figures. The third command validates the complete replication, then produces the baselines, model summaries, held-out comparisons and role contrast plot. The fourth command reproduces RQ5 and the follow-up tables. Analysis uses the Python standard library.
 
 For the conference PDF, copy the [Dagstuhl LIPIcs v2021.1.3 author files](https://submission.dagstuhl.de/styles/download-tag/lipics/v2021.1.3/authors/zip) into a temporary copy of paper/ and run tectonic paper_esem.tex there. First use may download fonts and packages. The draft follows the [2026 technical-track guidance](https://conf.researchr.org/track/eseiw-2026/eseiw-2026-esem---technical-track) pending the next call.
 
@@ -31,6 +34,21 @@ The baselines file contains exact expectations at 10 and 30 draws, plus a determ
 ## Interpretation
 
 The analytic sample is 46 recorded responses per item on an anonymous form, with a single blank on Q6. The original participation report gave 48. Aggregate records cannot verify unique identities or explain the difference. No responses are imputed. The experience field is unusable. Entropy uses observed sets and TV and JS pool invalid single-choice sets. A blank valid_tv indicates no valid records. The denominator for invalid_rate is 90. full_items requires all ten answers to pass. retained divides mean entropy by the matched human mean. excess_vs_split subtracts a descriptive human benchmark with different comparison sizes. Reference bounds are empirical order statistics 125 and 4875 of 5000 item draws. They do not quantify participant sampling uncertainty.
+
+## Decision recovery and independent survey validation
+
+We use the [Stack Overflow Developer Survey 2024](https://survey.stackoverflow.co/2024/methodology), including the [official results and schema](https://github.com/StackExchange/Survey/tree/main/packages/archive/2024). Stack Overflow retains ownership. The derived public item database is shared under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). We retain question wording and per-option counts only. The input files are Git LFS objects. Download the full files, then verify and reproduce the extract with
+
+    python3 -m inference.public_survey /path/to/results.csv /path/to/schema.csv
+
+The script checks SHA-256 digests before reading the data. All SAVR items with 3–5 nonmissing released choices except the MainBranch screener were retained. Denominators were spot-checked against the official [AI](https://survey.stackoverflow.co/2024/ai) and [Professional Developers](https://survey.stackoverflow.co/2024/professional-developers) reports. Response subsets differ by item. Local respondents and Stack Overflow respondents are never pooled. Public results may have been seen during pretraining.
+
+The follow-up file contains 900 neutral answers on the public survey, 540 local shifted-order draws, and 1,296 local wording variants. The first twelve neutral seeds are paired with new draws that move each option one slot left. Wording checks use those same seeds and the unshifted orders on Llama 3.2 1B, Qwen2.5 0.5B and SmolLM2 360M. For a fresh run, use a separate copy retaining replication.jsonl but without followup.jsonl. The command python3 -m inference.followup --run checks model digests and resumes existing jobs. Offline analysis never starts a model.
+
+- decision_items.csv records counts, strict unique matches, ties, top-k credit, Kendall tau-b, majority reversals, and TV. Each cell has equal weight in the corresponding decision_summary.csv rows. Ties use uniform tie-breaking. A reversal requires a different strict majority. A constant ranking has undefined tau-b.
+- paired_rotation.csv distinguishes identical positions from identical underlying options and compares to other seeds with the same shifted ordering. position_TV crosses all positions with all displayed orders within a cell. This descriptive distribution removes dependence between order and choice of position.
+- neutral15.csv restricts the local comparison to 15 neutral draws. human_modes.csv enumerates exact probabilities of recovering each observed human mode within the same sample. Neither column represents uncertainty across participant populations.
+- wording_items.csv and wording_summary.csv score the seven matched prompt conditions at 12 draws per item. Model details and dates are in the generation files. All new analyses are exploratory.
 
 ## Local pilot
 

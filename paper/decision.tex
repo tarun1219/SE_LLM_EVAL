@@ -1,0 +1,42 @@
+\section{RQ5: Recovering decisions across instruments}
+\subsection{What counts as a recovered decision?}
+For each model, role and question we compare the most frequent human answer with the model's ranking. Every observed human histogram in this analysis has a unique mode. A unique match earns one point. Under uniform tie-breaking the human favourite receives top-$k$ credit $\min(1,\max(0,(k-a)/t))$ if $a$ options rank strictly above it and $t$ options share its model count, including itself. Thus a tie for first between two options earns half a point at rank one and full credit at rank two. A random ordering has expected inclusion $k/d$ for $d$ options. Kendall's $\tau_b$ compares all option pairs with a correction for ties. We exclude undefined correlations for constant rankings and report the denominator in the artifact.
+
+Across 135 local comparisons, 47 uniquely recovered the human favourite, 15 included it in a tie for first and 73 missed it. Mean top-one credit was 0.400 versus 0.254 for random ordering. Top-two credit was 0.679 versus 0.507. Mean rank correlation was 0.265. Failing to find the most popular option rarely amounted to reversing a majority. In 75 comparisons a human option exceeded 50\%. In just one did a different option exceed 50\% of model draws. These figures distinguish missing a plurality from producing a conflicting majority.
+
+To assess how stable the target itself is, we enumerate all possible human count vectors for a sample without replacement, weighting each by the hypergeometric probability used in the split analysis. A 30-answer human subset recovers the full local mode with mean credit 0.959. At fifteen draws this falls to 0.863 on the local survey and 0.685 on the public instrument. These are within-sample checks. The subset contributes to its own reference, especially on the smaller instrument.
+
+\subsection{Does a model follow the action or the number?}
+We reused the first twelve neutral seeds per item and model, shifting the displayed options one position to the left with wraparound while leaving labels in place. The 540 pairs of original and shifted answers have three mutually exclusive outcomes. Keeping the displayed number changes the selected action. Keeping the action changes the number. A model may also change both. With independent uniform choices, the probability of retaining the number or retaining the answer is $1/d$ each. To check dependence on shared random numbers, we compare each original draw with all other shifted seeds having exactly the same shifted order, then average within the original draw.
+
+A second diagnostic breaks the association between the displayed position and its meaning. Within a model--role--item cell, we cross each recorded position with each presented ordering, including its own. The resulting distribution retains position frequencies but removes their association with the answer text. Its mean TV was 0.299, compared with 0.280 for the actual panels. This is a descriptive comparison. A mixture of all position--order pairs is smoother than a sample of 30, and the difference cannot be interpreted as a causal estimate of semantic understanding.
+
+\input{rotation_result}
+
+\subsection{Role wording and seniority}
+On the three smallest models we repeated each local item with the same first twelve seeds and orders using four additional instructions (1,296 draws). The two paraphrases replace \emph{Answer as} with \emph{Respond from the perspective of} for child and professional engineer. The other conditions specify a junior or senior software engineer. These are wording tests and provide no information about real seniority effects.
+\begin{table}[htbp]
+\caption{Mean TV on matched twelve-draw panels. Primed columns use the alternative wording. Lower values indicate closer agreement.}
+\centering\small
+\begin{tabular}{lrrrrrrr}\toprule
+Model & Neutral & Child & Engineer & Child$'$ & Engineer$'$ & Junior & Senior\\\midrule
+\input wording.tex
+\bottomrule\end{tabular}
+\end{table}
+\input{wording_result}
+
+\subsection{Independent validation on the Stack Overflow Developer Survey}
+The 2024 Stack Overflow Developer Survey supplies a separate public instrument with 65,437 retained responses. Recruitment primarily through Stack Overflow channels favours engaged users \cite{so}. From the official schema we selected all single-answer vertical radio items (SAVR) with three to five distinct nonmissing released choices, excluding the eligibility item MainBranch \cite{soform}. This matches the range of option counts in the local instrument. For each of the twelve eligible items we removed missing entries, retained all other responses including uncertainty options, and used the item's own denominator (28,491--60,907). Items reach different subsets of participants. The label developer survey describes the instrument, not a verified occupational restriction on our sample.
+
+We used the unchanged neutral instruction, seed settings 4000--4014 and the same generation parameters. We alphabetised the released option strings, shuffled once per item with a shared generator initialised at 824 and cycled all positions equally often. Fifteen draws are divisible by both three and five. Each model therefore contributed 180 answers. We asked questions individually without routing context or demographic conditioning. The public exercise tests decision recovery on new items. It does not replicate the persona manipulation. For a comparison at the same draw count we also rescore the first fifteen neutral draws per local item.
+
+\begin{table}[htbp]
+\caption{Decision recovery per model. Local scores average 27 cells across roles. Position and answer columns show fractions of 108 neutral pairs retaining the number or the action. Public scores average twelve neutral cells. T1 and T2 are tie-adjusted top-one and top-two credit.}
+\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{lrrrrrrrrr}\toprule
+&\multicolumn{3}{c}{Local}&\multicolumn{2}{c}{Rotation}&\multicolumn{4}{c}{Public}\\
+Model & T1 & T2 & $\tau_b$ & Position & Answer & T1 & T2 & $\tau_b$ & TV\\\midrule
+\input fidelity.tex
+\bottomrule\end{tabular}
+\end{table}
+\input{external_result}

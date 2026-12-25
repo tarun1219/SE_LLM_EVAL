@@ -1,0 +1,184 @@
+{
+  "source": "https://github.com/StackExchange/Survey/tree/main/packages/archive/2024",
+  "sha256": "7f2c2dbf6989d00b80a7351de4bb3af4b52b21cc52d5c947891bbc4f4e5cbe49",
+  "license": "Open Database License 1.0",
+  "rows": 65437,
+  "items": {
+    "RemoteWork": {
+      "question": "Which best describes your current work situation?",
+      "answers": [
+        "Hybrid (some remote, some in-person)",
+        "In-person",
+        "Remote"
+      ],
+      "counts": [
+        23015,
+        10960,
+        20831
+      ]
+    },
+    "PurchaseInfluence": {
+      "question": "What level of influence do you, personally, have over new technology purchases at your organization?",
+      "answers": [
+        "I have a great deal of influence",
+        "I have little or no influence",
+        "I have some influence"
+      ],
+      "counts": [
+        10267,
+        17942,
+        19197
+      ]
+    },
+    "BuildvsBuy": {
+      "question": "When asked to provide a recommendation for solving a problem at work with a new tool or software, what has been your most recent choice of the following?",
+      "answers": [
+        "Is ready-to-go but also customizable for growth and targeted use cases",
+        "Is set up to be customized and needs to be engineered into a usable product",
+        "Out-of-the-box is ready to go with little need for customization"
+      ],
+      "counts": [
+        25972,
+        8760,
+        8626
+      ]
+    },
+    "SOVisitFreq": {
+      "question": "How frequently would you say you visit Stack Overflow?",
+      "answers": [
+        "A few times per month or weekly",
+        "A few times per week",
+        "Daily or almost daily",
+        "Less than once per month or monthly",
+        "Multiple times per day"
+      ],
+      "counts": [
+        14387,
+        19238,
+        14609,
+        3726,
+        7576
+      ]
+    },
+    "SOAccount": {
+      "question": "Do you have a Stack Overflow account?",
+      "answers": [
+        "No",
+        "Not sure/can't remember",
+        "Yes"
+      ],
+      "counts": [
+        9628,
+        4479,
+        45453
+      ]
+    },
+    "AISelect": {
+      "question": "Do you currently use AI tools in your development process?",
+      "answers": [
+        "No, and I don't plan to",
+        "No, but I plan to soon",
+        "Yes"
+      ],
+      "counts": [
+        14837,
+        8408,
+        37662
+      ]
+    },
+    "AIAcc": {
+      "question": "How much do you trust the accuracy of the output from AI tools as part of your development workflow?",
+      "answers": [
+        "Highly distrust",
+        "Highly trust",
+        "Neither trust nor distrust",
+        "Somewhat distrust",
+        "Somewhat trust"
+      ],
+      "counts": [
+        2932,
+        1016,
+        9920,
+        8395,
+        15039
+      ]
+    },
+    "AIComplex": {
+      "question": "How well do the AI tools you use in your development workflow handle complex tasks?",
+      "answers": [
+        "Bad at handling complex tasks",
+        "Good, but not great at handling complex tasks",
+        "Neither good or bad at handling complex tasks",
+        "Very poor at handling complex tasks",
+        "Very well at handling complex tasks"
+      ],
+      "counts": [
+        11583,
+        12102,
+        7706,
+        4415,
+        1215
+      ]
+    },
+    "AIThreat": {
+      "question": "Do you believe AI is a threat to your current job?",
+      "answers": [
+        "I'm not sure",
+        "No",
+        "Yes"
+      ],
+      "counts": [
+        8878,
+        30423,
+        5388
+      ]
+    },
+    "TimeSearching": {
+      "question": "On an average day, how much time do you typically spend searching for answers or solutions to problems you encounter at work? (This includes time spent searching on your own, asking a colleague, and waiting for a response).",
+      "answers": [
+        "15-30 minutes a day",
+        "30-60 minutes a day",
+        "60-120 minutes a day",
+        "Less than 15 minutes a day",
+        "Over 120 minutes a day"
+      ],
+      "counts": [
+        7805,
+        10951,
+        5275,
+        2689,
+        2191
+      ]
+    },
+    "TimeAnswering": {
+      "question": "On an average day, how much time do you typically spend answering questions you get asked at work?",
+      "answers": [
+        "15-30 minutes a day",
+        "30-60 minutes a day",
+        "60-120 minutes a day",
+        "Less than 15 minutes a day",
+        "Over 120 minutes a day"
+      ],
+      "counts": [
+        9341,
+        8642,
+        3704,
+        5918,
+        1239
+      ]
+    },
+    "ProfessionalCloud": {
+      "question": "At my company, our applications, databases and services are hosted:",
+      "answers": [
+        "Cloud only (single or multi-cloud)",
+        "Hybrid (on-prem and cloud)",
+        "On-prem"
+      ],
+      "counts": [
+        11256,
+        13230,
+        4005
+      ]
+    }
+  }
+}

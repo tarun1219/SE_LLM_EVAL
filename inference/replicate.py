@@ -53,10 +53,17 @@ def plan():
 def request(model, q, role, order, seed):
     item = QUESTIONNAIRE[q - 1]
     opts = list(item["answers"].values())
+    return make_request(model, item["question"], opts, ROLES[role], order, seed)
+
+
+def make_request(model, question, opts, prefix, order, seed):
+    """Same instruction and decoding controls for either instrument."""
+    if sorted(order) != list(range(1, len(opts) + 1)):
+        raise ValueError("Order must be a permutation of the options")
     prompt = (
-        ROLES[role]
+        prefix
         + "Select exactly one option. Return only its number.\n"
-        + item["question"]
+        + question
         + "\n"
     )
     prompt += "\n".join(f"{i}. {opts[k - 1]}" for i, k in enumerate(order, 1))

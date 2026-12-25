@@ -16,9 +16,20 @@ Use Python 3.10 or later in the unpacked root. No inference or network calls are
     python3 -m inference.run_statistics
     python3 -m inference.extension
     python3 -m inference.benchmarks
-    python3 -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks
+    python3 -m inference.fidelity
+    python3 -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks inference.test_fidelity
 
-The survey input groups identical answers to each question and removes demographic fields.
+The public validation derives item counts from the 2024 Stack Overflow Developer Survey
+(https://github.com/StackExchange/Survey/tree/main/packages/archive/2024).
+The released public count extract is shared under ODbL 1.0
+(https://opendatacommons.org/licenses/odbl/1-0/).
+To rebuild from the official results.csv and schema.csv use
+python3 -m inference.public_survey /path/to/results.csv /path/to/schema.csv.
+No individual records from the public survey are included. The public validation,
+paired rotations and wording checks are in results/followup.jsonl. Prompt reconstruction
+uses inference/followup.py. No generation is required for review.
+
+The local survey input groups identical answers to each question and removes demographic fields.
 The count includes the empty response on item 6. The released file cannot establish participant
 linkage. The profile files contain synthetic profiles only. For the controlled runs, persona.jsonl
 contains pilot requests, while replication.jsonl stores seeds, permutations, model digests and
@@ -45,7 +56,7 @@ def aggregate():
 
 
 def build(filename):
-    modules = "__init__ astra reanalyse run_questionnaire run_statistics tables test_reanalysis persona extension test_extension replicate benchmarks holdout test_benchmarks"
+    modules = "__init__ astra reanalyse run_questionnaire run_statistics tables test_reanalysis persona extension test_extension replicate benchmarks holdout test_benchmarks followup public_survey fidelity test_fidelity"
     files = ["inference/" + n + ".py" for n in modules.split()]
     files += ["LLM_Responses/" + slug + "_responses.csv" for slug in PRIMARY.values()]
     files += [
@@ -65,10 +76,23 @@ def build(filename):
             "heldout_summary",
             "replication_items",
             "replication_summary",
+            "decision_items",
+            "decision_summary",
+            "paired_rotation",
+            "neutral15",
+            "human_modes",
+            "wording_items",
+            "wording_summary",
         ]
     ]
-    files += ["results/persona.jsonl", "results/replication.jsonl", "paper/esem.bib"]
-    sources = "paper_esem compliance items primary prompt sensitivity ranges heat pilot pilot_rows controlled baselines contrasts replication replication_result holdout_result abstract_result closing_result"
+    files += [
+        "results/followup.jsonl",
+        "results/stackoverflow_2024.json",
+        "results/persona.jsonl",
+        "results/replication.jsonl",
+        "paper/esem.bib",
+    ]
+    sources = "paper_esem compliance items primary prompt sensitivity ranges heat pilot pilot_rows controlled baselines contrasts replication replication_result holdout_result abstract_result closing_result decision fidelity public_items external_result rotation_result wording wording_result"
     files += ["paper/" + n + ".tex" for n in sources.split()]
     with ZipFile(filename, "w") as z:
 
