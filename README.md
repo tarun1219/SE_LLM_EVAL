@@ -14,13 +14,22 @@ From the package root with Python 3.10+ run
     python3 -m inference.extension
     python3 -m inference.benchmarks
     python3 -m inference.fidelity
-    python3 -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks inference.test_fidelity
+    python3 -m inference.robustness
+    python3 -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks inference.test_fidelity inference.test_robustness
 
-The first command regenerates five LaTeX tables and survey_items.csv and survey_summary.csv from the archives. The second regenerates effects.csv, reference_ranges.csv, pilot_summary.csv and two TikZ figures. The third command validates the complete replication, then produces the baselines, model summaries, held-out comparisons and role contrast plot. The fourth command reproduces RQ5 and the follow-up tables. Analysis uses the Python standard library.
+The first command regenerates five LaTeX tables and survey_items.csv and survey_summary.csv from the archives. The second regenerates effects.csv, reference_ranges.csv, pilot_summary.csv and two TikZ figures. The third command validates the complete replication, then produces the baselines, model summaries, held-out comparisons and role contrast plot. The fourth command reproduces RQ5 and the follow-up tables. The fifth command recalculates question deletion, category summaries and paired bootstrap ranges. Analysis uses the Python standard library.
 
 For the conference PDF, copy the [Dagstuhl LIPIcs v2021.1.3 author files](https://submission.dagstuhl.de/styles/download-tag/lipics/v2021.1.3/authors/zip) into a temporary copy of paper/ and run tectonic paper_esem.tex there. First use may download fonts and packages. The draft follows the [2026 technical-track guidance](https://conf.researchr.org/track/eseiw-2026/eseiw-2026-esem---technical-track) pending the next call.
 
 Build the anonymous supplement with python3 -m inference.review_package review.zip and run the offline commands inside a clean extraction. The supplement collapses demographic rows into answer counts. Do not use this author-identifying repository URL as an anonymous submission link.
+
+## Robustness of the main findings
+
+[Question and category omissions](results/public_omissions.csv) · [Category scores](results/public_categories.csv) · [Uncertainty ranges](results/item_uncertainty.csv)
+
+The sensitivity comparisons use neutral prompts and fifteen draws. The gap is model TV minus always-first TV. Negative gaps favour the model. Each public omission uses identical retained questions for every model and baseline. The five groups are exploratory, with field assignments listed in public_categories.csv. Removing both technology-choice items changes mean top-choice credit from 0.353 to 0.237 against 0.267 expected for a random ranking on the remaining ten questions.
+
+The bootstrap samples questions as whole blocks 10,000 times per instrument (seeds 956 and 957). Models, rotations, human counts and seeds stay paired. The endpoints are the 250th and 9,750th sorted values. The rotation contrast uses twelve seed pairs per local item. These are sensitivity ranges conditional on the instruments, not population estimates. The checks use existing data only.
 
 ## Counterbalanced replication
 

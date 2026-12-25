@@ -13,20 +13,14 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-\textbf{Background.} A synthetic survey can reproduce varied answers while missing the practice most often chosen by people.
-\textbf{Aims.} We test when agreement in response frequencies translates into agreement about preferred answers and how much apparent diversity depends on option order.
-\textbf{Method.} We analyse 551 recorded answers across twelve questions and eleven archived panels. On nine single-choice items, five local models answer as a child, an engineer or without a role. We pair option rotations by seed and validate the scoring on twelve questions from the 2024 Stack Overflow Developer Survey.
-\textbf{Results.} Fourteen of fifteen model--role combinations beat the uniform sampling expectation for mean total variation. Yet only 47 of 135 item comparisons uniquely recovered the human favourite and 15 more tied. \input{abstract_result}
-\textbf{Conclusions.} We recommend reporting top-choice recovery, agreement after reordering options and coverage alongside distributional distance. These quantities support different decisions about survey design.
+\textbf{Background.} A synthetic survey can reproduce a variety of answers while missing the action people most often choose.
+\textbf{Aims.} We ask whether synthetic panels preserve developer preferences and how much apparent agreement depends on answer position and question selection.
+\textbf{Method.} We analysed 551 answers across twelve local survey questions and eleven archived panels. Five models answered nine single-choice questions under controlled prompts. We repeated the neutral condition on twelve Stack Overflow survey items and resampled complete questions.
+\textbf{Results.} \input{abstract_result}
+\textbf{Conclusions.} Position sensitivity persisted across question mixes. Model rankings and top-choice agreement depended on the particular questions included. Researchers should evaluate a panel on the decisions it will inform.
 \end{abstract}
 \section{Introduction}
-Consider a survey about coordinating software work under deadline pressure.
-Fifteen of 46 human answers selected project management tools, 18 selected
-regular meetings, seven selected informal communication, and six selected a
-combination of documentation and check-ins. Two model panels returned the
-same three options together for every profile. A report that counted each
-mention separately would obscure both the unanimity of the panels and their
-failure to follow the single-choice format.
+Suppose a team wants to interview developers about a critical defect found just before release. In our survey, the most common answer was to release a limited beta. A simulated panel selected a delay in 29 of 30 draws and never chose a beta. Using that panel to plan the interviews could leave the most popular action unexplored.
 
 Steinmacher et al.\ found that ChatGPT reproduced some software engineering survey findings while other comparisons were indistinguishable from a random baseline \cite{stein}. For a researcher choosing whether to pilot a release-management questionnaire with synthetic respondents, this raises a practical question. When the simulated answers differ from human answers, how much of the discrepancy comes from a failure to select one action, and how much persists when the interface enforces that rule?
 
@@ -34,42 +28,10 @@ We distinguish three ways a plausible synthetic survey can mislead its user. Rem
 
 \section{Related work and contribution}
 \subsection{What counts as a faithful survey response?}
-Software engineering surveys connect an instrument, a sampling strategy and
-an intended population. Moll\'eri et al.\ propose an empirically evaluated
-checklist for assessing these studies \cite{molleri}. Introducing synthetic
-respondents adds a further question. Does a model perform the same task as
-a participant who completed the original questionnaire? A person selecting
-one preferred coordination practice and a model listing several plausible
-practices can express similar ideas while contributing incompatible data.
+Software engineering survey guidance emphasises the link between an instrument, sampling and a target population \cite{molleri,baltes}. Work on synthetic respondents asks whether conditioning on background information recovers population patterns \cite{argyle,santurkar}. Even plausible marginal answers can yield different demographic relationships \cite{bisbee}. We target the observed frequencies for each question. A panel assigning the correct frequencies to the wrong answers would reproduce entropy exactly and could still reverse the most popular choice.
 
-Argyle et al.\ examine whether conditioning language models on background
-information can recover patterns in human samples \cite{argyle}.
-Santurkar et al.\ compare the opinions expressed by models with those of
-different groups \cite{santurkar}. Such comparisons require a reference
-population and a defensible link between a profile and that population.
-In the archive studied here, only item-level comparisons across the full
-panels have a readily interpretable human reference. The underlying
-participant histories cannot be reconstructed from marginal counts.
-
-\subsection{Why measure both variation and distance?}
-Bisbee et al.\ show that synthetic survey data can yield different
-inferences about demographic relationships even when some summaries
-look plausible \cite{bisbee}. In a software engineering setting, the
-consequence might be an apparently universal preference for a release
-strategy that only a subset of engineers endorses. We therefore distinguish
-the variety of recorded responses from the correspondence between those
-responses and the human histogram. An extreme illustration is a panel
-that assigns exactly the human frequencies to the wrong options. Entropy
-cannot detect the permutation. Distributional distance can.
-
-\subsection{Prompt and instrument sensitivity}
-Pezeshkpour and Hruschka document sensitivity to option order in multiple-choice
-evaluation \cite{order}. The historical archive lacks a counterbalanced order,
-so apparent preference for a named practice cannot be separated completely
-from preference for its position. The repeated example in one condition
-provides another potential source of dependence on presentation.
-
-Wei et al.\ distinguish the effect of option order from that of label tokens \cite{wei}. Xue et al.\ examine a model's ability to associate a symbol with the option it represents \cite{xue}. A response can be syntactically valid even when it follows the same number after the action attached to that number changes. A paired rotation tests this directly. It cannot distinguish a preference for a digit from a preference for its displayed location.
+\subsection{Presentation effects}
+Multiple-choice responses depend on option order \cite{order}. Wei et al.\ distinguish order effects from label-token effects \cite{wei}. Xue et al.\ examine how models link symbols to their meanings \cite{xue}. Our rotation test asks whether a model follows an answer when it moves. The test cannot separate a preference for a digit from a preference for its displayed location.
 
 \subsection{Simulation and survey design}
 Tjuatja et al.\ study whether language models exhibit the same response biases as people when survey design changes \cite{tjuatja}. Yu et al.\ show that encouraging more diverse views can still leave substantial errors in simulated user responses \cite{yu}. These findings motivate separate checks for variation and agreement. The present study adds a third check, the fraction of questions for which a simulation yields usable evidence.
@@ -321,20 +283,13 @@ On each of nine single-choice questions, we ran Mistral 7B Instruct with the two
 \section{Role and option order under constrained decoding}
 \input{controlled}
 \input{decision}
+\input{robustness}
 \section{Discussion}
 \subsection{What a simulated release decision would miss}
-On Q11, a critical defect is found immediately before release. The largest human group chose a limited beta (18 of 46). Another 12 preferred delaying the release, 11 would consult stakeholders and five would proceed and patch later. Under both the neutral and engineer prompts, Mistral chose delay in 29 of 30 draws and stakeholder consultation once. Neither panel selected the most common human answer even once. The child prompt chose delay 19 times and a limited beta four times. Its lower distance reflects less concentration on delay, while the most frequent choice still differs from the survey.
+On the release question (Q11), 18 of 46 people chose a limited beta, 12 chose delay, 11 would consult stakeholders and five would proceed and patch later. Mistral's neutral and engineer panels each chose delay 29 times and consultation once. The child prompt produced four beta answers but still favoured delay. Whether delay is prudent is a different question from how often developers would choose it.
 
-A team using the neutral panel to design follow-up interviews might focus exclusively on release delays and miss why respondents wanted a limited beta. The example also separates a recommendation from a prevalence estimate. Whether delaying is prudent depends on the defect and deployment context. Our survey comparison concerns the frequency with which respondents selected each action.
-
-\subsection{How to evaluate a synthetic panel}
-A developer survey should specify whether an answer represents a single decision or several practices. The nine single-choice questions provide 90 opportunities per panel for a format failure. LLaMA-3.3 failed on 70 of these (77.8\%), compared with 7 (7.8\%) for Claude. Even requiring just one valid answer per item can conceal sparse evidence. Requiring all ten answers to be valid leaves 7, 10, 6, 11 and 5 items respectively in the order of the primary results table, including the three multi-select items.
-
-A second check is to compare frequencies for the actual decision of interest. For training budgets, a respondent who uses online courses alongside other resources still contributes to demand for courses. For a study of exclusive reliance on courses, the same response belongs in another category. Reporting both option and set comparisons shows why a researcher should specify the intended decision before comparing models.
-
-A simple diagnostic is to score a rule that always chooses the first displayed option. Under rotation, that rule produces nearly maximal entropy. For a defect triage question this could be mistaken for broad disagreement about whether to postpone a release, even though the rule reads no defect description. Reporting position frequencies alongside the original option frequencies makes this failure visible.
-
-For prompt selection, higher diversity alone is a poor criterion. Claude's P5 responses spread probability across more alternatives in aggregate while moving farther from the observed frequencies than P4Z. A pilot should reserve separate items for evaluation after prompt selection and retain all failed responses in the coverage report.
+\subsection{What to check before using a synthetic panel}
+First, preserve the selection rules and report usable coverage. Requiring all ten answers to be valid left between five and eleven of twelve questions across the primary panels. Second, rotate options, map them back to their meanings and score a rule that always takes the first position. Third, evaluate the particular decision of interest. A researcher studying tool adoption could draw an optimistic conclusion from the two technology-choice items alone. The same performance did not carry over to questions about trust, complex tasks and job threats. Reserve separate questions for evaluation after selecting a prompt.
 
 \section{Threats to validity}
 \textbf{Construct validity.} A parser can confuse mentioning an option with selecting it. Agreement with the archived final answer text checks extraction for the later records, but cannot establish intent. Entropy measures variation even among invalid sets. The single-choice rule is inferred from the questionnaire instructions.
@@ -348,13 +303,6 @@ For prompt selection, higher diversity alone is a poor criterion. Claude's P5 re
 \textbf{Transfer.} A generic model has no actual employer or account. We measure resemblance to observed frequencies, not the truth of a simulated biography. The external cohort, routing and subject matter differ. Public questions or results may have appeared in training data. Independent here means a different survey and respondent source, without any guarantee of model non-exposure. All controlled comparisons concern local quantised models up to 7B parameters.
 
 \section{Conclusion}
-The five primary panels produced less varied answers than equally sized
-subsamples of the human reference. Neither historical model family showed
-a smaller distance to human responses in its newer panel. Selection rules,
-persona wording and the choice of survey items all affect interpretation.
-For this instrument, matching a common answer is insufficient evidence
-that a model can recover the distribution of developer opinions.
-
 \input{closing_result}
 
 \section*{Data Availability}
@@ -362,18 +310,7 @@ The anonymous review package includes question-level human histograms, synthetic
 
 The supplement contains only item counts and question text from Stack Overflow, with attribution, a source hash and an extraction script \cite{soform}. The original files are available from Stack Exchange. Neither public nor local human answer frequencies were passed to the models.
 
-The nine later configuration files have companion metadata dated
-29 May 2026. They record a target temperature of 0.7, seed 42 and
-token limit of 512. These are recorded configuration values. The
-files cannot establish which controls each provider honored. In particular,
-timestamps alone do not demonstrate independent generation. The archival analysis runs offline. The pilot is stored separately and can be reanalysed without generating responses.
-
-The offline tests check seed pairing, inverse permutations and the exact baseline calculations against small enumerated examples. They compare the recorded option identifiers with the final
-answer text in all 1,080 later records. This distinction matters for
-explanations that mention alternatives. Historical records use a different
-schema and lack equivalent metadata. The tests also enumerate all
-size-three subsamples of a six-record example to check the analytic
-expectations used for sample-size adjustment.
+Metadata for the nine later panels record a target temperature of 0.7, seed 42 and a 512-token limit. We cannot verify which settings providers honoured. The offline tests check recorded option identifiers against final answers in 1,080 later records, verify permutations and paired seeds, and cross-check the exact sampling and deletion calculations. Historical panels lack equivalent metadata.
 
 \section*{Acknowledgements}
 OpenAI Codex assisted with experiment implementation and execution, statistical analysis, literature searches, manuscript drafting and typesetting. The synthetic survey responses analysed here come from the recorded model runs described above.

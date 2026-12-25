@@ -1,0 +1,6 @@
+category,fields,n,top1,chance,top2,tv,first,uniform,excess,gap
+Circumstances,RemoteWork SOAccount,2,0.433333,0.333333,0.816667,0.211107,0.281584,0.310922,0.1,-0.070477
+Organisation,PurchaseInfluence ProfessionalCloud,2,0.266667,0.333333,0.733333,0.209749,0.15476,0.203248,-0.066667,0.054989
+Behaviour,SOVisitFreq TimeSearching TimeAnswering,3,0.2,0.2,0.4,0.266839,0.229182,0.297389,-0.0,0.037657
+AI perceptions,AIAcc AIComplex AIThreat,3,0.124444,0.244444,0.471111,0.422224,0.296508,0.339128,-0.12,0.125716
+Technology choices,BuildvsBuy AISelect,2,0.933333,0.333333,0.966667,0.158108,0.275349,0.291744,0.6,-0.117242

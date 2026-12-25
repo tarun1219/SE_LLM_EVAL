@@ -17,7 +17,8 @@ Use Python 3.10 or later in the unpacked root. No inference or network calls are
     python3 -m inference.extension
     python3 -m inference.benchmarks
     python3 -m inference.fidelity
-    python3 -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks inference.test_fidelity
+    python3 -m inference.robustness
+    python3 -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks inference.test_fidelity inference.test_robustness
 
 The public validation derives item counts from the 2024 Stack Overflow Developer Survey
 (https://github.com/StackExchange/Survey/tree/main/packages/archive/2024).
@@ -56,7 +57,7 @@ def aggregate():
 
 
 def build(filename):
-    modules = "__init__ astra reanalyse run_questionnaire run_statistics tables test_reanalysis persona extension test_extension replicate benchmarks holdout test_benchmarks followup public_survey fidelity test_fidelity"
+    modules = "__init__ astra reanalyse run_questionnaire run_statistics tables test_reanalysis persona extension test_extension replicate benchmarks holdout test_benchmarks followup public_survey fidelity test_fidelity robustness test_robustness"
     files = ["inference/" + n + ".py" for n in modules.split()]
     files += ["LLM_Responses/" + slug + "_responses.csv" for slug in PRIMARY.values()]
     files += [
@@ -83,6 +84,9 @@ def build(filename):
             "human_modes",
             "wording_items",
             "wording_summary",
+            "public_categories",
+            "public_omissions",
+            "item_uncertainty",
         ]
     ]
     files += [
@@ -92,7 +96,7 @@ def build(filename):
         "results/replication.jsonl",
         "paper/esem.bib",
     ]
-    sources = "paper_esem compliance items primary prompt sensitivity ranges heat pilot pilot_rows controlled baselines contrasts replication replication_result holdout_result abstract_result closing_result decision fidelity public_items external_result rotation_result wording wording_result"
+    sources = "paper_esem compliance items primary prompt sensitivity ranges heat pilot pilot_rows controlled baselines contrasts replication replication_result holdout_result abstract_result closing_result decision fidelity public_items external_result rotation_result wording wording_result robustness deletion strata"
     files += ["paper/" + n + ".tex" for n in sources.split()]
     with ZipFile(filename, "w") as z:
 

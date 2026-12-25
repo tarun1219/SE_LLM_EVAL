@@ -1,0 +1,33 @@
+\subsection{How much depends on which questions are asked?}
+We varied the mix of questions after examining the main results. All comparisons in this section use the neutral prompt and 15 draws per item. We define the distance gap as model TV minus the TV of always selecting the first displayed option. Negative values favour the model. We average within questions before averaging across them, so a question answered by more people has no extra weight.
+
+\paragraph*{Deleting one question.}
+On the full public instrument, only Mistral beat the first-position rule. Across the twelve possible omissions, between zero and two models beat it. Removing BuildvsBuy, SOAccount or AISelect eliminated Mistral's advantage. Qwen2.5 finished behind the rule by just 0.002 on the full instrument and ahead in six omissions. The other three models never beat it in these comparisons. Pooled top-choice credit ranged from 0.295 to 0.385.
+
+\begin{table}[htbp]
+\caption{Public distance gaps. Min and Max omit one item at a time. Wins counts negative gaps among those twelve omissions. The last two columns give question bootstrap percentiles.}
+\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+Model & All & Min & Max & Wins & 2.5\% & 97.5\%\\\midrule
+\input deletion.tex
+\bottomrule\end{tabular}
+\end{table}
+
+\paragraph*{Question categories.}
+We grouped the fields by the object of each question. Circumstances covers work location and account ownership. Organisation covers purchasing influence and cloud hosting. Behaviour covers visit frequency and time spent searching or answering. AI perceptions covers trust, complexity and job threat. Technology choices covers software acquisition and use of AI tools. These exploratory groups contain only two or three questions each. They also differ in option count and survey routing.
+
+\begin{table}[htbp]
+\caption{Public results by category. T1 is tie-adjusted top-choice credit. Chance averages $1/d$ for each item's $d$ choices. First is the position rule's TV. Gaps use unrounded scores.}
+\centering\small
+\begin{tabular}{lrrrrrr}\toprule
+Category & Items & T1 & Chance & Model TV & First & Gap\\\midrule
+\input strata.tex
+\bottomrule\end{tabular}
+\end{table}
+
+Removing the two technology-choice items reduced top-choice credit from 0.353 to 0.237, below the remaining chance benchmark of 0.267. Removing AI perceptions instead raised credit to 0.430 and left three models ahead of the position rule. The single-item result therefore does not extend to removing a whole topic. The contrast describes this instrument and cannot establish that a particular topic causes better performance.
+
+\paragraph*{Uncertainty from question selection.}
+We drew 10,000 bootstrap samples per instrument, sampling nine local or twelve public questions with replacement. Each draw retained all models, seeds and paired controls for the selected question. We recomputed the paired differences within each draw. We report the middle 95\% as sensitivity to reweighting the observed questions. Respondents and models remain fixed. These convenience sets of questions cannot support population confidence claims.
+
+Local and public top-choice credit had ranges of 0.256--0.448 and 0.194--0.542 respectively. Their similar means do not demonstrate equivalence. Public credit above chance ranged from $-0.077$ to $0.248$. Every model's public distance gap spanned zero under resampling. The paired local rotation contrast was more stable. Retaining the number exceeded retaining the answer by 30.7 percentage points (range 18.5--43.9). Thus the evidence for sensitivity to presentation is stronger than the evidence for ranking models by fit.

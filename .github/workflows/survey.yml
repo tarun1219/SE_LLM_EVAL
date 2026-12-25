@@ -16,5 +16,6 @@ jobs:
       - run: python -m inference.extension
       - run: python -m inference.benchmarks
       - run: python -m inference.fidelity
-      - run: python -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks inference.test_fidelity
+      - run: python -m inference.robustness
+      - run: python -m unittest inference.test_reanalysis inference.test_extension inference.test_benchmarks inference.test_fidelity inference.test_robustness
       - run: git diff --exit-code -- results paper

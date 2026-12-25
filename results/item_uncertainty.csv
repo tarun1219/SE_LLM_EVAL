@@ -1,0 +1,62 @@
+instrument,model,metric,estimate,low,high
+local,DeepSeek-Coder 6.7B,top1,0.259259,0.0,0.555556
+local,DeepSeek-Coder 6.7B,top2,0.592593,0.296296,0.851852
+local,DeepSeek-Coder 6.7B,excess,0.005556,-0.242593,0.305556
+local,DeepSeek-Coder 6.7B,gap,0.047987,-0.01256,0.110467
+local,DeepSeek-Coder 6.7B,tv,0.352496,0.251047,0.474074
+local,Mistral 7B,top1,0.592593,0.296296,0.888889
+local,Mistral 7B,top2,0.740741,0.444444,1.0
+local,Mistral 7B,excess,0.338889,0.037037,0.640741
+local,Mistral 7B,gap,-0.050242,-0.19694,0.12496
+local,Mistral 7B,tv,0.254267,0.145089,0.384541
+local,Llama 3.2 1B,top1,0.166667,0.0,0.388889
+local,Llama 3.2 1B,top2,0.666667,0.388889,0.888889
+local,Llama 3.2 1B,excess,-0.087037,-0.262963,0.144444
+local,Llama 3.2 1B,gap,0.04525,-0.006119,0.101932
+local,Llama 3.2 1B,tv,0.349758,0.260548,0.442834
+local,Qwen2.5 0.5B,top1,0.648148,0.351852,0.888889
+local,Qwen2.5 0.5B,top2,0.851852,0.62963,1.0
+local,Qwen2.5 0.5B,excess,0.394444,0.107407,0.640741
+local,Qwen2.5 0.5B,gap,-0.074074,-0.166667,0.024799
+local,Qwen2.5 0.5B,tv,0.230435,0.152013,0.330757
+local,SmolLM2 360M,top1,0.111111,0.0,0.333333
+local,SmolLM2 360M,top2,0.611111,0.277778,0.888889
+local,SmolLM2 360M,excess,-0.142593,-0.272222,0.088889
+local,SmolLM2 360M,gap,0.050081,-0.002576,0.10467
+local,SmolLM2 360M,tv,0.354589,0.276167,0.416103
+local,Pooled,top1,0.355556,0.255556,0.448148
+local,Pooled,top2,0.692593,0.585185,0.8
+local,Pooled,excess,0.101852,0.001852,0.194444
+local,Pooled,gap,0.0038,-0.038744,0.04789
+local,Pooled,tv,0.308309,0.261224,0.360805
+public,DeepSeek-Coder 6.7B,top1,0.277778,0.083333,0.527778
+public,DeepSeek-Coder 6.7B,top2,0.430556,0.180556,0.680556
+public,DeepSeek-Coder 6.7B,excess,0.0,-0.205556,0.238889
+public,DeepSeek-Coder 6.7B,gap,0.041895,-0.019305,0.103901
+public,DeepSeek-Coder 6.7B,tv,0.291933,0.239385,0.347338
+public,Mistral 7B,top1,0.461111,0.238889,0.694444
+public,Mistral 7B,top2,0.644444,0.472222,0.811111
+public,Mistral 7B,excess,0.183333,-0.016667,0.4
+public,Mistral 7B,gap,-0.011964,-0.093654,0.079054
+public,Mistral 7B,tv,0.238074,0.163538,0.328121
+public,Llama 3.2 1B,top1,0.416667,0.208333,0.625
+public,Llama 3.2 1B,top2,0.708333,0.458333,0.916667
+public,Llama 3.2 1B,excess,0.138889,-0.058333,0.344444
+public,Llama 3.2 1B,gap,0.039388,-0.047931,0.131659
+public,Llama 3.2 1B,tv,0.289426,0.185394,0.400744
+public,Qwen2.5 0.5B,top1,0.375,0.125,0.666667
+public,Qwen2.5 0.5B,top2,0.708333,0.458333,0.916667
+public,Qwen2.5 0.5B,excess,0.097222,-0.141667,0.366667
+public,Qwen2.5 0.5B,gap,0.001523,-0.094255,0.094463
+public,Qwen2.5 0.5B,tv,0.251561,0.167246,0.34216
+public,SmolLM2 360M,top1,0.236111,0.041667,0.458333
+public,SmolLM2 360M,top2,0.694444,0.472222,0.916667
+public,SmolLM2 360M,excess,-0.041667,-0.241667,0.194444
+public,SmolLM2 360M,gap,0.022766,-0.010385,0.058418
+public,SmolLM2 360M,tv,0.272804,0.212258,0.343247
+public,Pooled,top1,0.353333,0.194444,0.542222
+public,Pooled,top2,0.637222,0.473333,0.792778
+public,Pooled,excess,0.075556,-0.076667,0.247778
+public,Pooled,gap,0.018722,-0.036944,0.073837
+public,Pooled,tv,0.26876,0.207919,0.330359
+local,Pooled,rotation_gap,0.307407,0.185185,0.438889
