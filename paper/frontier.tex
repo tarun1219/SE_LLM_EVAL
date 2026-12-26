@@ -1,0 +1,41 @@
+\subsection{Does combining models help at the same draw budget?}
+SmolLM2 alone selected every option on all nine local and twelve public items. A rule that always takes the first displayed position also covers every option under our rotations. Perfect coverage thus requires neither multiple models nor sensitivity to meaning. We enumerated all $2^5-1=31$ nonempty model subsets on each instrument. Each member contributed fifteen neutral draws per question. Table~\ref{tab:subsets} averages the observed union over equally weighted subsets of each size and questions within subsets. Removing SmolLM2 still left complete coverage for the four remaining models on both instruments.
+
+\begin{table}[htbp]
+\caption{Recorded support retained (\%). Complete counts subsets covering all options on every item. Full uses $15k$ draws. U and E give expected support for equally many uniform and empirical draws. Fixed divides fifteen draws across the subset. Values rounded to 100 may fall just below it.}\label{tab:subsets}
+\centering
+\begin{tabular}{lrrrrrr}\toprule
+Survey & $k$ & Complete & Full & U & E & Fixed\\\midrule
+Local &1&2/5&97.58&98.54&96.62&97.58\\
+&2&7/10&99.86&99.97&98.92&98.47\\
+&3&9/10&99.98&100.00&99.42&98.56\\
+&4&5/5&100&100.00&99.65&98.60\\
+&5&1/1&100&100.00&99.77&98.60\\\midrule
+Public &1&1/5&95.59&98.40&96.94&95.59\\
+&2&8/10&99.77&99.95&99.28&97.65\\
+&3&10/10&100&100.00&99.72&97.91\\
+&4&5/5&100&100.00&99.86&97.93\\
+&5&1/1&100&100.00&99.93&97.93\\
+\bottomrule\end{tabular}
+\end{table}
+
+For independent draws with probabilities $r_i$, expected retained support is $\sum_i p_i[1-(1-r_i)^{15k}]$. Uniform sampling uses $r_i=1/d$. The empirical reference uses $r_i=p_i$ and therefore knows the answer distribution. It illustrates sampling variability. To separate the effect of a larger budget, we also divide fifteen draws as evenly as possible among the $k$ members. If member $j$ selected option $i$ on $c_{ij}$ of its fifteen draws, the probability of missing it when subsampling $m_j$ records per member is
+\[
+ \prod_{j=1}^k \frac{\binom{15-c_{ij}}{m_j}}{\binom{15}{m_j}}.
+\]
+We average over all assignments of the remainder, choosing subsets independently within members. This is an exact replay of stored responses. It need not preserve balanced display positions in each subsample.
+
+At fixed budget the five-model average improves over the mean singleton by 1.02 points locally and 2.34 publicly. Relative to fifteen uniform draws those differences are only $+0.06$ and $-0.47$ points. In Local B the five-model fixed result is 98.28\%, below the same 98.54\% uniform reference. These high baselines reflect the small choice sets. There is little evidence here for paying for additional generations solely to preserve alternatives.
+
+\subsection{Which rules trade shorter lists for greater loss?}
+For every subset we pooled the counts and applied the two rank rules and the observed union. Together with retaining the questionnaire, this gives 94 candidate policies per instrument. A policy dominates another if it keeps at least as much mean human support with no more options on average and improves at least one objective. Figure~\ref{fig:frontier} shows the distinct undominated outcomes. These are retrospective comparisons selected and scored on the same items. They cannot identify an optimal policy for a new survey.
+
+\begin{figure}[htbp]
+\centering
+\input{frontier_plot}
+\caption{Human response mass retained vertically (\%) against mean list length. The connected points mark undominated outcomes, ten locally and sixteen publicly. Grey points are dominated. Coincident outcomes overlap. Lines guide the eye between discrete policies.}\label{fig:frontier}
+\end{figure}
+
+Adding a third objective, minimising draws, leaves 21 local and 25 public policies including ties. The unchanged questionnaire requires zero draws and dominates every generated full-list solution on this criterion. Generation counts do not measure elapsed time, energy or respondent burden.
+
+Averages also conceal concentrated losses. Two public top-two policies each use 30 draws. DeepSeek-Coder with Llama retains 68.6\% of support and 2.25 options on average. Llama with SmolLM2 retains 70.0\% and 2.33 options. Yet the largest loss rises from 57.2\% to 89.4\%. A team concerned about losing a consequential objection has a reason to inspect the worst item even among undominated policies. Without a defensible burden limit or external validation, retaining the original short list is the more cautious default.

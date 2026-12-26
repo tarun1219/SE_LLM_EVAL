@@ -107,7 +107,8 @@ For the AI and Ethics manuscript, also run
     python3 -m inference.representation
     python3 -m inference.matched
     python3 -m inference.screening
-    python3 -m unittest inference.test_representation inference.test_matched inference.test_screening
+    python3 -m inference.frontier
+    python3 -m unittest inference.test_representation inference.test_matched inference.test_screening inference.test_frontier
 
 The matched_* outputs describe weighting and sensitivity checks in RQ6.
 See RQ6.md for definitions and limitations.
@@ -126,6 +127,12 @@ This is a named manuscript. Human research permissions need author confirmation.
                 "inference/screening.py",
                 "inference/test_screening.py",
                 "paper/screening.tex",
+                "paper/frontier.tex",
+                "paper/frontier_plot.tex",
+                "inference/frontier.py",
+                "inference/test_frontier.py",
+                "results/frontier.csv",
+                "results/subsets.csv",
                 "results/severity.csv",
                 "results/policies.csv",
                 "results/policy_cells.csv",

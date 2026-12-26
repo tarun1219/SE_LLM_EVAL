@@ -14,6 +14,10 @@ Among panels with a unique match, 5 of 14 local and 4 of 16 public panels omitte
 
 Only one of 30 unique matches lost at least 20% of human support. The top-two screen lost roughly 30% on average across all panels, including misses. Pooling selected options across five models retained every original option in the primary comparison.
 
+[All model subsets](results/subsets.csv) · [Coverage and efficiency frontier](results/frontier.csv) · [Analysis and figure](paper/frontier.tex)
+
+All 31 nonempty model groups are scored per instrument. With 15 draws shared across five models the expected share of public responses retained is 97.93%, compared with 98.40% under uniform draws. This measures inclusion of alternatives, not agreement with their frequencies.
+
 ## Reproducing the AI and Ethics extension
 
 Run the offline analyses below and then run these commands in the repository root with Python 3.10 or later.
@@ -21,6 +25,7 @@ Run the offline analyses below and then run these commands in the repository roo
     python3 -m inference.representation
     python3 -m inference.matched
     python3 -m inference.screening
+    python3 -m inference.frontier
     python3 -m unittest discover -s inference -t .
     python3 -m inference.review_package journal.zip --journal
     python3 -m inference.journal_source source.zip
