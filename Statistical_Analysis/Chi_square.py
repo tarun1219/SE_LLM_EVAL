@@ -8,6 +8,9 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'Datasets')
 gpt35_data  = pd.read_csv(os.path.join(DATA_DIR, 'gpt3.5_responses.csv'))
 llama2_data = pd.read_csv(os.path.join(DATA_DIR, 'llama2_responses.csv'))
 human_data  = pd.read_csv(os.path.join(DATA_DIR, 'survey_responses.csv'))
+if "Count" in human_data:
+    human_data = human_data.loc[human_data.index.repeat(human_data["Count"])].reset_index(drop=True)
+
 
 # 2026 model responses — loaded if CSVs exist
 NEW_MODELS = {}

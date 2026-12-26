@@ -30,6 +30,9 @@ OUT  = os.path.join(REPO, "results", "baseline_2023.json")
 
 # ── Load ──────────────────────────────────────────────────────────────────────
 human_df  = pd.read_csv(os.path.join(DATA, "survey_responses.csv"))
+if "Age" not in human_df:
+    raise SystemExit("The historical demographic baseline requires restricted source fields. "
+                     "Use python3 -m inference.run_statistics with the released item counts.")
 gpt35_df  = pd.read_csv(os.path.join(DATA, "gpt3.5_responses.csv"))
 llama2_df = pd.read_csv(os.path.join(DATA, "llama2_responses.csv"))
 

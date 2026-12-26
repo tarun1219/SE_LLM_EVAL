@@ -85,7 +85,10 @@ def fig1_pca() -> str:
     for slug, path, col, year in spec:
         if not path.exists():
             continue
-        df = pd.read_csv(path)[[col, "Question"]].rename(columns={col: "ans"})
+        df = pd.read_csv(path)
+        if slug == "human" and "Count" in df:
+            df = df.loc[df.index.repeat(df["Count"])].reset_index(drop=True)
+        df = df[[col, "Question"]].rename(columns={col: "ans"})
         df["respondent_type"] = slug
         df["year"] = year
         frames.append(df)

@@ -1,0 +1,153 @@
+\subsection{Diversity and finite sample size}
+For a question with category counts $c_i$, total $n$, and proportions
+$p_i=c_i/n$, we report Shannon entropy in bits and the probability that two
+distinct records drawn without replacement have identical answer sets,
+\[
+ H(p)=-\sum_{i:p_i>0}p_i\log_2 p_i,\qquad
+ A(c)=\frac{\sum_i c_i(c_i-1)}{n(n-1)}.
+\]
+Agreement here describes observed pairs. No chance correction or common
+rating scale across questions is assumed.
+
+A sample with ten records tends to miss rare answers. To quantify the
+effect, let $K_i$ be the count of category $i$ in a uniform subsample of
+$m=10$ human records from an item. Its probability of equaling $k$ is
+$\binom{c_i}{k}\binom{n-c_i}{m-k}/\binom{n}{m}$. Summing
+$-(k/m)\log_2(k/m)$ against these probabilities for positive $k$ and
+then over categories gives the exact expected sample entropy.
+This calculation matches sample size only. It preserves the original
+human mix in expectation.
+
+\subsection{Distributional fidelity}
+For human proportions $p$ and model proportions $r$ on the same question,
+let $s=(p+r)/2$. We compute total variation and Jensen--Shannon divergence,
+\[
+ \mathrm{TV}=\tfrac12\sum_i |p_i-r_i|,\qquad
+ \mathrm{JS}=H(s)-\tfrac12[H(p)+H(r)].
+\]
+Both range from zero for identical distributions to one for disjoint support.
+We average each metric equally across items. To gauge sensitivity we omit
+each question in turn. These ranges describe this instrument only.
+Repeated answers from the same profiles are never treated as independent
+replicates for a significance test.
+
+\subsection{Finite-sample variation}
+For each item we randomly permuted 20 records drawn without replacement from its human counts, taking the first and second groups of ten as disjoint samples. We repeated this procedure 5,000 times per item (seed 2026). We report empirical 2.5th and 97.5th percentiles for the first group's entropy and the distance between groups. These ranges describe variation within the observed archive. They cannot quantify population uncertainty or recover correlations across items.
+
+\subsection{Archived panel results}
+\subsubsection{How much do small human samples vary?}
+Across questions, the mean distance between disjoint groups was 0.305. For the coordination question (Q5), the middle 95\% of simulated distances ranged from 0.10 to 0.60. On Q6 the range was 0.20 to 0.70. Two small groups can disagree even when both come from the same survey. Model comparisons use the larger parent histogram, so the split-sample result provides context rather than a cutoff for model adequacy. Mean simulated entropies were within 0.010 bits of the exact expectations on all items.
+
+\subsubsection{Diversity and fit in the primary panels}
+Human entropy averaged 1.857 bits across complete item histograms and
+1.574 bits after matching sample size. Average human pair agreement was
+0.334. All five model panels exhibited higher agreement and lower mean
+entropy. The reduction in the human benchmark from matching sample size
+was 0.283 bits, smaller than the remaining gap of 0.659 bits even for the
+most diverse primary panel.
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Panel & Flags & $H$ & $A$ & TV & JS & Lower $H$\\
+\midrule
+\input primary.tex
+\bottomrule
+\end{tabular}
+\caption{Primary results. Flags count multiple selections on
+the 90 single-choice responses per panel. The final column counts
+items with lower entropy than the matched human expectation out of twelve.}
+\end{table}
+
+Claude had the smallest mean distance to humans by both measures.
+Within the OpenAI comparison, TV rose from 0.663 to 0.715.
+Within the Meta comparison, it rose from 0.625 to 0.837.
+These observations do not support a general improvement in fit.
+For scale, a ten-answer human subsample has expected TV of 0.204
+against its parent histogram, obtained by summing the expected absolute
+frequency deviations under the same sampling law used for entropy.
+The reference includes the subsample itself, so this is a descriptive
+benchmark rather than independent validation.
+
+Dividing each panel's mean entropy by the matched human mean gives 58.2\% for GPT-3.5 Turbo, 52.7\% for LLaMA-2, 28.6\% for GPT-4o, 32.0\% for Claude and 30.1\% for LLaMA-3.3. These ratios summarize diversity across the instrument. They do not measure the percentage of human answers reproduced.
+
+\begin{figure}[htbp]
+\centering\input{heat}
+\caption{Total variation by question (columns 1--12) and primary panel. Values are multiplied by 100 and rounded. Darker cells indicate less overlap. A score of 100 can reflect a failure to select one answer.}
+\end{figure}
+
+All five panels were unanimous within each panel on Q7, where humans
+used all four options. On Q4, three panels exceeded the matched human
+entropy. Multiple selections can inflate entropy when the
+instrument asks for a single choice.
+
+\subsection{Sensitivity and interpretation}
+\subsubsection{Question selection}
+Removing Q1 leaves Claude and LLaMA-2 tied to three decimal places.
+The small difference between their full-panel distances depends on item
+selection. All panels have mean TV above 0.84 on the three multi-select
+items. Single-choice format failures therefore explain only part of the
+mismatch. Exact sets also make this comparison demanding. A set missing
+one option and a completely disjoint set both count as different answers.
+
+\subsubsection{Two zero-shot conditions}
+Moving from P4Z to P5 increased GPT-4o entropy by 0.302 bits and
+reduced TV by 0.063. For LLaMA-3.3, flagged responses fell from
+70 to 31 and TV fell by 0.137. Claude's entropy rose by 0.069 bits,
+while its TV increased by 0.027. Changing the prompt can increase
+variation without improving fit. The change in persona prevents attribution
+of these differences specifically to the explanation request.
+
+On Q5, GPT-4o and LLaMA-3.3 selected options 1, 2 and 4 together for every P4 profile. This explains their TV of one on this question. The archived P4 prompt permitted \emph{option(s)} and the original form settings are unavailable. We treat a flag as incompatibility with our scoring rule. It does not establish a deliberate violation of an explicit single-choice instruction.
+
+\subsection{How answer format changes the comparison}
+\subsubsection{Restricting the analysis to usable answers}
+For each single-choice item we removed responses containing more than
+one identifier and normalized the remaining counts to sum to one.
+We omitted an item from this sensitivity calculation if the panel had
+no valid response. All three multi-select questions remained eligible.
+This analysis asks about the choices recorded when a model complied with
+the format. It changes both the profiles and the items contributing to
+the comparison.
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Panel & Items retained & Valid TV & Set TV & Option gap\\
+\midrule
+\input compliance.tex
+\bottomrule
+\end{tabular}
+\caption{The first two measures use all items with any valid
+responses. The last two use only the three multi-select items.}
+\end{table}
+
+The LLaMA-3.3 panel illustrates why coverage matters. Its mean TV
+falls from 0.837 to 0.609 after filtering, but the latter number describes
+only five questions. On seven questions every profile selected more than
+one option when the instrument asked for one. Treating the lower score
+as an improvement would reward missing data. GPT-4o loses one item,
+whereas Claude retains at least one answer for each of the twelve.
+
+\subsubsection{Giving credit for partially overlapping answers}
+For a multi-select item with $d$ possible options, let $u_i$ and $v_i$
+denote the fractions of human and synthetic answers containing option $i$.
+The option gap is
+\[
+ G = d^{-1}\sum_{i=1}^d |u_i-v_i|.
+\]
+The fractions can sum to more than one. Two sets that differ by a single
+selection contribute less disagreement here than under exact-set coding.
+We average the three question scores with equal weight.
+
+Mean absolute gaps ranged from 40.7 to 47.7 percentage points. For
+example, 20 of 46 human answers to Q2 selected online courses or
+certification alone. A response combining courses and school contributes
+to the same courses prevalence but occupies a different category in the
+set distribution. Both views show substantive disagreements. Their
+rankings differ, so researchers should choose the estimand according
+to whether their question concerns individual tools or combinations
+of practices. These are empirical discrepancies for the recorded panels,
+without a population-level claim about model performance.

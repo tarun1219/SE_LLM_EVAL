@@ -1,16 +1,26 @@
-# Can large language models replace survey respondents?
+# Which preferences do large language models miss? The ethics of synthetic participation in software engineering surveys
+
+Tarun Tiwari (Palo Alto Networks), Aryaman Bahukhandi (Intuit), Sourin Chakrabarti (Meta, Menlo Park) and Radhika Gupta (Microsoft). Aryaman, Sourin and Radhika contributed equally and share second authorship.
 
 [AI and Ethics manuscript](paper/paper_ethics.pdf) · [Springer source](paper/paper_ethics.tex) · [Representation results](results/representation_summary.csv) · [Ethical analysis](paper/legitimacy.tex)
 
 The journal draft extends the same underlying ESEM study. These are overlapping manuscripts. RQ6 and RQ7 are exploratory extensions. No new human participants or model runs were added for them.
+
+[Matched questions and model deletion](RQ6.md) · [Statistical summary](results/matched_summary.csv) · [Response requirements](results/matched_constructs.csv) · [Model influence](results/matched_models.csv)
+
+Among panels with a unique match, 5 of 14 local and 4 of 16 public panels omitted a human-supported alternative. The hit-matched human comparisons are 28.86% and 24.49%. The direction depends on weighting and model choice. The largest omission in the primary analysis involved 64% of answers on AIComplex. It was specific to one of the five tested models.
 
 ## Reproducing the AI and Ethics extension
 
 Run the offline analyses below and then run these commands in the repository root with Python 3.10 or later.
 
     python3 -m inference.representation
+    python3 -m inference.matched
     python3 -m unittest discover -s inference -t .
     python3 -m inference.review_package journal.zip --journal
+    python3 -m inference.journal_source source.zip
+
+The source ZIP contains one main.tex and a combined references.bib. Use them in a Springer Nature template project with sn-jnl.cls and sn-mathphys-num.bst. All figures and tables are embedded in the LaTeX. The manuscript uses the named byline and has no assigned corresponding author yet.
 
 The named journal ZIP contains aggregate local answers, public item counts, model records, source, tests and tables. Extract it separately. For the journal PDF place sn-jnl.cls and sn-mathphys-num.bst from the [Springer Nature template](https://www.springernature.com/gp/authors/campaigns/latex-author-support) in paper/ and run `tectonic --reruns 3 paper_ethics.tex` there. The checked build used [this template mirror](https://github.com/DanySK/template-latex-springer-nature-sn-jnl). The ZIP without --journal remains for ESEM.
 
@@ -62,7 +72,7 @@ The baselines file contains exact expectations at 10 and 30 draws, plus a determ
 
 ## Interpretation
 
-The analytic sample is 46 recorded responses per item on an anonymous form, with a single blank on Q6. The original participation report gave 48. Aggregate records cannot verify unique identities or explain the difference. No responses are imputed. The experience field is unusable. Entropy uses observed sets and TV and JS pool invalid single-choice sets. A blank valid_tv indicates no valid records. The denominator for invalid_rate is 90. full_items requires all ten answers to pass. retained divides mean entropy by the matched human mean. excess_vs_split subtracts a descriptive human benchmark with different comparison sizes. Reference bounds are empirical order statistics 125 and 4875 of 5000 item draws. They do not quantify participant sampling uncertainty.
+The analytic sample is 46 recorded responses per item on an anonymous form, with a single blank on Q6. The original participation report gave 48. Aggregate records cannot verify unique identities or explain the difference. No responses are imputed. The current file excludes demographic columns and write-in text. Entropy uses observed sets and TV and JS pool invalid single-choice sets. A blank valid_tv indicates no valid records. The denominator for invalid_rate is 90. full_items requires all ten answers to pass. retained divides mean entropy by the matched human mean. excess_vs_split subtracts a descriptive human benchmark with different comparison sizes. Reference bounds are empirical order statistics 125 and 4875 of 5000 item draws. They do not quantify participant sampling uncertainty.
 
 ## Decision recovery and independent survey validation
 
@@ -82,6 +92,12 @@ The follow-up file contains 900 neutral answers on the public survey, 540 local 
 ## Local pilot
 
 The original results/persona.jsonl contains requests, model digest, Ollama version and outputs. The summary lists option counts in original order. The offline commands read this file without starting a model. For an independent run, use a fresh copy without the JSONL, start local Ollama with the specified Mistral build and run python3 -m inference.persona --run. Existing results are protected by exclusive creation. Seeds may behave differently across hardware and runtime versions. No human records enter prompts. The separate historical astra module is included as a dependency of the archived tests only.
+
+## Privacy and historical compatibility
+
+The current [local survey input](Datasets/survey_responses.csv) contains only standardised question, answer and count columns. Rows are unique item–answer combinations. Use Count for every analysis. This preserves all scored histograms and the single blank. The old file contained 314 demographic breakdown rows including 199 counts of one. Prior commits and independent copies may still contain those breakdowns. Removing columns from this revision cannot retroactively restrict access or determine permission to share. Review historical access separately. Avoid releasing more detailed data without evidence of permission.
+
+Demographic fields on synthetic profiles describe prompts. They do not describe survey participants. Historical demographic comparisons require fields excluded from the minimised file. Use the offline commands above for this manuscript. Older draft PDFs and notebooks describe earlier analyses.
 
 ## Before submission
 

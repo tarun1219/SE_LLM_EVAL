@@ -6,35 +6,36 @@
 \AtBeginEnvironment{figure}{\let\small\tablebodyfont}
 \raggedbottom
 \begin{document}
-\title[When synthetic panels miss human preferences]{Can large language models replace survey respondents? Representational fidelity and the ethics of synthetic participation in software engineering}
+\title[What a synthetic survey leaves out]{Which preferences do large language models miss? The ethics of synthetic participation in software engineering surveys}
 \author[1]{\fnm{Tarun}\sur{Tiwari}}
-\author[2]{\fnm{Radhika}\sur{Gupta}}
-\author[3]{\fnm{Aryaman}\sur{Bahukhandi}}
+\author[2]{\fnm{Aryaman}\sur{Bahukhandi}}\equalcont{These authors contributed equally and share second authorship.}
+\author[3]{\fnm{Sourin}\sur{Chakrabarti}}\equalcont{These authors contributed equally and share second authorship.}
+\author[4]{\fnm{Radhika}\sur{Gupta}}\equalcont{These authors contributed equally and share second authorship.}
 \affil[1]{Palo Alto Networks, Santa Clara, CA, USA}
-\affil[2]{Microsoft Corporation, Redmond, WA, USA}
-\affil[3]{Intuit, Mountain View, CA, USA}
-\abstract{When researchers use a simulated survey to decide which views merit follow-up, an accurate prediction of the most popular answer can still conceal a consequential omission. We examine 551 usable item responses from a local software engineering questionnaire, eleven archived synthetic panels and controlled runs of five open-weight language models. We compare nine local questions with twelve items from the 2024 Stack Overflow Developer Survey. Across 540 paired option rotations, models retained the displayed number more often than the answer meaning (53.3\% versus 22.6\%). In 105 matched neutral panels of fifteen draws, 30 uniquely recovered the human favourite. Nine of those 30 omitted at least one human-supported alternative. The average share of responses attached to omitted options was 2.42\% locally and 4.41\% on public items, compared with 2.42\% and 3.06\% expected in equal-sized human subsets. Question resampling left the direction of both differences uncertain. One panel nevertheless missed options accounting for half of the responses to a release decision. We distinguish the evidential requirements for estimating frequencies from the authority to speak for people. We propose safeguards for questionnaire pilots, preference estimation and stakeholder consultation, including independent human checks before an option is removed from consideration.}
+\affil[2]{Intuit, Mountain View, CA, USA}
+\affil[3]{Meta, Menlo Park, CA, USA}
+\affil[4]{Microsoft Corporation, Redmond, WA, USA}
+\abstract{When a researcher uses a synthetic survey to select interview topics, even a correct prediction of the most popular answer can remove alternatives from the agenda. We examine 551 usable responses across twelve local questions, eleven archived panels and a controlled comparison of five open-weight language models (0.36--7 billion parameters). We compare nine local questions with twelve from the 2024 Stack Overflow Developer Survey. Across 540 paired rotations, models retained a displayed number more often than an answer meaning (53.3\% versus 22.6\%). Of 105 neutral panels of fifteen draws, 30 uniquely recovered the human favourite. Nine of those 30 omitted at least one supported alternative. Matching human subsets to the same questions gave conditional omission gaps of 6.85 percentage points locally and 0.51 publicly. Both question resampling ranges included zero. Median omitted share was zero for every model on each instrument, yet one panel missed options accounting for 64.0\% of public responses to a question about complex tasks. These extremes were model dependent. We distinguish evidence for a prediction from authority to represent others. We propose different checks for designing a questionnaire, estimating preferences and consulting people who will bear the consequences of a decision.}
 \keywords{Synthetic respondents, survey research, large language models, representational harm, participation, software engineering}
 \maketitle
 \section{Introduction}
 Suppose a team wants to interview developers about a critical defect found just before release. In our survey, the most common answer was to release a limited beta. A simulated panel selected a delay in 29 of 30 draws and never chose a beta. Using that panel to plan the interviews could leave the most popular action unexplored.
 
-Steinmacher et al.\ found that ChatGPT reproduced some software engineering survey findings while other comparisons were indistinguishable from a random baseline \cite{stein}. For a researcher choosing whether to pilot a release-management questionnaire with synthetic respondents, this raises a practical question. When the simulated answers differ from human answers, how much of the discrepancy comes from a failure to select one action, and how much persists when the interface enforces that rule?
+Researchers have proposed using large language models to reduce the cost of recruiting survey respondents. In software engineering, Steinmacher et al.\ found that ChatGPT reproduced some survey results while other comparisons were indistinguishable from a random baseline \cite{stein}. But a pilot can change the next stage of research even when the investigator never publishes the simulated frequencies. A discarded alternative may never reach a human interview.
 
-We distinguish three ways a plausible synthetic survey can mislead its user. Removing invalid answers can remove entire questions. Rotating the options can make an invariant preference for one position look like disagreement. Averaging distance across questions can conceal the loss of a preferred action. We test all three on one archived instrument, then assess frequency and ranking agreement on a second instrument. Each question carries equal weight within its instrument.
+We study this problem at three levels. We test whether the same answers survive changes to the response format and order. We then measure how much of the observed response distribution an analyst would discard by retaining only options selected in a simulation. Finally, we ask what a researcher could legitimately claim even if a model predicted every percentage correctly. Our empirical unit is an item on a particular questionnaire. The people who answered it did not evaluate the proposed safeguards.
 
-
-A prediction about a group and a record of that group's participation support different claims. An accurate forecast may help allocate interview time. It cannot give anyone the opportunity to object to the framing of the interview. We examine this distinction by measuring the share of recorded responses that would disappear if a team kept only options selected in simulation. We then ask what additional authority a researcher would need to present predictions as stakeholder input. Our unit of evaluation is a question within a particular instrument. The people who answered those instruments did not evaluate the proposed safeguards.
+The main methodological contribution is a comparison that gives human subsets and successful simulations the same mix of questions. It changes the direction of the apparent difference on both surveys. The main ethical contribution is a decision rule for distinguishing a prompt that opens an additional line of inquiry from one that closes it on other people's behalf.
 
 \input{ethics_foundations}
-\section{Related work and contribution}
-\subsection{What counts as a faithful survey response?}
+\subsection{Evidence from survey simulation}
+
 Software engineering survey guidance emphasises the link between an instrument, sampling and a target population \cite{molleri,baltes}. Work on synthetic respondents asks whether conditioning on background information recovers population patterns \cite{argyle,santurkar}. Even plausible marginal answers can yield different demographic relationships \cite{bisbee}. We target the observed frequencies for each question. A panel assigning the correct frequencies to the wrong answers would reproduce entropy exactly and could still reverse the most popular choice.
 
-\subsection{Presentation effects}
+\paragraph{Presentation effects.}
 Multiple-choice responses depend on option order \cite{order}. Wei et al.\ distinguish order effects from label-token effects \cite{wei}. Xue et al.\ examine how models link symbols to their meanings \cite{xue}. Our rotation test asks whether a model follows an answer when it moves. The test cannot separate a preference for a digit from a preference for its displayed location.
 
-\subsection{Simulation and survey design}
+\paragraph{Simulation and survey design.}
 Tjuatja et al.\ study whether language models exhibit the same response biases as people when survey design changes \cite{tjuatja}. Yu et al.\ show that encouraging more diverse views can still leave substantial errors in simulated user responses \cite{yu}. These findings motivate separate checks for variation and agreement. The present study adds a third check, the fraction of questions for which a simulation yields usable evidence.
 
 Meister et al. distinguish asking a model to describe a distribution from constructing one through repeated answers \cite{meister}. We study the latter task. A further distinction matters for software engineering. A list of sensible responses to a release incident might help design a questionnaire, yet it cannot indicate which action an engineer would take first. We therefore report the number of questions that survive filtering alongside distributional fit.
@@ -43,22 +44,23 @@ Survey experiments have documented answer-order effects \cite{questioning} and e
 Research on AI-generated answers in live software engineering surveys concerns the authenticity of submissions \cite{santos}. Here the origin of each panel is known. The question is whether a researcher who deliberately uses synthetic answers would recover the distribution of choices.
 
 \begin{table}[htbp]
-\caption{What is being replicated? Prior work and the comparisons in this study.}
+\caption{How the present analysis extends prior research. The comparisons describe different questions rather than a ranking of studies.}
 \centering\small
-\begin{tabular}{@{}p{.22\linewidth}p{.34\linewidth}p{.36\linewidth}@{}}
+\begin{tabular}{@{}p{.22\linewidth}p{.32\linewidth}p{.38\linewidth}@{}}
 \toprule
-Study & Question addressed & Extension evaluated here\\
+Study & Focus & Extension evaluated here\\
 \midrule
-Steinmacher et al.\ \cite{stein} & Can a composite persona reproduce software engineering survey results? & Compare roles with neutral prompts and recover preferred actions item by item.\\
-Meister et al.\ \cite{meister} & How well do models describe or simulate distributions? & Measure the cost of dropping unusable answers and compare against disjoint human samples.\\
-Wei et al.\ \cite{wei} and Xue et al.\ \cite{xue} & Do labels and ordering influence option selection? & Separate retained numbers from retained actions in paired survey responses.\\
-Yu et al.\ \cite{yu} & Does eliciting diverse views improve survey simulation? & Test whether frequency and rank agreement carry over to a second instrument.\\
+Steinmacher et al.\ \cite{stein} & Reproduction of software engineering survey results & Compare recovery of a decision with preservation of the remaining options.\\
+Bisbee et al.\ \cite{bisbee} & Limits of replacing survey responses & Condition on a correct winner and match the question weights on both sides.\\
+Wang et al.\ \cite{wangidentity} & Misrepresentation within identity groups & Measure excluded answers without assigning identities to their supporters.\\
+Wei et al.\ \cite{wei} and Xue et al.\ \cite{xue} & Label and order effects & Compare retained positions with retained meanings across paired rotations.\\
+Agnew et al.\ \cite{agnew} and Kapania et al.\ \cite{eth0} & Limits of surrogate participation & Trace how a screening rule can close questions before a person is consulted.\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Research questions and evidence}
-Steinmacher et al.\ asked ChatGPT to represent a demographic distribution using a single composite persona \cite{stein}. We extend that research question with different instruments and models. Our goal is to explain discrepancies between frequency estimates, apparent disagreement and preferred decisions. Questions 1--3 concern the archive, question 4 concerns the controlled replication, and question 5 is an exploratory extension motivated by the initial results.
+\section{Study design and research questions}
+The archive establishes a comparison with earlier unconstrained survey simulations. The controlled experiments separate formatting from semantic choice. The final two questions connect the empirical findings to a decision about whose views can enter a report.
 
 \noindent\textbf{RQ1.} How much of the human response entropy remains in each ten-profile panel after matching sample size?
 
@@ -78,7 +80,9 @@ Steinmacher et al.\ asked ChatGPT to represent a demographic distribution using 
 RQ1--RQ3 examine the archived survey. RQ4--RQ5 examine controlled runs. RQ6 is an exploratory reanalysis specified after examining those results. RQ7 applies a normative argument to these cases. Neither extension constitutes a preregistered test.
 
 \subsection{Human reference}
-The local survey has 46 recorded entries per question. Participants completed an anonymous survey form that recorded responses electronically. Across 314 aggregate rows, the counts sum to 552 entries. One blank on Q6 leaves 45 usable responses there and 46 on each other question. The joint age-band and gender counts are identical across the twelve items. Without participant identifiers, we cannot link answers within a person or verify the number of unique respondents. An early estimate of 48 participants exceeds the recorded count by two per item. We use 46 as the item denominator before blank removal. Earlier project drafts describe recruitment through a university computing department, including students and practitioners, but conflate aggregate rows with respondents. We cannot verify recruitment, composition or the reason for this difference, so we use the observed counts without imputing missing responses. Following the distinction between a sample and its target population \cite{baltes}, we make no claim about the prevalence of these opinions among developers generally.
+The local anonymous form recorded 46 entries per question. One blank on Q6 leaves 551 usable item responses out of 552. We cannot link answers across questions or independently count unique people. An early estimate of 48 participants differs from the recorded denominator by two. Earlier drafts mention recruitment through a university computing department and a mix of students and practitioners. The available records cannot establish eligibility, occupational composition or why the counts differ. We use the recorded denominator without imputation and restrict inferences to these responses \cite{baltes}.
+
+The historical file grouped answers in 314 rows, 199 with a count of one. Combinations of demographics and answers may permit inferences about individuals in a small recruitment setting. For replication we retain only question text, standardised answer categories and their counts (68 rows including the blank). Aggregation preserves every scored histogram. It precludes a demographic audit and cannot reverse any disclosure from earlier distribution.
 
 We used only question text and synthetic instructions in the new model requests. The public validation uses aggregate counts derived from anonymised Stack Overflow data under the Open Database License \cite{so,soform}. See the declarations for the local consent record.
 \subsection{Synthetic panels}
@@ -104,12 +108,11 @@ example. P5 asks a simulated respondent for an explanation and a final answer
 without an example. The historical files establish the recorded selections,
 but do not independently establish equivalent prompting or decoding conditions.
 
-\section{Measurement}
-\subsection{Response coding}
+\subsection{Measurement}
+\paragraph{Response coding.}
 We map the wording of each question to the archived instrument and map
 human answer text to question-specific option identifiers. Typographical
-differences in punctuation are tolerated. The free responses mentioning both
-macOS and Linux (Q1) and Leetcode (Q2) are coded as other. We sort and
+differences in punctuation are tolerated. Two free responses on Q1 and Q2 were mapped to the corresponding other category before release. We sort and
 deduplicate model identifiers within each answer. For historical LLaMA-2
 we read the answer field containing the option identifiers. For the other
 panels we read the archived identifier field.
@@ -124,171 +127,24 @@ without choosing an answer on the model's behalf. For total variation the
 result is unchanged if invalid sets remain separate, since none overlap
 the human categories.
 
-\subsection{Diversity and finite sample size}
-For a question with category counts $c_i$, total $n$, and proportions
-$p_i=c_i/n$, we report Shannon entropy in bits and the probability that two
-distinct records drawn without replacement have identical answer sets,
-\[
- H(p)=-\sum_{i:p_i>0}p_i\log_2 p_i,\qquad
- A(c)=\frac{\sum_i c_i(c_i-1)}{n(n-1)}.
-\]
-Agreement here describes observed pairs. No chance correction or common
-rating scale across questions is assumed.
+\paragraph{Reading the measures.}
+Entropy measures how varied a panel is. Total variation (TV) is half the sum of absolute differences between human and model option shares. It measures the fraction of probability mass that would have to move to make the distributions agree. A low TV can coexist with a different winner if two options are close. Appendix~\ref{app:archive} details the coding, diversity measures, statistical baselines and historical comparisons.
 
-A sample with ten records tends to miss rare answers. To quantify the
-effect, let $K_i$ be the count of category $i$ in a uniform subsample of
-$m=10$ human records from an item. Its probability of equaling $k$ is
-$\binom{c_i}{k}\binom{n-c_i}{m-k}/\binom{n}{m}$. Summing
-$-(k/m)\log_2(k/m)$ against these probabilities for positive $k$ and
-then over categories gives the exact expected sample entropy.
-This calculation matches sample size only. It preserves the original
-human mix in expectation.
+\subsection{RQ1--RQ3. What the archive can establish}
+Human samples matched to the ten profiles averaged 1.574 bits of entropy. The five primary panels retained between 28.6\% and 58.2\% of that mean. TV ranged from 0.610 to 0.837. Requiring at least one usable response on a question left five to twelve questions depending on the panel. For LLaMA-3.3 the apparent distance fell to 0.609 after filtering, at the cost of losing seven questions. Asking for an explanation while changing the role lowered TV by 0.137 on that model and increased it by 0.027 on Claude. These are contrasts between historical prompts. They motivate enforcing a single choice and controlling order before interpreting the effect of an assigned role.
 
-\subsection{Distributional fidelity}
-For human proportions $p$ and model proportions $r$ on the same question,
-let $s=(p+r)/2$. We compute total variation and Jensen--Shannon divergence,
-\[
- \mathrm{TV}=\tfrac12\sum_i |p_i-r_i|,\qquad
- \mathrm{JS}=H(s)-\tfrac12[H(p)+H(r)].
-\]
-Both range from zero for identical distributions to one for disjoint support.
-We average each metric equally across items. To gauge sensitivity we omit
-each question in turn. These ranges describe this instrument only.
-Repeated answers from the same profiles are never treated as independent
-replicates for a significance test.
-
-\subsection{Finite-sample variation}
-For each item we randomly permuted 20 records drawn without replacement from its human counts, taking the first and second groups of ten as disjoint samples. We repeated this procedure 5,000 times per item (seed 2026). We report empirical 2.5th and 97.5th percentiles for the first group's entropy and the distance between groups. These ranges describe variation within the observed archive. They cannot quantify population uncertainty or recover correlations across items.
-
-\section{Results}
-\subsection{How much do small human samples vary?}
-Across questions, the mean distance between disjoint groups was 0.305. For the coordination question (Q5), the middle 95\% of simulated distances ranged from 0.10 to 0.60. On Q6 the range was 0.20 to 0.70. Two small groups can disagree even when both come from the same survey. Model comparisons use the larger parent histogram, so the split-sample result provides context rather than a cutoff for model adequacy. Mean simulated entropies were within 0.010 bits of the exact expectations on all items.
-
-\subsection{Diversity and fit in the primary panels}
-Human entropy averaged 1.857 bits across complete item histograms and
-1.574 bits after matching sample size. Average human pair agreement was
-0.334. All five model panels exhibited higher agreement and lower mean
-entropy. The reduction in the human benchmark from matching sample size
-was 0.283 bits, smaller than the remaining gap of 0.659 bits even for the
-most diverse primary panel.
-
-\begin{table}[htbp]\centering
-\small
-\begin{tabular}{lrrrrrr}
-\toprule
-Panel & Flags & $H$ & $A$ & TV & JS & Lower $H$\\
-\midrule
-\input primary.tex
-\bottomrule
-\end{tabular}
-\caption{Primary results. Flags count multiple selections on
-the 90 single-choice responses per panel. The final column counts
-items with lower entropy than the matched human expectation out of twelve.}
-\end{table}
-
-Claude had the smallest mean distance to humans by both measures.
-Within the OpenAI comparison, TV rose from 0.663 to 0.715.
-Within the Meta comparison, it rose from 0.625 to 0.837.
-These observations do not support a general improvement in fit.
-For scale, a ten-answer human subsample has expected TV of 0.204
-against its parent histogram, obtained by summing the expected absolute
-frequency deviations under the same sampling law used for entropy.
-The reference includes the subsample itself, so this is a descriptive
-benchmark rather than independent validation.
-
-Dividing each panel's mean entropy by the matched human mean gives 58.2\% for GPT-3.5 Turbo, 52.7\% for LLaMA-2, 28.6\% for GPT-4o, 32.0\% for Claude and 30.1\% for LLaMA-3.3. These ratios summarize diversity across the instrument. They do not measure the percentage of human answers reproduced.
-
-\begin{figure}[htbp]
-\centering\input{heat}
-\caption{Total variation by question (columns 1--12) and primary panel. Values are multiplied by 100 and rounded. Darker cells indicate less overlap. A score of 100 can reflect a failure to select one answer.}
-\end{figure}
-
-All five panels were unanimous within each panel on Q7, where humans
-used all four options. On Q4, three panels exceeded the matched human
-entropy. Multiple selections can inflate entropy when the
-instrument asks for a single choice.
-
-\section{Sensitivity and interpretation}
-\subsection{Question selection}
-Removing Q1 leaves Claude and LLaMA-2 tied to three decimal places.
-The small difference between their full-panel distances depends on item
-selection. All panels have mean TV above 0.84 on the three multi-select
-items. Single-choice format failures therefore explain only part of the
-mismatch. Exact sets also make this comparison demanding. A set missing
-one option and a completely disjoint set both count as different answers.
-
-\subsection{Two zero-shot conditions}
-Moving from P4Z to P5 increased GPT-4o entropy by 0.302 bits and
-reduced TV by 0.063. For LLaMA-3.3, flagged responses fell from
-70 to 31 and TV fell by 0.137. Claude's entropy rose by 0.069 bits,
-while its TV increased by 0.027. Changing the prompt can increase
-variation without improving fit. The change in persona prevents attribution
-of these differences specifically to the explanation request.
-
-On Q5, GPT-4o and LLaMA-3.3 selected options 1, 2 and 4 together for every P4 profile. This explains their TV of one on this question. The archived P4 prompt permitted \emph{option(s)} and the original form settings are unavailable. We treat a flag as incompatibility with our scoring rule. It does not establish a deliberate violation of an explicit single-choice instruction.
-
-\section{How answer format changes the comparison}
-\subsection{Restricting the analysis to usable answers}
-For each single-choice item we removed responses containing more than
-one identifier and normalized the remaining counts to sum to one.
-We omitted an item from this sensitivity calculation if the panel had
-no valid response. All three multi-select questions remained eligible.
-This analysis asks about the choices recorded when a model complied with
-the format. It changes both the profiles and the items contributing to
-the comparison.
-
-\begin{table}[htbp]\centering
-\small
-\begin{tabular}{lrrrr}
-\toprule
-Panel & Items retained & Valid TV & Set TV & Option gap\\
-\midrule
-\input compliance.tex
-\bottomrule
-\end{tabular}
-\caption{The first two measures use all items with any valid
-responses. The last two use only the three multi-select items.}
-\end{table}
-
-The LLaMA-3.3 panel illustrates why coverage matters. Its mean TV
-falls from 0.837 to 0.609 after filtering, but the latter number describes
-only five questions. On seven questions every profile selected more than
-one option when the instrument asked for one. Treating the lower score
-as an improvement would reward missing data. GPT-4o loses one item,
-whereas Claude retains at least one answer for each of the twelve.
-
-\subsection{Giving credit for partially overlapping answers}
-For a multi-select item with $d$ possible options, let $u_i$ and $v_i$
-denote the fractions of human and synthetic answers containing option $i$.
-The option gap is
-\[
- G = d^{-1}\sum_{i=1}^d |u_i-v_i|.
-\]
-The fractions can sum to more than one. Two sets that differ by a single
-selection contribute less disagreement here than under exact-set coding.
-We average the three question scores with equal weight.
-
-Mean absolute gaps ranged from 40.7 to 47.7 percentage points. For
-example, 20 of 46 human answers to Q2 selected online courses or
-certification alone. A response combining courses and school contributes
-to the same courses prevalence but occupies a different category in the
-set distribution. Both views show substantive disagreements. Their
-rankings differ, so researchers should choose the estimand according
-to whether their question concerns individual tools or combinations
-of practices. These are empirical discrepancies for the recorded panels,
-without a population-level claim about model performance.
-
-\section{Fixed-order pilot}
+\section{RQ4. Role and option order under constrained decoding}
+\subsection{Fixed-order pilot}
 On each of nine single-choice questions, we ran Mistral 7B Instruct with the two role prompts described below, the original order, an eight-token output limit and seeds 101--110. All 180 responses were valid integers. The engineer role had greater TV than the child role on every item (mean 0.547 versus 0.400). Mean entropy was 0.372 and 0.874 bits respectively, compared with 1.399 for matched human samples. The pilot motivated the subsequent comparison.
 
-\section{Role and option order under constrained decoding}
+
 \input{controlled}
 \input{decision}
 \input{robustness}
 
 \input{omission}
 \input{legitimacy}
-\section{Threats to validity}
+\section{Limits of interpretation}
 \textbf{Construct validity.} A parser can confuse mentioning an option with selecting it. Agreement with the archived final answer text checks extraction for the later records, but cannot establish intent. Entropy measures variation even among invalid sets. The single-choice rule is inferred from the questionnaire instructions.
 
 \textbf{Internal validity.} Historical decoding settings and prompt equivalence cannot be verified. Model size, provider and prompt vary together. The archived child role conflicts with some stated qualifications. The pilot uses fixed option order. Rotations in the replication balance positions to within one presentation but preserve cyclic neighbours. The pilot and replication also use different seeds. We cannot attribute any difference between these studies solely to order.
@@ -303,7 +159,7 @@ On each of nine single-choice questions, we ran Mistral 7B Instruct with the two
 \textbf{Ethical inference.} Our aggregate data cannot identify whose views were missed or whether anyone suffered exclusion. We observed no adoption decisions, resource allocations or stakeholder deliberations. Our recommendations depend on the purpose of consultation and require evaluation with affected people. A comparison of answer frequencies cannot settle disputes about which stakeholders ought to have a voice.
 
 \section{Conclusion}
-Recovering the favourite and preserving alternatives are separate achievements. Nine of 30 unique successes omitted a supported option, yet the matched comparisons gave no consistent evidence of greater average omission than in human subsets. The practical danger arises when a team treats silence in a simulation as a reason to close a question. For instrument development, use simulated answers to propose probes and ask people which probes matter. For a claim about a group's views, report the human evidence and its limits. Where a decision calls for participation, preserve a way for those affected to change the question and challenge the decision.
+A survey simulation can suggest useful questions even when it is unreliable as a ballot. In these five small models, a correct favourite sometimes coexisted with omitted alternatives. Matching the human comparison to the same questions removed the apparent advantage in conditional omission, and the direction changed under other defensible weightings. Extreme losses depended heavily on the chosen model. The evidence supports checking the consequence of a specific screening rule before using it to close a line of inquiry. Even a perfect prediction would leave a separate obligation when a process promises people a say in the outcome.
 
 \backmatter
 \section*{Declarations}
@@ -313,7 +169,20 @@ Recovering the favourite and preserving alternatives are separate achievements. 
 
 \textbf{Consent for publication and privacy.} The article reports aggregate responses and generated choices. It contains no identifiable participant quotations or individual case histories. We make no assertion of permission to redistribute individual survey records.
 
-\textbf{Data and code availability.} The \href{https://github.com/tarun1219/SE_LLM_EVAL}{replication repository} provides model outputs, scoring code, prompts, tests and tables. The option-level audit contains only marginal human counts. The earlier archived data have a different structure. The public survey extraction uses question text and counts with source attribution and a file hash \cite{soform}. No human frequencies were included in the controlled prompts.
+\textbf{Data and code availability.} The \href{https://github.com/tarun1219/SE_LLM_EVAL}{replication repository} supplies the recorded outputs, generation settings, tests and scripts for the tables. The current analysis file and review package omit demographic breakdowns and raw write-ins. Earlier repository revisions contained more detailed group counts. The Stack Overflow extract contains marginal counts, question text, attribution and a source hash \cite{soform}. Controlled prompts contained no observed frequencies.
+
+\textbf{Affiliations and scope.} One author is affiliated with Meta, the developer of the Llama family included in our evaluation. The employee populations of the listed organisations are outside the scope of the inferences drawn here.
+
+\section*{Use of AI tools}
+OpenAI Codex assisted with experiment implementation and execution, statistical analysis, literature searches, drafting, revision and typesetting. These activities are distinct from the archived and controlled model responses used as observations. No generated choice was added to the human reference.
+
+\clearpage
+\begin{appendices}
+\renewcommand{\theHtable}{appendix.\arabic{table}}
+\renewcommand{\theHfigure}{appendix.\arabic{figure}}
+\section{Measurement and archival sensitivity analyses}\label{app:archive}
+\input{archive_detail}
+\end{appendices}
 
 \bibliography{esem,ethics}
 \end{document}

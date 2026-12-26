@@ -1,4 +1,4 @@
-"""Build a minimal anonymous review ZIP without git metadata or survey demographics."""
+"""Build a named journal or anonymous conference ZIP without participant demographics."""
 
 import csv
 import io
@@ -105,7 +105,11 @@ def build(filename, journal=False):
             + """
 For the AI and Ethics manuscript, also run
     python3 -m inference.representation
-    python3 -m unittest inference.test_representation
+    python3 -m inference.matched
+    python3 -m unittest inference.test_representation inference.test_matched
+
+The matched_* outputs describe weighting and sensitivity checks in RQ6.
+See RQ6.md for definitions and limitations.
 Build paper/paper_ethics.tex with Springer Nature sn-jnl.cls and
 sn-mathphys-num.bst in the paper directory. Run tectonic paper_ethics.tex there.
 This is a named manuscript. Human research permissions need author confirmation.
@@ -116,6 +120,9 @@ This is a named manuscript. Human research permissions need author confirmation.
             [
                 "inference/representation.py",
                 "inference/test_representation.py",
+                "inference/matched.py",
+                "inference/test_matched.py",
+                "RQ6.md",
                 "paper/ethics.bib",
             ]
         )
@@ -127,11 +134,22 @@ This is a named manuscript. Human research permissions need author confirmation.
                 "omission",
                 "ethics_foundations",
                 "representation_plot",
+                "archive_detail",
+                "conditional",
+                "participation",
+                "matched_influence",
+                "matched_weighting",
+                "matched_tail",
+                "matched_types",
             )
         )
         files.extend(
             "results/representation_" + n + ".csv"
             for n in ("cells", "summary", "options")
+        )
+        files.extend(
+            "results/matched_" + n + ".csv"
+            for n in ("constructs", "deletions", "items", "models", "summary")
         )
     with ZipFile(filename, "w") as z:
 

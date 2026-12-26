@@ -91,9 +91,12 @@ def audit(h, c):
     return row, options
 
 
-def panels():
+def panels(local_start=2000):
+    """Choose either non-overlapping local half. Public seeds are unchanged."""
+    if local_start not in (2000, 2015):
+        raise ValueError("Unknown local seed block")
     groups = defaultdict(list)
-    for path, role, start in [(FILE, "neutral", 2000), (OUT, "public", 4000)]:
+    for path, role, start in [(FILE, "neutral", local_start), (OUT, "public", 4000)]:
         for line in path.read_text().splitlines():
             r = json.loads(line)
             if r["role"] == role and start <= r["seed"] < start + N:
@@ -101,7 +104,10 @@ def panels():
     public = {
         q: x["counts"] for q, x in json.loads(PUBLIC.read_text())["items"].items()
     }
-    for source, data, start in [("Local", original(), 2000), ("Public", public, 4000)]:
+    for source, data, start in [
+        ("Local", original(), local_start),
+        ("Public", public, 4000),
+    ]:
         for q, h in data.items():
             for m, name in zip(MODELS, NAMES, strict=True):
                 draws = groups[q, m]

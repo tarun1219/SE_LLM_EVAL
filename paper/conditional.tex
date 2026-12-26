@@ -1,0 +1,71 @@
+\subsection{Does a correct winner preserve alternatives?}
+A unique hit means that the model gives the single most popular human option a strictly higher count than any other. Ties earn no hit here. An omission means that at least one supported option is absent. Among hits, 5 of 14 local panels and 4 of 16 public panels omitted an alternative. Neither extreme example above is needed to establish the possibility of this error. A panel that omits the human favourite cannot enter this comparison.
+
+\paragraph{Why the comparison group matters.}
+For each question $q$ let $a_q$ be the probability of a unique hit in a random human subset and $b_q$ the probability of both a hit and an omission. We enumerate feasible count vectors $k$ of size 15 with weights $\prod_i\binom{h_i}{k_i}/\binom{N}{15}$. Across equally likely questions the human omission rate conditional on a hit is $\sum_q b_q/\sum_q a_q$. It is 41.97\% locally and 30.31\% publicly. The weights favour questions where human subsets often recover the winner. The model rates favour questions where models recover it. Comparing those rates directly can therefore reverse the apparent advantage.
+
+\paragraph{Matching the questions.}
+Write $s_q$ for the number of model hits, $o_q$ for hits with an omission and $u_q=b_q/a_q$. Our first comparison assigns the same weight to each successful model panel on both sides. Our second assigns one vote to each question with a hit, $Q_+=\{q:s_q>0\}$. The paired differences are
+\[
+ D_{\rm hit}=\frac{\sum_q(o_q-s_qu_q)}{\sum_q s_q},
+ \qquad
+ D_{\rm item}=\frac{1}{|Q_+|}\sum_{q\in Q_+}\left(\frac{o_q}{s_q}-u_q\right).
+\]
+Both describe selected successes. They exclude questions with no model hit, including AIComplex and AIThreat. The first comparison answers what happens on an observed successful prediction. The second asks what happens on a typical question where at least one prediction succeeds. Neither estimates the risk of deciding to use a model before seeing the human results.
+
+\begin{table}[htbp]
+\caption{Omission given a unique hit. Rates are percentages and gaps are model minus matched human rates in percentage points. Local B uses the other fifteen neutral draws on each local question. Ranges describe whole-question resampling.}\label{tab:weighting}
+\centering
+\begin{tabular}{llrrrr}\toprule
+Survey & Weight & Model & Human & Gap & Central 95\% \\\midrule
+\input matched_weighting.tex
+\bottomrule\end{tabular}
+\end{table}
+
+Table~\ref{tab:weighting} shows why a claim of model superiority would be premature. Under hit matching the gaps become positive on both instruments. Under equal question weights the public difference becomes negative. BuildvsBuy contributes five successes without omissions while AIAcc contributes one. On AIAcc the conditional human probability of an omission is 78.6\%, compared with 7.4\% on BuildvsBuy. Equal weighting increases the influence of the single success. Only eight of nine local and seven of twelve public questions contribute to the main conditional estimates.
+
+We resampled the original questions with replacement 10,000 times per survey (seed 2817), retaining all models for each question and recalculating both denominators. We omit draws without a hit from conditional ranges and report their count in the supplement. All draws for the two main comparisons had a hit. The ranges include zero for both weighting rules. Deleting one question at a time moved $D_{\rm hit}$ from $-1.1$ to $+10.4$ points locally and from $-11.7$ to $+5.8$ publicly. The item mix alone can change the sign.
+
+\subsection{How much depends on one model or seed block?}
+\begin{table}[htbp]
+\caption{Model influence. For the named model, O/H gives omissions among hits and Max is the largest omitted percentage across all items. For the four remaining models, Mean gives average omitted percentage and Gap gives $D_{\rm hit}$ in points after recomputing the matched weights.}\label{tab:influence}
+\centering\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+&\multicolumn{4}{c}{Local}&\multicolumn{4}{c}{Public}\\
+&\multicolumn{2}{c}{Alone}&\multicolumn{2}{c}{Removed}&\multicolumn{2}{c}{Alone}&\multicolumn{2}{c}{Removed}\\
+Model & O/H & Max & Mean & Gap & O/H & Max & Mean & Gap\\\midrule
+\input matched_influence.tex
+\bottomrule\end{tabular}
+\end{table}
+
+Mistral accounts for five of the nine omissions among hits, Qwen2.5 for three and DeepSeek-Coder for one. Median omitted share was zero for every model on each instrument. Removing Mistral leaves two omissions among nine local hits and two among twelve public hits. The largest remaining single omission falls from 50.0\% to 15.2\% locally and from 64.0\% to 27.0\% publicly. Table~\ref{tab:influence} shows a change in sign under model deletion on both instruments. Each model supplies very few successes. These results identify influential configurations rather than a reliable ranking.
+
+We repeated the local calculation using seeds 2015--2029 in place of 2000--2014. Seven of twelve hits omitted an option, versus five of fourteen originally. For Q11, Mistral chose delay in all fifteen later draws, leaving 34 of 46 recorded responses unrepresented. This is a sensitivity check on the same thirty-draw run. The question wording and models are shared and the rotation schedule continues across the boundary. The public data contain one block only.
+
+\subsection{How much would a screening rule discard?}
+Consider a researcher who drops every answer absent from a pilot. The size of the resulting omission matters even if the pilot misses the winner. We therefore use \emph{all} panels. For each human subset we sum the full-record shares of all absent options before testing whether the sum meets a specified level. This handles the joint loss of several alternatives. We aggregate the exact subset probabilities over questions, then compare them with the observed fraction of panels reaching each level. The three levels illustrate consequences of a hypothetical rule. We chose them after inspection and assign them no universal ethical significance.
+
+\begin{table}[htbp]
+\caption{Panels losing at least the indicated share of recorded responses under screening. All columns except the last two are percentages. Gaps and central question bootstrap ranges are in percentage points.}\label{tab:tails}
+\centering
+\begin{tabular}{lrrrrr}\toprule
+Survey & Cutoff & Model & Human & Gap & Central 95\%\\\midrule
+\input matched_tail.tex
+\bottomrule\end{tabular}
+\end{table}
+
+At the 20\% level, six of sixty public panels crossed the threshold against an expectation of 2.22\% for human subsets. Removing Mistral leaves five of 48 panels. Locally, removing Mistral eliminates the only such event in the first block. Only one of the six ranges in Table~\ref{tab:tails} excludes zero. These exploratory ranges cover changes in the mix of questions, with no adjustment for searching across cutoffs. They do not establish a population difference. As a separate check, sampling with replacement from the observed proportions yields expected omitted share $\sum_i p_i(1-p_i)^{15}$ of 3.38\% locally and 3.06\% publicly. The smaller local reference makes the sampling convention more consequential there.
+
+\subsection{What information would the respondent need?}
+The topic groups in RQ5 mix opinions with reports of actual circumstances. We reclassified questions after inspection by the primary claim an answer makes (Table~\ref{tab:types}). Local preferences and perceived challenges (Q1, Q3, Q4) and evaluations of AI (AIAcc, AIComplex, AIThreat) are judgements. Q9--Q12 pose scenarios. Reported practices cover Q5 and Q7, recent procurement choices, site visits, current AI use and both time-use questions. RemoteWork and SOAccount describe personal status. PurchaseInfluence and ProfessionalCloud depend on organisational context. This is a judgement about wording, without independent coding. Even an attitude can depend on experience.
+
+\begin{table}[htbp]
+\caption{Response requirements. Hits counts unique model hits across five models. T1 gives tie-adjusted top-choice credit, with its random-order comparator. M and H give mean model and expected human omitted share. The last four columns are percentages.}\label{tab:types}
+\centering\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrr}\toprule
+Survey & Type & Items & Hits & T1 & Chance & M & H\\\midrule
+\input matched_types.tex
+\bottomrule\end{tabular}
+\end{table}
+
+Excluding reports of behaviour, personal status and organisational conditions leaves seven local questions with 32.4\% top-choice credit against 25.5\% chance. Publicly it leaves three AI judgements, with 12.4\% credit against 24.4\% chance. Poor recovery therefore persists on a subset that does not require an account or employer record. However, all three public judgements concern AI, none is hypothetical, and some were asked only of tool users. These data cannot separate the influence of topic, routing and response requirements. Agreement on account ownership is a distributional coincidence or prediction, never evidence of a model's biography.

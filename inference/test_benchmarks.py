@@ -90,12 +90,12 @@ class ReplicationTests(unittest.TestCase):
             [45 if q == 6 else 46 for q in range(1, 13)],
         )
         with (ROOT / "Datasets/survey_responses.csv").open() as f:
-            by_item = {q: Counter() for q in h}
-            for r in csv.DictReader(f):
-                by_item[question(r["Question"])][r.get("Age"), r.get("Gender")] += int(
-                    r["Count"]
-                )
-        self.assertTrue(all(c == by_item[1] for c in by_item.values()))
+            reader = csv.DictReader(f)
+            self.assertEqual(reader.fieldnames, ["Question", "Option", "Count"])
+            by_item = Counter()
+            for row in reader:
+                by_item[question(row["Question"])] += int(row["Count"])
+        self.assertEqual(by_item, {q: 46 for q in h})
 
     def test_holdout_against_record_splits(self):
         from itertools import combinations

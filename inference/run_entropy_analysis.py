@@ -106,9 +106,7 @@ def load_2023_model(name: str) -> pd.DataFrame:
 
 
 def load_human() -> pd.DataFrame:
-    """Human survey — aggregated counts.
-    The human CSV has 'Experience' column containing question text (artefact);
-    'Question' column is a duplicate. We use 'Question'."""
+    """Expand the released question-level human counts."""
     df = pd.read_csv(DATA / "survey_responses.csv")
     rows = []
     for _, r in df.iterrows():

@@ -1,0 +1,24 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+box/.style={text width=3.5cm,align=left,inner sep=4pt,rounded corners=1pt},
+top/.style={box,fill=blue!65!black,text=white,minimum height=.78cm},
+mid/.style={box,draw=black!30,minimum height=1.68cm},
+endpt/.style={box,fill=teal!10,minimum height=1.58cm}]
+\node[font=\small\bfseries] at (0,1.22) {What will the survey be used to claim?};
+\foreach \x in {-4.15,0,4.15}{
+\draw[black!50] (0,.87) -| (\x,.47);
+\draw[->,black!65] (\x,-.42) -- (\x,-.83);
+\draw[->,black!65] (\x,-2.56) -- (\x,-2.97);}
+\node[top] at (-4.15,0) {\textbf{Design an interview}};
+\node[top] at (0,0) {\textbf{Estimate preferences}};
+\node[top] at (4.15,0) {\textbf{Report consultation}};
+\node[mid] at (-4.15,-1.7) {Check whether the screen removes options people actually chose.};
+\node[mid] at (0,-1.7) {Check the decision against held-out human evidence and varied presentation.};
+\node[mid] at (4.15,-1.7) {Check who could change the agenda, object and receive a response.};
+\node[endpt] at (-4.15,-3.82) {Keep an open prompt. Ask people before dropping a disputed option.};
+\node[endpt] at (0,-3.82) {If a plausible error changes the decision, report the uncertainty and defer it.};
+\node[endpt] at (4.15,-3.82) {Document actual input. Keep generated answers outside the record of participation.};
+\end{tikzpicture}
+\caption{Proposed checks by intended use. A project making several claims must satisfy each relevant column. Only the first two checks have quantitative counterparts in this study.}\label{fig:participation}
+\end{figure}

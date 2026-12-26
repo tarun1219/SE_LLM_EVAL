@@ -54,6 +54,9 @@ def load_2026(model_slug: str, prompt: str = "p4_few") -> pd.DataFrame:
 def load_human_individual() -> pd.DataFrame:
     """Expand aggregated human counts into individual rows."""
     df = pd.read_csv(DATA / "survey_responses.csv")
+    if "Age" not in df:
+        raise SystemExit("The released human counts omit demographic fields. "
+                         "Use python3 -m inference.matched for question-level sensitivity.")
     rows = []
     for _, r in df.iterrows():
         q = r["Question"] if pd.notna(r.get("Question")) else r.get("Experience", "")

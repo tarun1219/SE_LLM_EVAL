@@ -1,7 +1,6 @@
 cff-version: 1.2.0
 message: >-
-  If you use this software or the associated manuscript, please cite it using
-  the metadata below.
+  Use the preferred citation for the journal manuscript. The top-level authors describe the software.
 type: software
 title: >-
   Do Language Models Preserve Response Diversity in Software Engineering Surveys?
@@ -26,3 +25,23 @@ keywords:
   - software engineering
   - survey simulation
   - response diversity
+
+preferred-citation:
+  type: unpublished
+  title: >-
+    Which preferences do large language models miss? The ethics of synthetic participation in software engineering surveys
+  authors:
+    - family-names: Tiwari
+      given-names: Tarun
+      affiliation: Palo Alto Networks
+    - family-names: Bahukhandi
+      given-names: Aryaman
+      affiliation: Intuit
+    - family-names: Chakrabarti
+      given-names: Sourin
+      affiliation: Meta, Menlo Park
+    - family-names: Gupta
+      given-names: Radhika
+      affiliation: Microsoft
+  notes: Aryaman Bahukhandi, Sourin Chakrabarti and Radhika Gupta contributed equally and share second authorship.
+  url: https://github.com/tarun1219/SE_LLM_EVAL/blob/main/paper/paper_ethics.pdf
