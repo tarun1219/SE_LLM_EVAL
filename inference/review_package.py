@@ -106,7 +106,8 @@ def build(filename, journal=False):
 For the AI and Ethics manuscript, also run
     python3 -m inference.representation
     python3 -m inference.matched
-    python3 -m unittest inference.test_representation inference.test_matched
+    python3 -m inference.screening
+    python3 -m unittest inference.test_representation inference.test_matched inference.test_screening
 
 The matched_* outputs describe weighting and sensitivity checks in RQ6.
 See RQ6.md for definitions and limitations.
@@ -122,6 +123,12 @@ This is a named manuscript. Human research permissions need author confirmation.
                 "inference/test_representation.py",
                 "inference/matched.py",
                 "inference/test_matched.py",
+                "inference/screening.py",
+                "inference/test_screening.py",
+                "paper/screening.tex",
+                "results/severity.csv",
+                "results/policies.csv",
+                "results/policy_cells.csv",
                 "RQ6.md",
                 "paper/ethics.bib",
             ]

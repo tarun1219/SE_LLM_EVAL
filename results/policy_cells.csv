@@ -1,0 +1,751 @@
+source,item,model,policy,options,fraction,lost,winner,other
+Local,1,DeepSeek-Coder 6.7B,1,1,0.25,0.6956521739130435,0,0.3333333333333333
+Local,1,Mistral 7B,1,3,0.75,0.021739130434782608,1,0.6666666666666666
+Local,1,Llama 3.2 1B,1,1,0.25,0.9782608695652174,0,0.3333333333333333
+Local,1,Qwen2.5 0.5B,1,1,0.25,0.9782608695652174,0,0.3333333333333333
+Local,1,SmolLM2 360M,1,2,0.5,0.6739130434782609,0,0.6666666666666666
+Local,3,DeepSeek-Coder 6.7B,1,1,0.25,0.6086956521739131,1,0.0
+Local,3,Mistral 7B,1,3,0.75,0.391304347826087,0,1.0
+Local,3,Llama 3.2 1B,1,1,0.25,0.782608695652174,0,0.3333333333333333
+Local,3,Qwen2.5 0.5B,1,1,0.25,0.6086956521739131,1,0.0
+Local,3,SmolLM2 360M,1,1,0.25,0.8260869565217391,0,0.3333333333333333
+Local,4,DeepSeek-Coder 6.7B,1,1,0.25,0.8478260869565217,0,0.3333333333333333
+Local,4,Mistral 7B,1,1,0.25,0.5434782608695652,1,0.0
+Local,4,Llama 3.2 1B,1,1,0.25,0.5434782608695652,1,0.0
+Local,4,Qwen2.5 0.5B,1,1,0.25,0.782608695652174,0,0.3333333333333333
+Local,4,SmolLM2 360M,1,1,0.25,0.782608695652174,0,0.3333333333333333
+Local,5,DeepSeek-Coder 6.7B,1,3,0.75,0.13043478260869565,1,0.6666666666666666
+Local,5,Mistral 7B,1,1,0.25,0.6086956521739131,1,0.0
+Local,5,Llama 3.2 1B,1,1,0.25,0.8695652173913043,0,0.3333333333333333
+Local,5,Qwen2.5 0.5B,1,3,0.75,0.15217391304347827,1,0.6666666666666666
+Local,5,SmolLM2 360M,1,1,0.25,0.8695652173913043,0,0.3333333333333333
+Local,7,DeepSeek-Coder 6.7B,1,1,0.25,0.43478260869565216,1,0.0
+Local,7,Mistral 7B,1,1,0.25,0.43478260869565216,1,0.0
+Local,7,Llama 3.2 1B,1,1,0.25,0.8695652173913043,0,0.3333333333333333
+Local,7,Qwen2.5 0.5B,1,1,0.25,0.43478260869565216,1,0.0
+Local,7,SmolLM2 360M,1,1,0.25,0.9347826086956522,0,0.3333333333333333
+Local,9,DeepSeek-Coder 6.7B,1,1,0.3333333333333333,0.9565217391304348,0,0.5
+Local,9,Mistral 7B,1,1,0.3333333333333333,0.2826086956521739,1,0.0
+Local,9,Llama 3.2 1B,1,1,0.3333333333333333,0.7608695652173914,0,0.5
+Local,9,Qwen2.5 0.5B,1,1,0.3333333333333333,0.2826086956521739,1,0.0
+Local,9,SmolLM2 360M,1,1,0.3333333333333333,0.9565217391304348,0,0.5
+Local,10,DeepSeek-Coder 6.7B,1,1,0.25,0.9347826086956522,0,0.3333333333333333
+Local,10,Mistral 7B,1,1,0.25,0.8043478260869565,0,0.3333333333333333
+Local,10,Llama 3.2 1B,1,1,0.25,0.8043478260869565,0,0.3333333333333333
+Local,10,Qwen2.5 0.5B,1,1,0.25,0.43478260869565216,1,0.0
+Local,10,SmolLM2 360M,1,1,0.25,0.8043478260869565,0,0.3333333333333333
+Local,11,DeepSeek-Coder 6.7B,1,1,0.25,0.7391304347826086,0,0.3333333333333333
+Local,11,Mistral 7B,1,1,0.25,0.7391304347826086,0,0.3333333333333333
+Local,11,Llama 3.2 1B,1,2,0.5,0.34782608695652173,1,0.3333333333333333
+Local,11,Qwen2.5 0.5B,1,1,0.25,0.6086956521739131,1,0.0
+Local,11,SmolLM2 360M,1,1,0.25,0.6086956521739131,1,0.0
+Local,12,DeepSeek-Coder 6.7B,1,1,0.2,0.9565217391304348,0,0.25
+Local,12,Mistral 7B,1,1,0.2,0.391304347826087,1,0.0
+Local,12,Llama 3.2 1B,1,1,0.2,0.9565217391304348,0,0.25
+Local,12,Qwen2.5 0.5B,1,2,0.4,0.08695652173913043,1,0.25
+Local,12,SmolLM2 360M,1,1,0.2,0.9565217391304348,0,0.25
+Local,1,DeepSeek-Coder 6.7B,2,2,0.5,0.043478260869565216,1,0.3333333333333333
+Local,1,Mistral 7B,2,3,0.75,0.021739130434782608,1,0.6666666666666666
+Local,1,Llama 3.2 1B,2,2,0.5,0.32608695652173914,1,0.3333333333333333
+Local,1,Qwen2.5 0.5B,2,2,0.5,0.32608695652173914,1,0.3333333333333333
+Local,1,SmolLM2 360M,2,2,0.5,0.6739130434782609,0,0.6666666666666666
+Local,3,DeepSeek-Coder 6.7B,2,2,0.5,0.391304347826087,1,0.3333333333333333
+Local,3,Mistral 7B,2,3,0.75,0.391304347826087,0,1.0
+Local,3,Llama 3.2 1B,2,2,0.5,0.6086956521739131,0,0.6666666666666666
+Local,3,Qwen2.5 0.5B,2,3,0.75,0.21739130434782608,1,0.6666666666666666
+Local,3,SmolLM2 360M,2,2,0.5,0.6086956521739131,0,0.6666666666666666
+Local,4,DeepSeek-Coder 6.7B,2,2,0.5,0.391304347826087,1,0.3333333333333333
+Local,4,Mistral 7B,2,2,0.5,0.32608695652173914,1,0.3333333333333333
+Local,4,Llama 3.2 1B,2,3,0.75,0.17391304347826086,1,0.6666666666666666
+Local,4,Qwen2.5 0.5B,2,2,0.5,0.6304347826086957,0,0.6666666666666666
+Local,4,SmolLM2 360M,2,3,0.75,0.45652173913043476,0,1.0
+Local,5,DeepSeek-Coder 6.7B,2,3,0.75,0.13043478260869565,1,0.6666666666666666
+Local,5,Mistral 7B,2,3,0.75,0.15217391304347827,1,0.6666666666666666
+Local,5,Llama 3.2 1B,2,3,0.75,0.15217391304347827,1,0.6666666666666666
+Local,5,Qwen2.5 0.5B,2,3,0.75,0.15217391304347827,1,0.6666666666666666
+Local,5,SmolLM2 360M,2,2,0.5,0.4782608695652174,1,0.3333333333333333
+Local,7,DeepSeek-Coder 6.7B,2,3,0.75,0.2391304347826087,1,0.6666666666666666
+Local,7,Mistral 7B,2,2,0.5,0.1956521739130435,1,0.3333333333333333
+Local,7,Llama 3.2 1B,2,2,0.5,0.30434782608695654,1,0.3333333333333333
+Local,7,Qwen2.5 0.5B,2,3,0.75,0.13043478260869565,1,0.6666666666666666
+Local,7,SmolLM2 360M,2,2,0.5,0.3695652173913043,1,0.3333333333333333
+Local,9,DeepSeek-Coder 6.7B,2,2,0.6666666666666666,0.717391304347826,0,1.0
+Local,9,Mistral 7B,2,2,0.6666666666666666,0.043478260869565216,1,0.5
+Local,9,Llama 3.2 1B,2,2,0.6666666666666666,0.717391304347826,0,1.0
+Local,9,Qwen2.5 0.5B,2,2,0.6666666666666666,0.043478260869565216,1,0.5
+Local,9,SmolLM2 360M,2,3,1.0,0.0,1,1.0
+Local,10,DeepSeek-Coder 6.7B,2,4,1.0,0.0,1,1.0
+Local,10,Mistral 7B,2,2,0.5,0.2391304347826087,1,0.3333333333333333
+Local,10,Llama 3.2 1B,2,3,0.75,0.06521739130434782,1,0.6666666666666666
+Local,10,Qwen2.5 0.5B,2,2,0.5,0.2608695652173913,1,0.3333333333333333
+Local,10,SmolLM2 360M,2,2,0.5,0.2391304347826087,1,0.3333333333333333
+Local,11,DeepSeek-Coder 6.7B,2,4,1.0,0.0,1,1.0
+Local,11,Mistral 7B,2,2,0.5,0.5,0,0.6666666666666666
+Local,11,Llama 3.2 1B,2,2,0.5,0.34782608695652173,1,0.3333333333333333
+Local,11,Qwen2.5 0.5B,2,2,0.5,0.34782608695652173,1,0.3333333333333333
+Local,11,SmolLM2 360M,2,2,0.5,0.34782608695652173,1,0.3333333333333333
+Local,12,DeepSeek-Coder 6.7B,2,2,0.4,0.9347826086956522,0,0.5
+Local,12,Mistral 7B,2,2,0.4,0.08695652173913043,1,0.25
+Local,12,Llama 3.2 1B,2,2,0.4,0.34782608695652173,1,0.25
+Local,12,Qwen2.5 0.5B,2,2,0.4,0.08695652173913043,1,0.25
+Local,12,SmolLM2 360M,2,2,0.4,0.34782608695652173,1,0.25
+Local,1,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local,1,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local,1,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local,1,Qwen2.5 0.5B,Observed,4,1.0,0.0,1,1.0
+Local,1,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local,3,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local,3,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local,3,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local,3,Qwen2.5 0.5B,Observed,4,1.0,0.0,1,1.0
+Local,3,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local,4,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local,4,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local,4,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local,4,Qwen2.5 0.5B,Observed,4,1.0,0.0,1,1.0
+Local,4,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local,5,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local,5,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local,5,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local,5,Qwen2.5 0.5B,Observed,3,0.75,0.15217391304347827,1,0.6666666666666666
+Local,5,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local,7,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local,7,Mistral 7B,Observed,3,0.75,0.06521739130434782,1,0.6666666666666666
+Local,7,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local,7,Qwen2.5 0.5B,Observed,3,0.75,0.13043478260869565,1,0.6666666666666666
+Local,7,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local,9,DeepSeek-Coder 6.7B,Observed,3,1.0,0.0,1,1.0
+Local,9,Mistral 7B,Observed,2,0.6666666666666666,0.043478260869565216,1,0.5
+Local,9,Llama 3.2 1B,Observed,3,1.0,0.0,1,1.0
+Local,9,Qwen2.5 0.5B,Observed,2,0.6666666666666666,0.043478260869565216,1,0.5
+Local,9,SmolLM2 360M,Observed,3,1.0,0.0,1,1.0
+Local,10,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local,10,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local,10,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local,10,Qwen2.5 0.5B,Observed,4,1.0,0.0,1,1.0
+Local,10,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local,11,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local,11,Mistral 7B,Observed,2,0.5,0.5,0,0.6666666666666666
+Local,11,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local,11,Qwen2.5 0.5B,Observed,4,1.0,0.0,1,1.0
+Local,11,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local,12,DeepSeek-Coder 6.7B,Observed,5,1.0,0.0,1,1.0
+Local,12,Mistral 7B,Observed,2,0.4,0.08695652173913043,1,0.25
+Local,12,Llama 3.2 1B,Observed,4,0.8,0.021739130434782608,1,0.75
+Local,12,Qwen2.5 0.5B,Observed,3,0.6,0.043478260869565216,1,0.5
+Local,12,SmolLM2 360M,Observed,5,1.0,0.0,1,1.0
+Local,1,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local,1,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local,1,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local,1,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local,1,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local,3,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local,3,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local,3,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local,3,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local,3,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local,4,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local,4,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local,4,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local,4,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local,4,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local,5,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local,5,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local,5,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local,5,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local,5,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local,7,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local,7,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local,7,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local,7,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local,7,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local,9,DeepSeek-Coder 6.7B,Union,3,1.0,0.0,1,1.0
+Local,9,Mistral 7B,Union,3,1.0,0.0,1,1.0
+Local,9,Llama 3.2 1B,Union,3,1.0,0.0,1,1.0
+Local,9,Qwen2.5 0.5B,Union,3,1.0,0.0,1,1.0
+Local,9,SmolLM2 360M,Union,3,1.0,0.0,1,1.0
+Local,10,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local,10,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local,10,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local,10,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local,10,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local,11,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local,11,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local,11,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local,11,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local,11,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local,12,DeepSeek-Coder 6.7B,Union,5,1.0,0.0,1,1.0
+Local,12,Mistral 7B,Union,5,1.0,0.0,1,1.0
+Local,12,Llama 3.2 1B,Union,5,1.0,0.0,1,1.0
+Local,12,Qwen2.5 0.5B,Union,5,1.0,0.0,1,1.0
+Local,12,SmolLM2 360M,Union,5,1.0,0.0,1,1.0
+Local,1,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local,1,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local,1,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local,1,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local,1,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local,3,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local,3,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local,3,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local,3,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local,3,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local,4,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local,4,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local,4,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local,4,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local,4,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local,5,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local,5,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local,5,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local,5,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local,5,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local,7,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local,7,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local,7,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local,7,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local,7,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local,9,DeepSeek-Coder 6.7B,All,3,1.0,0.0,1,1.0
+Local,9,Mistral 7B,All,3,1.0,0.0,1,1.0
+Local,9,Llama 3.2 1B,All,3,1.0,0.0,1,1.0
+Local,9,Qwen2.5 0.5B,All,3,1.0,0.0,1,1.0
+Local,9,SmolLM2 360M,All,3,1.0,0.0,1,1.0
+Local,10,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local,10,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local,10,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local,10,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local,10,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local,11,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local,11,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local,11,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local,11,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local,11,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local,12,DeepSeek-Coder 6.7B,All,5,1.0,0.0,1,1.0
+Local,12,Mistral 7B,All,5,1.0,0.0,1,1.0
+Local,12,Llama 3.2 1B,All,5,1.0,0.0,1,1.0
+Local,12,Qwen2.5 0.5B,All,5,1.0,0.0,1,1.0
+Local,12,SmolLM2 360M,All,5,1.0,0.0,1,1.0
+Public,RemoteWork,DeepSeek-Coder 6.7B,1,1,0.3333333333333333,0.61991387804255,0,0.5
+Public,RemoteWork,Mistral 7B,1,3,1.0,0.0,1,1.0
+Public,RemoteWork,Llama 3.2 1B,1,2,0.6666666666666666,0.199978104587089,1,0.5
+Public,RemoteWork,Qwen2.5 0.5B,1,1,0.3333333333333333,0.61991387804255,0,0.5
+Public,RemoteWork,SmolLM2 360M,1,1,0.3333333333333333,0.61991387804255,0,0.5
+Public,PurchaseInfluence,DeepSeek-Coder 6.7B,1,2,0.6666666666666666,0.4049487406657385,0,1.0
+Public,PurchaseInfluence,Mistral 7B,1,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Llama 3.2 1B,1,1,0.3333333333333333,0.5950512593342615,1,0.0
+Public,PurchaseInfluence,Qwen2.5 0.5B,1,2,0.6666666666666666,0.3784752984854238,1,0.5
+Public,PurchaseInfluence,SmolLM2 360M,1,1,0.3333333333333333,0.7834240391511623,0,0.5
+Public,BuildvsBuy,DeepSeek-Coder 6.7B,1,1,0.3333333333333333,0.40098713040269385,1,0.0
+Public,BuildvsBuy,Mistral 7B,1,1,0.3333333333333333,0.40098713040269385,1,0.0
+Public,BuildvsBuy,Llama 3.2 1B,1,1,0.3333333333333333,0.40098713040269385,1,0.0
+Public,BuildvsBuy,Qwen2.5 0.5B,1,1,0.3333333333333333,0.40098713040269385,1,0.0
+Public,BuildvsBuy,SmolLM2 360M,1,1,0.3333333333333333,0.40098713040269385,1,0.0
+Public,SOVisitFreq,DeepSeek-Coder 6.7B,1,1,0.2,0.7546190540177372,0,0.25
+Public,SOVisitFreq,Mistral 7B,1,1,0.2,0.6768677774791723,1,0.0
+Public,SOVisitFreq,Llama 3.2 1B,1,1,0.2,0.7546190540177372,0,0.25
+Public,SOVisitFreq,Qwen2.5 0.5B,1,1,0.2,0.7546190540177372,0,0.25
+Public,SOVisitFreq,SmolLM2 360M,1,2,0.4,0.43521566783122817,1,0.25
+Public,SOAccount,DeepSeek-Coder 6.7B,1,1,0.3333333333333333,0.23685359301544662,1,0.0
+Public,SOAccount,Mistral 7B,1,1,0.3333333333333333,0.23685359301544662,1,0.0
+Public,SOAccount,Llama 3.2 1B,1,2,0.6666666666666666,0.07520147750167898,1,0.5
+Public,SOAccount,Qwen2.5 0.5B,1,1,0.3333333333333333,0.23685359301544662,1,0.0
+Public,SOAccount,SmolLM2 360M,1,1,0.3333333333333333,0.8383478844862323,0,0.5
+Public,AISelect,DeepSeek-Coder 6.7B,1,1,0.3333333333333333,0.3816474296878848,1,0.0
+Public,AISelect,Mistral 7B,1,1,0.3333333333333333,0.3816474296878848,1,0.0
+Public,AISelect,Llama 3.2 1B,1,1,0.3333333333333333,0.3816474296878848,1,0.0
+Public,AISelect,Qwen2.5 0.5B,1,1,0.3333333333333333,0.3816474296878848,1,0.0
+Public,AISelect,SmolLM2 360M,1,3,1.0,0.0,1,1.0
+Public,AIAcc,DeepSeek-Coder 6.7B,1,3,0.6,0.30365664039461693,1,0.5
+Public,AIAcc,Mistral 7B,1,5,1.0,0.0,1,1.0
+Public,AIAcc,Llama 3.2 1B,1,1,0.2,0.9727628545386307,0,0.25
+Public,AIAcc,Qwen2.5 0.5B,1,1,0.2,0.9727628545386307,0,0.25
+Public,AIAcc,SmolLM2 360M,1,1,0.2,0.5968312691008525,1,0.0
+Public,AIComplex,DeepSeek-Coder 6.7B,1,1,0.2,0.967180789281759,0,0.25
+Public,AIComplex,Mistral 7B,1,1,0.2,0.967180789281759,0,0.25
+Public,AIComplex,Llama 3.2 1B,1,1,0.2,0.967180789281759,0,0.25
+Public,AIComplex,Qwen2.5 0.5B,1,1,0.2,0.967180789281759,0,0.25
+Public,AIComplex,SmolLM2 360M,1,1,0.2,0.7918478701277654,0,0.25
+Public,AIThreat,DeepSeek-Coder 6.7B,1,1,0.3333333333333333,0.8013381369016984,0,0.5
+Public,AIThreat,Mistral 7B,1,3,1.0,0.0,1,1.0
+Public,AIThreat,Llama 3.2 1B,1,1,0.3333333333333333,0.8794334176195484,0,0.5
+Public,AIThreat,Qwen2.5 0.5B,1,1,0.3333333333333333,0.8794334176195484,0,0.5
+Public,AIThreat,SmolLM2 360M,1,1,0.3333333333333333,0.8794334176195484,0,0.5
+Public,TimeSearching,DeepSeek-Coder 6.7B,1,2,0.4,0.8312061153194286,0,0.5
+Public,TimeSearching,Mistral 7B,1,1,0.2,0.9069904188717097,0,0.25
+Public,TimeSearching,Llama 3.2 1B,1,2,0.4,0.4387603334371001,1,0.25
+Public,TimeSearching,Qwen2.5 0.5B,1,2,0.4,0.5475770467987963,0,0.5
+Public,TimeSearching,SmolLM2 360M,1,1,0.2,0.9242156964477188,0,0.25
+Public,TimeAnswering,DeepSeek-Coder 6.7B,1,1,0.2,0.7003882956594092,0,0.25
+Public,TimeAnswering,Mistral 7B,1,1,0.2,0.871585078352517,0,0.25
+Public,TimeAnswering,Llama 3.2 1B,1,1,0.2,0.871585078352517,0,0.25
+Public,TimeAnswering,Qwen2.5 0.5B,1,1,0.2,0.6761544862016364,1,0.0
+Public,TimeAnswering,SmolLM2 360M,1,1,0.2,0.9570447926778533,0,0.25
+Public,ProfessionalCloud,DeepSeek-Coder 6.7B,1,1,0.3333333333333333,0.859429293461093,0,0.5
+Public,ProfessionalCloud,Mistral 7B,1,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Llama 3.2 1B,1,2,0.6666666666666666,0.14057070653890702,1,0.5
+Public,ProfessionalCloud,Qwen2.5 0.5B,1,1,0.3333333333333333,0.859429293461093,0,0.5
+Public,ProfessionalCloud,SmolLM2 360M,1,1,0.3333333333333333,0.859429293461093,0,0.5
+Public,RemoteWork,DeepSeek-Coder 6.7B,2,3,1.0,0.0,1,1.0
+Public,RemoteWork,Mistral 7B,2,3,1.0,0.0,1,1.0
+Public,RemoteWork,Llama 3.2 1B,2,2,0.6666666666666666,0.199978104587089,1,0.5
+Public,RemoteWork,Qwen2.5 0.5B,2,2,0.6666666666666666,0.199978104587089,1,0.5
+Public,RemoteWork,SmolLM2 360M,2,2,0.6666666666666666,0.199978104587089,1,0.5
+Public,PurchaseInfluence,DeepSeek-Coder 6.7B,2,2,0.6666666666666666,0.4049487406657385,0,1.0
+Public,PurchaseInfluence,Mistral 7B,2,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Llama 3.2 1B,2,2,0.6666666666666666,0.3784752984854238,1,0.5
+Public,PurchaseInfluence,Qwen2.5 0.5B,2,2,0.6666666666666666,0.3784752984854238,1,0.5
+Public,PurchaseInfluence,SmolLM2 360M,2,2,0.6666666666666666,0.3784752984854238,1,0.5
+Public,BuildvsBuy,DeepSeek-Coder 6.7B,2,2,0.6666666666666666,0.202038839429863,1,0.5
+Public,BuildvsBuy,Mistral 7B,2,2,0.6666666666666666,0.202038839429863,1,0.5
+Public,BuildvsBuy,Llama 3.2 1B,2,2,0.6666666666666666,0.202038839429863,1,0.5
+Public,BuildvsBuy,Qwen2.5 0.5B,2,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,SmolLM2 360M,2,2,0.6666666666666666,0.202038839429863,1,0.5
+Public,SOVisitFreq,DeepSeek-Coder 6.7B,2,2,0.4,0.6273683149690943,0,0.5
+Public,SOVisitFreq,Mistral 7B,2,4,0.8,0.12725073904864284,1,0.75
+Public,SOVisitFreq,Llama 3.2 1B,2,3,0.6,0.18983472184896533,1,0.5
+Public,SOVisitFreq,Qwen2.5 0.5B,2,3,0.6,0.18983472184896533,1,0.5
+Public,SOVisitFreq,SmolLM2 360M,2,2,0.4,0.43521566783122817,1,0.25
+Public,SOAccount,DeepSeek-Coder 6.7B,2,2,0.6666666666666666,0.07520147750167898,1,0.5
+Public,SOAccount,Mistral 7B,2,2,0.6666666666666666,0.07520147750167898,1,0.5
+Public,SOAccount,Llama 3.2 1B,2,2,0.6666666666666666,0.07520147750167898,1,0.5
+Public,SOAccount,Qwen2.5 0.5B,2,2,0.6666666666666666,0.07520147750167898,1,0.5
+Public,SOAccount,SmolLM2 360M,2,2,0.6666666666666666,0.7631464069845534,0,1.0
+Public,AISelect,DeepSeek-Coder 6.7B,2,2,0.6666666666666666,0.24360089973237886,1,0.5
+Public,AISelect,Mistral 7B,2,2,0.6666666666666666,0.13804652995550593,1,0.5
+Public,AISelect,Llama 3.2 1B,2,2,0.6666666666666666,0.24360089973237886,1,0.5
+Public,AISelect,Qwen2.5 0.5B,2,2,0.6666666666666666,0.24360089973237886,1,0.5
+Public,AISelect,SmolLM2 360M,2,3,1.0,0.0,1,1.0
+Public,AIAcc,DeepSeek-Coder 6.7B,2,3,0.6,0.30365664039461693,1,0.5
+Public,AIAcc,Mistral 7B,2,5,1.0,0.0,1,1.0
+Public,AIAcc,Llama 3.2 1B,2,2,0.4,0.8941611709827891,0,0.5
+Public,AIAcc,Qwen2.5 0.5B,2,2,0.4,0.7477078976998552,0,0.5
+Public,AIAcc,SmolLM2 360M,2,4,0.8,0.2659374832448662,1,0.75
+Public,AIComplex,DeepSeek-Coder 6.7B,2,3,0.6,0.44615218389562683,0,0.75
+Public,AIComplex,Mistral 7B,2,2,0.4,0.7590286594095244,0,0.5
+Public,AIComplex,Llama 3.2 1B,2,2,0.4,0.8479241511574511,0,0.5
+Public,AIComplex,Qwen2.5 0.5B,2,2,0.4,0.8479241511574511,0,0.5
+Public,AIComplex,SmolLM2 360M,2,4,0.8,0.11925663812430783,1,0.75
+Public,AIThreat,DeepSeek-Coder 6.7B,2,2,0.6666666666666666,0.12056658238045156,1,0.5
+Public,AIThreat,Mistral 7B,2,3,1.0,0.0,1,1.0
+Public,AIThreat,Llama 3.2 1B,2,2,0.6666666666666666,0.19866186309830158,1,0.5
+Public,AIThreat,Qwen2.5 0.5B,2,2,0.6666666666666666,0.19866186309830158,1,0.5
+Public,AIThreat,SmolLM2 360M,2,2,0.6666666666666666,0.19866186309830158,1,0.5
+Public,TimeSearching,DeepSeek-Coder 6.7B,2,2,0.4,0.8312061153194286,0,0.5
+Public,TimeSearching,Mistral 7B,2,4,0.8,0.26996644875652864,1,0.75
+Public,TimeSearching,Llama 3.2 1B,2,2,0.4,0.4387603334371001,1,0.25
+Public,TimeSearching,Qwen2.5 0.5B,2,2,0.4,0.5475770467987963,0,0.5
+Public,TimeSearching,SmolLM2 360M,2,4,0.8,0.09300958112829028,1,0.75
+Public,TimeAnswering,DeepSeek-Coder 6.7B,2,3,0.6,0.3668007211205103,0,0.75
+Public,TimeAnswering,Mistral 7B,2,4,0.8,0.29961170434059076,1,0.75
+Public,TimeAnswering,Llama 3.2 1B,2,2,0.4,0.5719733740119263,0,0.5
+Public,TimeAnswering,Qwen2.5 0.5B,2,3,0.6,0.24812786021356262,1,0.5
+Public,TimeAnswering,SmolLM2 360M,2,2,0.4,0.7518721397864374,0,0.5
+Public,ProfessionalCloud,DeepSeek-Coder 6.7B,2,2,0.6666666666666666,0.46435716542065913,0,1.0
+Public,ProfessionalCloud,Mistral 7B,2,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Llama 3.2 1B,2,2,0.6666666666666666,0.14057070653890702,1,0.5
+Public,ProfessionalCloud,Qwen2.5 0.5B,2,2,0.6666666666666666,0.39507212804043385,1,0.5
+Public,ProfessionalCloud,SmolLM2 360M,2,2,0.6666666666666666,0.39507212804043385,1,0.5
+Public,RemoteWork,DeepSeek-Coder 6.7B,Observed,3,1.0,0.0,1,1.0
+Public,RemoteWork,Mistral 7B,Observed,3,1.0,0.0,1,1.0
+Public,RemoteWork,Llama 3.2 1B,Observed,3,1.0,0.0,1,1.0
+Public,RemoteWork,Qwen2.5 0.5B,Observed,3,1.0,0.0,1,1.0
+Public,RemoteWork,SmolLM2 360M,Observed,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,DeepSeek-Coder 6.7B,Observed,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Mistral 7B,Observed,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Llama 3.2 1B,Observed,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Qwen2.5 0.5B,Observed,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,SmolLM2 360M,Observed,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,DeepSeek-Coder 6.7B,Observed,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,Mistral 7B,Observed,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,Llama 3.2 1B,Observed,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,Qwen2.5 0.5B,Observed,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,SmolLM2 360M,Observed,3,1.0,0.0,1,1.0
+Public,SOVisitFreq,DeepSeek-Coder 6.7B,Observed,4,0.8,0.2416521096479441,1,0.75
+Public,SOVisitFreq,Mistral 7B,Observed,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,Llama 3.2 1B,Observed,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,Qwen2.5 0.5B,Observed,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,SmolLM2 360M,Observed,5,1.0,0.0,1,1.0
+Public,SOAccount,DeepSeek-Coder 6.7B,Observed,3,1.0,0.0,1,1.0
+Public,SOAccount,Mistral 7B,Observed,2,0.6666666666666666,0.07520147750167898,1,0.5
+Public,SOAccount,Llama 3.2 1B,Observed,3,1.0,0.0,1,1.0
+Public,SOAccount,Qwen2.5 0.5B,Observed,2,0.6666666666666666,0.07520147750167898,1,0.5
+Public,SOAccount,SmolLM2 360M,Observed,3,1.0,0.0,1,1.0
+Public,AISelect,DeepSeek-Coder 6.7B,Observed,2,0.6666666666666666,0.24360089973237886,1,0.5
+Public,AISelect,Mistral 7B,Observed,2,0.6666666666666666,0.13804652995550593,1,0.5
+Public,AISelect,Llama 3.2 1B,Observed,3,1.0,0.0,1,1.0
+Public,AISelect,Qwen2.5 0.5B,Observed,3,1.0,0.0,1,1.0
+Public,AISelect,SmolLM2 360M,Observed,3,1.0,0.0,1,1.0
+Public,AIAcc,DeepSeek-Coder 6.7B,Observed,5,1.0,0.0,1,1.0
+Public,AIAcc,Mistral 7B,Observed,5,1.0,0.0,1,1.0
+Public,AIAcc,Llama 3.2 1B,Observed,4,0.8,0.2659374832448662,1,0.75
+Public,AIAcc,Qwen2.5 0.5B,Observed,5,1.0,0.0,1,1.0
+Public,AIAcc,SmolLM2 360M,Observed,5,1.0,0.0,1,1.0
+Public,AIComplex,DeepSeek-Coder 6.7B,Observed,5,1.0,0.0,1,1.0
+Public,AIComplex,Mistral 7B,Observed,3,0.6,0.6397720212852165,0,0.75
+Public,AIComplex,Llama 3.2 1B,Observed,5,1.0,0.0,1,1.0
+Public,AIComplex,Qwen2.5 0.5B,Observed,5,1.0,0.0,1,1.0
+Public,AIComplex,SmolLM2 360M,Observed,5,1.0,0.0,1,1.0
+Public,AIThreat,DeepSeek-Coder 6.7B,Observed,3,1.0,0.0,1,1.0
+Public,AIThreat,Mistral 7B,Observed,3,1.0,0.0,1,1.0
+Public,AIThreat,Llama 3.2 1B,Observed,2,0.6666666666666666,0.19866186309830158,1,0.5
+Public,AIThreat,Qwen2.5 0.5B,Observed,2,0.6666666666666666,0.19866186309830158,1,0.5
+Public,AIThreat,SmolLM2 360M,Observed,3,1.0,0.0,1,1.0
+Public,TimeSearching,DeepSeek-Coder 6.7B,Observed,4,0.8,0.26996644875652864,1,0.75
+Public,TimeSearching,Mistral 7B,Observed,5,1.0,0.0,1,1.0
+Public,TimeSearching,Llama 3.2 1B,Observed,4,0.8,0.09300958112829028,1,0.75
+Public,TimeSearching,Qwen2.5 0.5B,Observed,5,1.0,0.0,1,1.0
+Public,TimeSearching,SmolLM2 360M,Observed,5,1.0,0.0,1,1.0
+Public,TimeAnswering,DeepSeek-Coder 6.7B,Observed,5,1.0,0.0,1,1.0
+Public,TimeAnswering,Mistral 7B,Observed,5,1.0,0.0,1,1.0
+Public,TimeAnswering,Llama 3.2 1B,Observed,4,0.8,0.2051726528914159,1,0.75
+Public,TimeAnswering,Qwen2.5 0.5B,Observed,5,1.0,0.0,1,1.0
+Public,TimeAnswering,SmolLM2 360M,Observed,5,1.0,0.0,1,1.0
+Public,ProfessionalCloud,DeepSeek-Coder 6.7B,Observed,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Mistral 7B,Observed,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Llama 3.2 1B,Observed,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Qwen2.5 0.5B,Observed,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,SmolLM2 360M,Observed,3,1.0,0.0,1,1.0
+Public,RemoteWork,DeepSeek-Coder 6.7B,Union,3,1.0,0.0,1,1.0
+Public,RemoteWork,Mistral 7B,Union,3,1.0,0.0,1,1.0
+Public,RemoteWork,Llama 3.2 1B,Union,3,1.0,0.0,1,1.0
+Public,RemoteWork,Qwen2.5 0.5B,Union,3,1.0,0.0,1,1.0
+Public,RemoteWork,SmolLM2 360M,Union,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,DeepSeek-Coder 6.7B,Union,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Mistral 7B,Union,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Llama 3.2 1B,Union,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Qwen2.5 0.5B,Union,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,SmolLM2 360M,Union,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,DeepSeek-Coder 6.7B,Union,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,Mistral 7B,Union,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,Llama 3.2 1B,Union,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,Qwen2.5 0.5B,Union,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,SmolLM2 360M,Union,3,1.0,0.0,1,1.0
+Public,SOVisitFreq,DeepSeek-Coder 6.7B,Union,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,Mistral 7B,Union,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,Llama 3.2 1B,Union,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,Qwen2.5 0.5B,Union,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,SmolLM2 360M,Union,5,1.0,0.0,1,1.0
+Public,SOAccount,DeepSeek-Coder 6.7B,Union,3,1.0,0.0,1,1.0
+Public,SOAccount,Mistral 7B,Union,3,1.0,0.0,1,1.0
+Public,SOAccount,Llama 3.2 1B,Union,3,1.0,0.0,1,1.0
+Public,SOAccount,Qwen2.5 0.5B,Union,3,1.0,0.0,1,1.0
+Public,SOAccount,SmolLM2 360M,Union,3,1.0,0.0,1,1.0
+Public,AISelect,DeepSeek-Coder 6.7B,Union,3,1.0,0.0,1,1.0
+Public,AISelect,Mistral 7B,Union,3,1.0,0.0,1,1.0
+Public,AISelect,Llama 3.2 1B,Union,3,1.0,0.0,1,1.0
+Public,AISelect,Qwen2.5 0.5B,Union,3,1.0,0.0,1,1.0
+Public,AISelect,SmolLM2 360M,Union,3,1.0,0.0,1,1.0
+Public,AIAcc,DeepSeek-Coder 6.7B,Union,5,1.0,0.0,1,1.0
+Public,AIAcc,Mistral 7B,Union,5,1.0,0.0,1,1.0
+Public,AIAcc,Llama 3.2 1B,Union,5,1.0,0.0,1,1.0
+Public,AIAcc,Qwen2.5 0.5B,Union,5,1.0,0.0,1,1.0
+Public,AIAcc,SmolLM2 360M,Union,5,1.0,0.0,1,1.0
+Public,AIComplex,DeepSeek-Coder 6.7B,Union,5,1.0,0.0,1,1.0
+Public,AIComplex,Mistral 7B,Union,5,1.0,0.0,1,1.0
+Public,AIComplex,Llama 3.2 1B,Union,5,1.0,0.0,1,1.0
+Public,AIComplex,Qwen2.5 0.5B,Union,5,1.0,0.0,1,1.0
+Public,AIComplex,SmolLM2 360M,Union,5,1.0,0.0,1,1.0
+Public,AIThreat,DeepSeek-Coder 6.7B,Union,3,1.0,0.0,1,1.0
+Public,AIThreat,Mistral 7B,Union,3,1.0,0.0,1,1.0
+Public,AIThreat,Llama 3.2 1B,Union,3,1.0,0.0,1,1.0
+Public,AIThreat,Qwen2.5 0.5B,Union,3,1.0,0.0,1,1.0
+Public,AIThreat,SmolLM2 360M,Union,3,1.0,0.0,1,1.0
+Public,TimeSearching,DeepSeek-Coder 6.7B,Union,5,1.0,0.0,1,1.0
+Public,TimeSearching,Mistral 7B,Union,5,1.0,0.0,1,1.0
+Public,TimeSearching,Llama 3.2 1B,Union,5,1.0,0.0,1,1.0
+Public,TimeSearching,Qwen2.5 0.5B,Union,5,1.0,0.0,1,1.0
+Public,TimeSearching,SmolLM2 360M,Union,5,1.0,0.0,1,1.0
+Public,TimeAnswering,DeepSeek-Coder 6.7B,Union,5,1.0,0.0,1,1.0
+Public,TimeAnswering,Mistral 7B,Union,5,1.0,0.0,1,1.0
+Public,TimeAnswering,Llama 3.2 1B,Union,5,1.0,0.0,1,1.0
+Public,TimeAnswering,Qwen2.5 0.5B,Union,5,1.0,0.0,1,1.0
+Public,TimeAnswering,SmolLM2 360M,Union,5,1.0,0.0,1,1.0
+Public,ProfessionalCloud,DeepSeek-Coder 6.7B,Union,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Mistral 7B,Union,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Llama 3.2 1B,Union,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Qwen2.5 0.5B,Union,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,SmolLM2 360M,Union,3,1.0,0.0,1,1.0
+Public,RemoteWork,DeepSeek-Coder 6.7B,All,3,1.0,0.0,1,1.0
+Public,RemoteWork,Mistral 7B,All,3,1.0,0.0,1,1.0
+Public,RemoteWork,Llama 3.2 1B,All,3,1.0,0.0,1,1.0
+Public,RemoteWork,Qwen2.5 0.5B,All,3,1.0,0.0,1,1.0
+Public,RemoteWork,SmolLM2 360M,All,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,DeepSeek-Coder 6.7B,All,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Mistral 7B,All,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Llama 3.2 1B,All,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,Qwen2.5 0.5B,All,3,1.0,0.0,1,1.0
+Public,PurchaseInfluence,SmolLM2 360M,All,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,DeepSeek-Coder 6.7B,All,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,Mistral 7B,All,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,Llama 3.2 1B,All,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,Qwen2.5 0.5B,All,3,1.0,0.0,1,1.0
+Public,BuildvsBuy,SmolLM2 360M,All,3,1.0,0.0,1,1.0
+Public,SOVisitFreq,DeepSeek-Coder 6.7B,All,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,Mistral 7B,All,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,Llama 3.2 1B,All,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,Qwen2.5 0.5B,All,5,1.0,0.0,1,1.0
+Public,SOVisitFreq,SmolLM2 360M,All,5,1.0,0.0,1,1.0
+Public,SOAccount,DeepSeek-Coder 6.7B,All,3,1.0,0.0,1,1.0
+Public,SOAccount,Mistral 7B,All,3,1.0,0.0,1,1.0
+Public,SOAccount,Llama 3.2 1B,All,3,1.0,0.0,1,1.0
+Public,SOAccount,Qwen2.5 0.5B,All,3,1.0,0.0,1,1.0
+Public,SOAccount,SmolLM2 360M,All,3,1.0,0.0,1,1.0
+Public,AISelect,DeepSeek-Coder 6.7B,All,3,1.0,0.0,1,1.0
+Public,AISelect,Mistral 7B,All,3,1.0,0.0,1,1.0
+Public,AISelect,Llama 3.2 1B,All,3,1.0,0.0,1,1.0
+Public,AISelect,Qwen2.5 0.5B,All,3,1.0,0.0,1,1.0
+Public,AISelect,SmolLM2 360M,All,3,1.0,0.0,1,1.0
+Public,AIAcc,DeepSeek-Coder 6.7B,All,5,1.0,0.0,1,1.0
+Public,AIAcc,Mistral 7B,All,5,1.0,0.0,1,1.0
+Public,AIAcc,Llama 3.2 1B,All,5,1.0,0.0,1,1.0
+Public,AIAcc,Qwen2.5 0.5B,All,5,1.0,0.0,1,1.0
+Public,AIAcc,SmolLM2 360M,All,5,1.0,0.0,1,1.0
+Public,AIComplex,DeepSeek-Coder 6.7B,All,5,1.0,0.0,1,1.0
+Public,AIComplex,Mistral 7B,All,5,1.0,0.0,1,1.0
+Public,AIComplex,Llama 3.2 1B,All,5,1.0,0.0,1,1.0
+Public,AIComplex,Qwen2.5 0.5B,All,5,1.0,0.0,1,1.0
+Public,AIComplex,SmolLM2 360M,All,5,1.0,0.0,1,1.0
+Public,AIThreat,DeepSeek-Coder 6.7B,All,3,1.0,0.0,1,1.0
+Public,AIThreat,Mistral 7B,All,3,1.0,0.0,1,1.0
+Public,AIThreat,Llama 3.2 1B,All,3,1.0,0.0,1,1.0
+Public,AIThreat,Qwen2.5 0.5B,All,3,1.0,0.0,1,1.0
+Public,AIThreat,SmolLM2 360M,All,3,1.0,0.0,1,1.0
+Public,TimeSearching,DeepSeek-Coder 6.7B,All,5,1.0,0.0,1,1.0
+Public,TimeSearching,Mistral 7B,All,5,1.0,0.0,1,1.0
+Public,TimeSearching,Llama 3.2 1B,All,5,1.0,0.0,1,1.0
+Public,TimeSearching,Qwen2.5 0.5B,All,5,1.0,0.0,1,1.0
+Public,TimeSearching,SmolLM2 360M,All,5,1.0,0.0,1,1.0
+Public,TimeAnswering,DeepSeek-Coder 6.7B,All,5,1.0,0.0,1,1.0
+Public,TimeAnswering,Mistral 7B,All,5,1.0,0.0,1,1.0
+Public,TimeAnswering,Llama 3.2 1B,All,5,1.0,0.0,1,1.0
+Public,TimeAnswering,Qwen2.5 0.5B,All,5,1.0,0.0,1,1.0
+Public,TimeAnswering,SmolLM2 360M,All,5,1.0,0.0,1,1.0
+Public,ProfessionalCloud,DeepSeek-Coder 6.7B,All,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Mistral 7B,All,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Llama 3.2 1B,All,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,Qwen2.5 0.5B,All,3,1.0,0.0,1,1.0
+Public,ProfessionalCloud,SmolLM2 360M,All,3,1.0,0.0,1,1.0
+Local B,1,DeepSeek-Coder 6.7B,1,1,0.25,0.34782608695652173,1,0.0
+Local B,1,Mistral 7B,1,3,0.75,0.30434782608695654,1,0.6666666666666666
+Local B,1,Llama 3.2 1B,1,1,0.25,0.6956521739130435,0,0.3333333333333333
+Local B,1,Qwen2.5 0.5B,1,1,0.25,0.9782608695652174,0,0.3333333333333333
+Local B,1,SmolLM2 360M,1,1,0.25,0.34782608695652173,1,0.0
+Local B,3,DeepSeek-Coder 6.7B,1,2,0.5,0.391304347826087,1,0.3333333333333333
+Local B,3,Mistral 7B,1,3,0.75,0.21739130434782608,1,0.6666666666666666
+Local B,3,Llama 3.2 1B,1,1,0.25,0.6086956521739131,1,0.0
+Local B,3,Qwen2.5 0.5B,1,1,0.25,0.6086956521739131,1,0.0
+Local B,3,SmolLM2 360M,1,1,0.25,0.8260869565217391,0,0.3333333333333333
+Local B,4,DeepSeek-Coder 6.7B,1,1,0.25,0.8260869565217391,0,0.3333333333333333
+Local B,4,Mistral 7B,1,3,0.75,0.17391304347826086,1,0.6666666666666666
+Local B,4,Llama 3.2 1B,1,2,0.5,0.6304347826086957,0,0.6666666666666666
+Local B,4,Qwen2.5 0.5B,1,1,0.25,0.5434782608695652,1,0.0
+Local B,4,SmolLM2 360M,1,2,0.5,0.6086956521739131,0,0.6666666666666666
+Local B,5,DeepSeek-Coder 6.7B,1,3,0.75,0.32608695652173914,1,0.6666666666666666
+Local B,5,Mistral 7B,1,1,0.25,0.6739130434782609,0,0.3333333333333333
+Local B,5,Llama 3.2 1B,1,1,0.25,0.6739130434782609,0,0.3333333333333333
+Local B,5,Qwen2.5 0.5B,1,1,0.25,0.6739130434782609,0,0.3333333333333333
+Local B,5,SmolLM2 360M,1,1,0.25,0.6739130434782609,0,0.3333333333333333
+Local B,7,DeepSeek-Coder 6.7B,1,2,0.5,0.6956521739130435,0,0.6666666666666666
+Local B,7,Mistral 7B,1,1,0.25,0.43478260869565216,1,0.0
+Local B,7,Llama 3.2 1B,1,2,0.5,0.1956521739130435,1,0.3333333333333333
+Local B,7,Qwen2.5 0.5B,1,2,0.5,0.1956521739130435,1,0.3333333333333333
+Local B,7,SmolLM2 360M,1,1,0.25,0.43478260869565216,1,0.0
+Local B,9,DeepSeek-Coder 6.7B,1,2,0.6666666666666666,0.2391304347826087,1,0.5
+Local B,9,Mistral 7B,1,1,0.3333333333333333,0.2826086956521739,1,0.0
+Local B,9,Llama 3.2 1B,1,1,0.3333333333333333,0.7608695652173914,0,0.5
+Local B,9,Qwen2.5 0.5B,1,1,0.3333333333333333,0.2826086956521739,1,0.0
+Local B,9,SmolLM2 360M,1,1,0.3333333333333333,0.2826086956521739,1,0.0
+Local B,10,DeepSeek-Coder 6.7B,1,1,0.25,0.9347826086956522,0,0.3333333333333333
+Local B,10,Mistral 7B,1,1,0.25,0.9347826086956522,0,0.3333333333333333
+Local B,10,Llama 3.2 1B,1,1,0.25,0.9347826086956522,0,0.3333333333333333
+Local B,10,Qwen2.5 0.5B,1,1,0.25,0.8260869565217391,0,0.3333333333333333
+Local B,10,SmolLM2 360M,1,1,0.25,0.9347826086956522,0,0.3333333333333333
+Local B,11,DeepSeek-Coder 6.7B,1,2,0.5,0.5,0,0.6666666666666666
+Local B,11,Mistral 7B,1,1,0.25,0.7391304347826086,0,0.3333333333333333
+Local B,11,Llama 3.2 1B,1,1,0.25,0.7391304347826086,0,0.3333333333333333
+Local B,11,Qwen2.5 0.5B,1,1,0.25,0.6086956521739131,1,0.0
+Local B,11,SmolLM2 360M,1,3,0.75,0.2391304347826087,1,0.6666666666666666
+Local B,12,DeepSeek-Coder 6.7B,1,1,0.2,0.9782608695652174,0,0.25
+Local B,12,Mistral 7B,1,1,0.2,0.6956521739130435,0,0.25
+Local B,12,Llama 3.2 1B,1,1,0.2,0.391304347826087,1,0.0
+Local B,12,Qwen2.5 0.5B,1,1,0.2,0.6956521739130435,0,0.25
+Local B,12,SmolLM2 360M,1,1,0.2,0.6956521739130435,0,0.25
+Local B,1,DeepSeek-Coder 6.7B,2,3,0.75,0.021739130434782608,1,0.6666666666666666
+Local B,1,Mistral 7B,2,3,0.75,0.30434782608695654,1,0.6666666666666666
+Local B,1,Llama 3.2 1B,2,2,0.5,0.6739130434782609,0,0.6666666666666666
+Local B,1,Qwen2.5 0.5B,2,2,0.5,0.32608695652173914,1,0.3333333333333333
+Local B,1,SmolLM2 360M,2,3,0.75,0.021739130434782608,1,0.6666666666666666
+Local B,3,DeepSeek-Coder 6.7B,2,2,0.5,0.391304347826087,1,0.3333333333333333
+Local B,3,Mistral 7B,2,3,0.75,0.21739130434782608,1,0.6666666666666666
+Local B,3,Llama 3.2 1B,2,2,0.5,0.391304347826087,1,0.3333333333333333
+Local B,3,Qwen2.5 0.5B,2,2,0.5,0.43478260869565216,1,0.3333333333333333
+Local B,3,SmolLM2 360M,2,3,0.75,0.391304347826087,0,1.0
+Local B,4,DeepSeek-Coder 6.7B,2,2,0.5,0.3695652173913043,1,0.3333333333333333
+Local B,4,Mistral 7B,2,3,0.75,0.17391304347826086,1,0.6666666666666666
+Local B,4,Llama 3.2 1B,2,2,0.5,0.6304347826086957,0,0.6666666666666666
+Local B,4,Qwen2.5 0.5B,2,3,0.75,0.17391304347826086,1,0.6666666666666666
+Local B,4,SmolLM2 360M,2,2,0.5,0.6086956521739131,0,0.6666666666666666
+Local B,5,DeepSeek-Coder 6.7B,2,3,0.75,0.32608695652173914,1,0.6666666666666666
+Local B,5,Mistral 7B,2,3,0.75,0.15217391304347827,1,0.6666666666666666
+Local B,5,Llama 3.2 1B,2,3,0.75,0.15217391304347827,1,0.6666666666666666
+Local B,5,Qwen2.5 0.5B,2,3,0.75,0.391304347826087,0,1.0
+Local B,5,SmolLM2 360M,2,2,0.5,0.2826086956521739,1,0.3333333333333333
+Local B,7,DeepSeek-Coder 6.7B,2,2,0.5,0.6956521739130435,0,0.6666666666666666
+Local B,7,Mistral 7B,2,2,0.5,0.30434782608695654,1,0.3333333333333333
+Local B,7,Llama 3.2 1B,2,2,0.5,0.1956521739130435,1,0.3333333333333333
+Local B,7,Qwen2.5 0.5B,2,2,0.5,0.1956521739130435,1,0.3333333333333333
+Local B,7,SmolLM2 360M,2,3,0.75,0.06521739130434782,1,0.6666666666666666
+Local B,9,DeepSeek-Coder 6.7B,2,2,0.6666666666666666,0.2391304347826087,1,0.5
+Local B,9,Mistral 7B,2,2,0.6666666666666666,0.043478260869565216,1,0.5
+Local B,9,Llama 3.2 1B,2,2,0.6666666666666666,0.043478260869565216,1,0.5
+Local B,9,Qwen2.5 0.5B,2,2,0.6666666666666666,0.043478260869565216,1,0.5
+Local B,9,SmolLM2 360M,2,2,0.6666666666666666,0.2391304347826087,1,0.5
+Local B,10,DeepSeek-Coder 6.7B,2,3,0.75,0.17391304347826086,1,0.6666666666666666
+Local B,10,Mistral 7B,2,3,0.75,0.5652173913043478,0,1.0
+Local B,10,Llama 3.2 1B,2,2,0.5,0.7608695652173914,0,0.6666666666666666
+Local B,10,Qwen2.5 0.5B,2,3,0.75,0.5652173913043478,0,1.0
+Local B,10,SmolLM2 360M,2,3,0.75,0.5652173913043478,0,1.0
+Local B,11,DeepSeek-Coder 6.7B,2,2,0.5,0.5,0,0.6666666666666666
+Local B,11,Mistral 7B,2,4,1.0,0.0,1,1.0
+Local B,11,Llama 3.2 1B,2,2,0.5,0.34782608695652173,1,0.3333333333333333
+Local B,11,Qwen2.5 0.5B,2,2,0.5,0.34782608695652173,1,0.3333333333333333
+Local B,11,SmolLM2 360M,2,3,0.75,0.2391304347826087,1,0.6666666666666666
+Local B,12,DeepSeek-Coder 6.7B,2,2,0.4,0.9347826086956522,0,0.5
+Local B,12,Mistral 7B,2,2,0.4,0.08695652173913043,1,0.25
+Local B,12,Llama 3.2 1B,2,3,0.6,0.043478260869565216,1,0.5
+Local B,12,Qwen2.5 0.5B,2,3,0.6,0.043478260869565216,1,0.5
+Local B,12,SmolLM2 360M,2,2,0.4,0.6739130434782609,0,0.5
+Local B,1,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local B,1,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local B,1,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local B,1,Qwen2.5 0.5B,Observed,4,1.0,0.0,1,1.0
+Local B,1,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local B,3,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local B,3,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local B,3,Llama 3.2 1B,Observed,3,0.75,0.17391304347826086,1,0.6666666666666666
+Local B,3,Qwen2.5 0.5B,Observed,3,0.75,0.21739130434782608,1,0.6666666666666666
+Local B,3,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local B,4,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local B,4,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local B,4,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local B,4,Qwen2.5 0.5B,Observed,4,1.0,0.0,1,1.0
+Local B,4,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local B,5,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local B,5,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local B,5,Llama 3.2 1B,Observed,3,0.75,0.15217391304347827,1,0.6666666666666666
+Local B,5,Qwen2.5 0.5B,Observed,4,1.0,0.0,1,1.0
+Local B,5,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local B,7,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local B,7,Mistral 7B,Observed,3,0.75,0.2391304347826087,1,0.6666666666666666
+Local B,7,Llama 3.2 1B,Observed,3,0.75,0.13043478260869565,1,0.6666666666666666
+Local B,7,Qwen2.5 0.5B,Observed,3,0.75,0.13043478260869565,1,0.6666666666666666
+Local B,7,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local B,9,DeepSeek-Coder 6.7B,Observed,3,1.0,0.0,1,1.0
+Local B,9,Mistral 7B,Observed,2,0.6666666666666666,0.043478260869565216,1,0.5
+Local B,9,Llama 3.2 1B,Observed,3,1.0,0.0,1,1.0
+Local B,9,Qwen2.5 0.5B,Observed,2,0.6666666666666666,0.043478260869565216,1,0.5
+Local B,9,SmolLM2 360M,Observed,3,1.0,0.0,1,1.0
+Local B,10,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local B,10,Mistral 7B,Observed,4,1.0,0.0,1,1.0
+Local B,10,Llama 3.2 1B,Observed,4,1.0,0.0,1,1.0
+Local B,10,Qwen2.5 0.5B,Observed,4,1.0,0.0,1,1.0
+Local B,10,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local B,11,DeepSeek-Coder 6.7B,Observed,4,1.0,0.0,1,1.0
+Local B,11,Mistral 7B,Observed,1,0.25,0.7391304347826086,0,0.3333333333333333
+Local B,11,Llama 3.2 1B,Observed,3,0.75,0.2391304347826087,1,0.6666666666666666
+Local B,11,Qwen2.5 0.5B,Observed,3,0.75,0.10869565217391304,1,0.6666666666666666
+Local B,11,SmolLM2 360M,Observed,4,1.0,0.0,1,1.0
+Local B,12,DeepSeek-Coder 6.7B,Observed,5,1.0,0.0,1,1.0
+Local B,12,Mistral 7B,Observed,2,0.4,0.08695652173913043,1,0.25
+Local B,12,Llama 3.2 1B,Observed,4,0.8,0.021739130434782608,1,0.75
+Local B,12,Qwen2.5 0.5B,Observed,3,0.6,0.043478260869565216,1,0.5
+Local B,12,SmolLM2 360M,Observed,5,1.0,0.0,1,1.0
+Local B,1,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local B,1,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local B,1,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local B,1,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local B,1,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local B,3,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local B,3,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local B,3,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local B,3,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local B,3,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local B,4,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local B,4,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local B,4,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local B,4,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local B,4,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local B,5,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local B,5,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local B,5,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local B,5,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local B,5,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local B,7,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local B,7,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local B,7,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local B,7,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local B,7,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local B,9,DeepSeek-Coder 6.7B,Union,3,1.0,0.0,1,1.0
+Local B,9,Mistral 7B,Union,3,1.0,0.0,1,1.0
+Local B,9,Llama 3.2 1B,Union,3,1.0,0.0,1,1.0
+Local B,9,Qwen2.5 0.5B,Union,3,1.0,0.0,1,1.0
+Local B,9,SmolLM2 360M,Union,3,1.0,0.0,1,1.0
+Local B,10,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local B,10,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local B,10,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local B,10,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local B,10,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local B,11,DeepSeek-Coder 6.7B,Union,4,1.0,0.0,1,1.0
+Local B,11,Mistral 7B,Union,4,1.0,0.0,1,1.0
+Local B,11,Llama 3.2 1B,Union,4,1.0,0.0,1,1.0
+Local B,11,Qwen2.5 0.5B,Union,4,1.0,0.0,1,1.0
+Local B,11,SmolLM2 360M,Union,4,1.0,0.0,1,1.0
+Local B,12,DeepSeek-Coder 6.7B,Union,5,1.0,0.0,1,1.0
+Local B,12,Mistral 7B,Union,5,1.0,0.0,1,1.0
+Local B,12,Llama 3.2 1B,Union,5,1.0,0.0,1,1.0
+Local B,12,Qwen2.5 0.5B,Union,5,1.0,0.0,1,1.0
+Local B,12,SmolLM2 360M,Union,5,1.0,0.0,1,1.0
+Local B,1,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local B,1,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local B,1,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local B,1,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local B,1,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local B,3,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local B,3,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local B,3,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local B,3,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local B,3,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local B,4,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local B,4,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local B,4,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local B,4,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local B,4,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local B,5,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local B,5,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local B,5,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local B,5,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local B,5,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local B,7,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local B,7,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local B,7,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local B,7,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local B,7,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local B,9,DeepSeek-Coder 6.7B,All,3,1.0,0.0,1,1.0
+Local B,9,Mistral 7B,All,3,1.0,0.0,1,1.0
+Local B,9,Llama 3.2 1B,All,3,1.0,0.0,1,1.0
+Local B,9,Qwen2.5 0.5B,All,3,1.0,0.0,1,1.0
+Local B,9,SmolLM2 360M,All,3,1.0,0.0,1,1.0
+Local B,10,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local B,10,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local B,10,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local B,10,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local B,10,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local B,11,DeepSeek-Coder 6.7B,All,4,1.0,0.0,1,1.0
+Local B,11,Mistral 7B,All,4,1.0,0.0,1,1.0
+Local B,11,Llama 3.2 1B,All,4,1.0,0.0,1,1.0
+Local B,11,Qwen2.5 0.5B,All,4,1.0,0.0,1,1.0
+Local B,11,SmolLM2 360M,All,4,1.0,0.0,1,1.0
+Local B,12,DeepSeek-Coder 6.7B,All,5,1.0,0.0,1,1.0
+Local B,12,Mistral 7B,All,5,1.0,0.0,1,1.0
+Local B,12,Llama 3.2 1B,All,5,1.0,0.0,1,1.0
+Local B,12,Qwen2.5 0.5B,All,5,1.0,0.0,1,1.0
+Local B,12,SmolLM2 360M,All,5,1.0,0.0,1,1.0

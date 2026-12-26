@@ -10,12 +10,17 @@ The journal draft extends the same underlying ESEM study. These are overlapping 
 
 Among panels with a unique match, 5 of 14 local and 4 of 16 public panels omitted a human-supported alternative. The hit-matched human comparisons are 28.86% and 24.49%. The direction depends on weighting and model choice. The largest omission in the primary analysis involved 64% of answers on AIComplex. It was specific to one of the five tested models.
 
+[Conditional severity](results/severity.csv) · [Five screening policies](results/policies.csv) · [AI adoption case](paper/legitimacy.tex)
+
+Only one of 30 unique matches lost at least 20% of human support. The top-two screen lost roughly 30% on average across all panels, including misses. Pooling selected options across five models retained every original option in the primary comparison.
+
 ## Reproducing the AI and Ethics extension
 
 Run the offline analyses below and then run these commands in the repository root with Python 3.10 or later.
 
     python3 -m inference.representation
     python3 -m inference.matched
+    python3 -m inference.screening
     python3 -m unittest discover -s inference -t .
     python3 -m inference.review_package journal.zip --journal
     python3 -m inference.journal_source source.zip

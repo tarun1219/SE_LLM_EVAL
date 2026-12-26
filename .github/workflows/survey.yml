@@ -19,6 +19,7 @@ jobs:
       - run: python -m inference.robustness
       - run: python -m inference.representation
       - run: python -m inference.matched
+      - run: python -m inference.screening
       - run: python -m unittest discover -s inference -t .
       - run: python -m inference.review_package "$RUNNER_TEMP/journal.zip" --journal
       - run: python -m inference.journal_source "$RUNNER_TEMP/source.zip"

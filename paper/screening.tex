@@ -1,0 +1,43 @@
+\subsection{How much support disappears when the winner is correct?}
+The count of omissions gives the same weight to a single missing record and to a quarter of the sample. We therefore measure severity among all unique hits, including those with zero loss. For each item we restrict the exact human subset enumeration to vectors with a unique match, renormalise their weights, and calculate both mean omitted share and the probability of exceeding or meeting each cutoff. We average those conditional results over the observed successful model cells, using the per-hit weights of Table~\ref{tab:weighting}.
+
+\begin{table}[htbp]
+\caption{Severity given a unique hit. Mean is the average percentage of recorded answers omitted. Remaining columns give the percentage of hits with omitted share at least the column threshold. Human rows are matched conditional expectations.}\label{tab:severity}
+\centering
+\begin{tabular}{llrrrrr}\toprule
+Survey & Source & Mean & 5\% & 10\% & 15\% & 20\%\\\midrule
+Local & Model (14 hits) & 2.64 & 21.43 & 7.14 & 0 & 0\\
+& Human & 2.33 & 18.53 & 7.60 & 3.83 & 1.10\\
+Public & Model (16 hits) & 3.33 & 25.00 & 12.50 & 6.25 & 6.25\\
+& Human & 2.61 & 18.90 & 10.70 & 5.75 & 2.87\\
+Local B & Model (12 hits) & 7.07 & 33.33 & 33.33 & 25.00 & 16.67\\
+& Human & 2.45 & 12.69 & 4.67 & 2.55 & 0.97\\
+\bottomrule\end{tabular}
+\end{table}
+
+Across the two primary blocks, nine of 30 hits missed an alternative, three lost at least 10\% of responses and just one lost at least 20\% (Table~\ref{tab:severity}). Median loss was zero on each instrument. Maximum losses were 13.04\% locally and 24.36\% publicly. The earlier 64\% failure missed the winner and is outside this comparison. Local B again shows sensitivity to which fifteen draws form a panel.
+
+Recomputing the mean loss gap after each model deletion gave ranges of $-0.22$ to $0.72$ points locally and $-0.47$ to $1.32$ publicly. Deleting one question gave $-0.52$ to $0.65$ and $-1.58$ to $1.71$ points respectively. The evidence for a consistent excess in severity is weak. The cutoffs are exploratory and do not measure the seriousness of a particular objection.
+
+\subsection{Would screening remove options without losing views?}
+We replayed five rules on the same primary panels. An interviewer could keep the highest ranked option, keep the first two, keep everything selected at least once by one panel, pool the selected options across all five models, or keep the full list. Rank rules retain every tie at the boundary, including a tie at zero for second place. Each item receives equal weight. We average single-panel rules over models within items. The union uses 75 draws per item and yields one set. Keeping everything requires no generation.
+
+\begin{table}[htbp]
+\caption{Retrospective screening. Size is the mean number of retained options. Remaining entries are percentages. Kept measures the fraction of listed options retained, Support their human response share, Winner the frequency of retaining the human favourite, Other the fraction of nonmodal options retained and Worst the largest omitted share.}\label{tab:policy}
+\centering\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrr}\toprule
+Survey & Rule & Size & Kept & Support & Winner & Other & Worst\\\midrule
+Local & Top one & 1.24 & 31.4 & 35.1 & 42.2 & 27.8 & 97.8\\
+& Top two & 2.38 & 60.4 & 69.9 & 77.8 & 55.2 & 93.5\\
+& Selected & 3.71 & 93.1 & 97.6 & 97.8 & 91.5 & 50.0\\
+& Union & 4.00 & 100 & 100 & 100 & 100 & 0\\
+& Full list & 4.00 & 100 & 100 & 100 & 100 & 0\\\midrule
+Public & Top one & 1.42 & 39.4 & 43.1 & 48.3 & 35.0 & 97.3\\
+& Top two & 2.47 & 66.4 & 69.6 & 75.0 & 61.7 & 89.4\\
+& Selected & 3.62 & 94.3 & 95.6 & 98.3 & 92.5 & 64.0\\
+& Union & 3.83 & 100 & 100 & 100 & 100 & 0\\
+& Full list & 3.83 & 100 & 100 & 100 & 100 & 0\\
+\bottomrule\end{tabular}
+\end{table}
+
+For a uniformly random subset of the same size, expected retained support equals the fraction of options kept. The top-two rule improves on this reference by 9.5 points locally and 3.2 publicly, yet drops about three in ten recorded answers on average. On public items the single-panel selection rule saves only 0.22 options per item on average and can still lose nearly two thirds of support. The union restores coverage but saves no options (Table~\ref{tab:policy}). A single model with complete coverage can produce that result. These comparisons cannot isolate a benefit of model diversity over additional draws. Option count is a proxy for guide length. We did not measure interview time or the effect of changing the choices offered.
